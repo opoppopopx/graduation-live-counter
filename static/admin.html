@@ -2664,37 +2664,53 @@
         // ==========================================
         // ⏸️ COLLAPSIBLE BREAK BATCHES CARD
         // ==========================================
-        function toggleBreakBatchesCard(forceState) {
+        let lastBreakSystemEnabled = true;
+
+        function isBreakBatchesCardOpen() {
+            return localStorage.getItem('break_batches_open') !== 'false';
+        }
+
+        function renderBreakBatchesCardState() {
+            const isOpen = isBreakBatchesCardOpen();
             const body = document.getElementById('break-batches-body');
+            const banner = document.getElementById('break-disabled-banner');
             const arrow = document.getElementById('break-arrow-icon');
             const hint = document.getElementById('break-toggle-hint');
             const card = document.getElementById('card-break-batches');
-            if (!body) return;
 
-            const isCurrentlyHidden = body.style.display === 'none';
-            const shouldShow = (forceState !== undefined) ? forceState : isCurrentlyHidden;
-
-            if (shouldShow) {
-                body.style.display = 'block';
-                if (arrow) arrow.textContent = '▼';
-                if (hint) hint.textContent = '(คลิกเพื่อพับเก็บ ▲)';
-                if (card) card.style.padding = '16px 20px';
-                try { localStorage.setItem('break_batches_open', 'true'); } catch (e) {}
-            } else {
-                body.style.display = 'none';
+            if (!isOpen) {
+                // พับเก็บอยู่ -> ซ่อนทั้งเนื้อหาและป้ายเตือน ไม่ให้โผล่ออกมารบกวน
+                if (body) body.style.display = 'none';
+                if (banner) banner.style.display = 'none';
                 if (arrow) arrow.textContent = '▶';
                 if (hint) hint.textContent = '(คลิกเพื่อขยายดูสถิติ ▾)';
                 if (card) card.style.padding = '12px 20px';
-                try { localStorage.setItem('break_batches_open', 'false'); } catch (e) {}
+            } else {
+                // เปิดขยายอยู่ -> แสดงเนื้อหาตามสถานะระบบพักแถว
+                if (arrow) arrow.textContent = '▼';
+                if (hint) hint.textContent = '(คลิกเพื่อพับเก็บ ▲)';
+                if (card) card.style.padding = '16px 20px';
+
+                if (!lastBreakSystemEnabled) {
+                    if (banner) banner.style.display = 'block';
+                    if (body) body.style.display = 'none';
+                } else {
+                    if (banner) banner.style.display = 'none';
+                    if (body) body.style.display = 'block';
+                }
             }
+        }
+
+        function toggleBreakBatchesCard(forceState) {
+            const currentOpen = isBreakBatchesCardOpen();
+            const shouldOpen = (forceState !== undefined) ? forceState : !currentOpen;
+            try { localStorage.setItem('break_batches_open', shouldOpen ? 'true' : 'false'); } catch (e) {}
+            renderBreakBatchesCardState();
         }
 
         function initBreakBatchesCollapse() {
             try {
-                const saved = localStorage.getItem('break_batches_open');
-                if (saved === 'false') {
-                    toggleBreakBatchesCard(false);
-                }
+                renderBreakBatchesCardState();
             } catch (e) {}
         }
 
@@ -2738,6 +2754,8 @@
                 });
                 const data = await res.json();
                 if (data.status === 'ok') {
+                    lastBreakSystemEnabled = !!data.break_system_enabled;
+                    renderBreakBatchesCardState();
                     showToast(data.break_system_enabled ? '🟢 เปิดใช้งานระบบพักแถวแล้ว' : '⚪ ปิดระบบพักแถวแล้ว (นับรวดเดียว)');
                 }
             } catch(e) {
@@ -3976,25 +3994,15 @@
 
                         isBreakTaken = !!d.break_taken;
                         const breakEnabled = (d.break_system_enabled !== false);
+                        lastBreakSystemEnabled = breakEnabled;
                         const breakSysBtnText = document.getElementById('btn-toggle-break-sys-text');
-                        const breakDisabledBanner = document.getElementById('break-disabled-banner');
-                        const breakBatchesBody = document.getElementById('break-batches-body');
                         const opActionsGrid = document.getElementById('operator-actions-grid');
 
                         if (breakSysBtnText) {
                             breakSysBtnText.textContent = breakEnabled ? '🟢 ระบบพักแถว: เปิด' : '⚪ ระบบพักแถว: ปิด (นับรวดเดียว)';
                         }
 
-                        if (breakDisabledBanner && breakBatchesBody) {
-                            if (!breakEnabled) {
-                                breakDisabledBanner.style.display = 'block';
-                                breakBatchesBody.style.display = 'none';
-                            } else {
-                                breakDisabledBanner.style.display = 'none';
-                                const isSavedOpen = localStorage.getItem('break_batches_open') !== 'false';
-                                breakBatchesBody.style.display = isSavedOpen ? 'block' : 'none';
-                            }
-                        }
+                        renderBreakBatchesCardState();
 
                         const btnBreak = document.getElementById('btn-break-phase');
                         const btnBreakText = document.getElementById('btn-break-text');
