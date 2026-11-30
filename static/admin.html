@@ -1840,7 +1840,7 @@
                     </div>
 
                     <!-- 3. Live Ceremony Interventions: Break & Sync -->
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px;">
+                    <div id="operator-actions-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px;">
                         <button class="btn-action" id="btn-break-phase" style="height: 44px; min-height: 44px; padding: 0 12px; font-size: 14.5px; font-weight: 800; background: #FFFFFF; border: 1.5px solid rgba(142, 56, 144, 0.25); color: #92400E; border-radius: 10px; display: flex; align-items: center; justify-content: center; gap: 6px; text-align: center; cursor: pointer; box-sizing: border-box; box-shadow: 0 1px 3px rgba(0,0,0,0.05);" onclick="handleBreakButtonClick()" title="ใช้เมื่อประธานสั่งพักแถว">
                             <span id="btn-break-text" style="font-size: 14.5px; font-weight: 800;">⏸️ พักแถว</span>
                             <span id="btn-break-subtext" style="display: none;"></span>
@@ -1889,6 +1889,9 @@
                         </div>
                     </div>
                     <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;" onclick="event.stopPropagation()">
+                        <button type="button" id="btn-toggle-break-sys" onclick="toggleBreakSystem()" class="btn-action" style="padding: 5px 12px; font-size: 13px; font-weight: 800; border-radius: 20px; background: #FAF5FF; color: #6E2271; border: 1.5px solid #D8B4FE; cursor: pointer; transition: all 0.2s; box-shadow: none;" title="คลิกเพื่อสลับเปิด/ปิดระบบแบ่งช่วงพักแถว">
+                            <span id="btn-toggle-break-sys-text">🟢 ระบบพักแถว: เปิด</span>
+                        </button>
                         <span id="admin-auto-deduct-badge" style="font-size: 13px; font-weight: 800; padding: 5px 14px; border-radius: 20px; background: rgba(56, 189, 248, 0.15); color: #0284C7; border: 1.5px solid rgba(56, 189, 248, 0.4);" title="เมื่อรับเกินระบบจะหักลดจากยอดช่วงหลังหรือรอบบ่ายให้อัตโนมัติ">
                             ⚡ หักลดยอดข้างหลังอัตโนมัติ (Auto-Deduct ON)
                         </span>
@@ -1896,6 +1899,19 @@
                             🟢 กำลังรับช่วงก่อนพัก
                         </span>
                     </div>
+                </div>
+
+                <!-- Break Disabled Banner (แสดงเมื่อปิดระบบพักแถว) -->
+                <div id="break-disabled-banner" style="display: none; background: #F8FAFC; border: 1.5px dashed #CBD5E1; border-radius: 14px; padding: 18px 24px; text-align: center; margin-top: 14px;">
+                    <div style="font-size: 16px; font-weight: 800; color: #475569; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                        <span>⚪</span> ขณะนี้ระบบพักแถวถูกปิดอยู่ (Single-Run Mode)
+                    </div>
+                    <div style="font-size: 13px; color: #64748B; margin-top: 4px;">
+                        รอบนี้นับรวดเดียวจบตามเป้าหมายทั้งหมด ไม่มีการหยุดตัดช่วงพักแถว
+                    </div>
+                    <button type="button" class="btn-action" onclick="toggleBreakSystem(true)" style="margin-top: 12px; background: linear-gradient(135deg, #10B981, #059669); font-size: 13.5px; font-weight: 800; padding: 7px 18px; border-radius: 10px; border: none; color: #FFF; cursor: pointer;">
+                        🟢 เปิดใช้งานระบบพักแถว
+                    </button>
                 </div>
 
                 <!-- Collapsible Body -->
@@ -2709,6 +2725,23 @@
                 showToast(d.break_taken ? "▶️ เริ่มนับช่วงหลังพักแล้ว" : "🟢 สลับกลับมานับช่วงก่อนพักแล้ว");
             } catch (err) {
                 showToast("❌ สลับสถานะไม่สำเร็จ: " + err.message);
+            }
+        }
+
+        async function toggleBreakSystem(forceState) {
+            try {
+                const body = (forceState !== undefined) ? { enabled: forceState } : {};
+                const res = await fetch('/api/toggle_break_system', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(body)
+                });
+                const data = await res.json();
+                if (data.status === 'ok') {
+                    showToast(data.break_system_enabled ? '🟢 เปิดใช้งานระบบพักแถวแล้ว' : '⚪ ปิดระบบพักแถวแล้ว (นับรวดเดียว)');
+                }
+            } catch(e) {
+                showToast('❌ ข้อผิดพลาด: ' + e.message);
             }
         }
 
@@ -3942,9 +3975,37 @@
                         const stageBadge = document.getElementById('admin-stage-badge');
 
                         isBreakTaken = !!d.break_taken;
+                        const breakEnabled = (d.break_system_enabled !== false);
+                        const breakSysBtnText = document.getElementById('btn-toggle-break-sys-text');
+                        const breakDisabledBanner = document.getElementById('break-disabled-banner');
+                        const breakBatchesBody = document.getElementById('break-batches-body');
+                        const opActionsGrid = document.getElementById('operator-actions-grid');
+
+                        if (breakSysBtnText) {
+                            breakSysBtnText.textContent = breakEnabled ? '🟢 ระบบพักแถว: เปิด' : '⚪ ระบบพักแถว: ปิด (นับรวดเดียว)';
+                        }
+
+                        if (breakDisabledBanner && breakBatchesBody) {
+                            if (!breakEnabled) {
+                                breakDisabledBanner.style.display = 'block';
+                                breakBatchesBody.style.display = 'none';
+                            } else {
+                                breakDisabledBanner.style.display = 'none';
+                                const isSavedOpen = localStorage.getItem('break_batches_open') !== 'false';
+                                breakBatchesBody.style.display = isSavedOpen ? 'block' : 'none';
+                            }
+                        }
+
                         const btnBreak = document.getElementById('btn-break-phase');
                         const btnBreakText = document.getElementById('btn-break-text');
                         const btnBreakSubtext = document.getElementById('btn-break-subtext');
+                        if (btnBreak) {
+                            btnBreak.style.display = breakEnabled ? 'flex' : 'none';
+                        }
+                        if (opActionsGrid) {
+                            opActionsGrid.style.gridTemplateColumns = breakEnabled ? '1fr 1fr' : '1fr';
+                        }
+
                         if (btnBreak && btnBreakText && btnBreakSubtext) {
                             const isThemePurple = document.body.classList.contains('theme-purple-yellow');
                             if (isBreakTaken) {
@@ -3991,7 +4052,13 @@
                             }
                         }
 
-                        if (!isBreakTaken && preRem > 0) {
+                        if (!breakEnabled) {
+                            if (stageBadge) {
+                                stageBadge.innerHTML = '⚪ นับรวดเดียว (ปิดระบบพักแถว)';
+                                stageBadge.style.color = '#64748B';
+                                stageBadge.style.background = '#F1F5F9';
+                            }
+                        } else if (!isBreakTaken && preRem > 0) {
                             if (adminPreRem) {
                                 adminPreRem.textContent = `เหลือ ${preRem.toLocaleString()} คน`;
                                 adminPreRem.style.color = '#EF4444';

@@ -5,21 +5,21 @@
     "start_time": "08:30",
     "finish_time": "11:50",
     "time_range": "08:30 - 11:50",
-    "total_target": 2000,
-    "pre_break_range": "1-407",
-    "post_break_range": "408-2,000",
+    "total_target": 1220,
+    "pre_break_range": "1-732",
+    "post_break_range": "733-1,220",
     "universities": [
       {
         "name": "ม.ราชภัฏบุรีรัมย์",
         "target": 500
       },
       {
-        "name": "ม.ราชภัฏกัมภูชา",
-        "target": 500
+        "name": "ม.ราชภัฏสุรินทร์",
+        "target": 520
       },
       {
-        "name": "สถาบันที่ 3",
-        "target": 1000
+        "name": "ม.ราชภัฏชัยภูมิ",
+        "target": 200
       }
     ]
   },
@@ -49,7 +49,8 @@
     "scale": 0.9,
     "pad_x": 48,
     "pad_y": 34,
-    "pos_x_pct": 13.0,
-    "pos_y_pct": 12.9
-  }
+    "pos_x_pct": 3.9,
+    "pos_y_pct": 68.2
+  },
+  "break_system_enabled": true
 }

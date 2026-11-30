@@ -49,6 +49,7 @@ class GraduationAnalytics:
         self.pre_break_range: str = cur.get("pre_break_range", "1-887")
         self.post_break_range: str = cur.get("post_break_range", "888-1,383")
         self.planned_finish_time: Optional[str] = cur.get("finish_time", "11:45")
+        self.break_system_enabled: bool = bool(self.sessions.get("break_system_enabled", True))
 
         # OBS Overlay Settings (ตำแหน่ง ขนาด ระยะขอบ)
         self.obs_settings: Dict = self.sessions.get("obs_settings", {
@@ -125,6 +126,8 @@ class GraduationAnalytics:
                 self.manual_pace_sec = state["manual_pace_sec"]
             if "auto_deduct_excess" in state:
                 self.auto_deduct_excess = bool(state["auto_deduct_excess"])
+            if "break_system_enabled" in state:
+                self.break_system_enabled = bool(state["break_system_enabled"])
             if "last_switched_from" in state:
                 self.last_switched_from = state["last_switched_from"]
 
@@ -189,7 +192,8 @@ class GraduationAnalytics:
                 "session_events": self.session_events,
                 "session_states": self.session_states,
                 "last_switched_from": self.last_switched_from,
-                "auto_deduct_excess": self.auto_deduct_excess
+                "auto_deduct_excess": self.auto_deduct_excess,
+                "break_system_enabled": getattr(self, "break_system_enabled", True)
             }
             tmp_file = RUNTIME_STATE_FILE + ".tmp"
             with open(tmp_file, "w", encoding="utf-8") as f:
@@ -213,16 +217,26 @@ class GraduationAnalytics:
     def _save_sessions_config(self):
         """บันทึกข้อมูลรอบเช้า/รอบบ่ายลง JSON ป้องกันข้อมูลหาย"""
         try:
+            self.sessions["break_system_enabled"] = getattr(self, "break_system_enabled", True)
             with open(SESSION_CONFIG_FILE, "w", encoding="utf-8") as f:
                 json.dump(self.sessions, f, ensure_ascii=False, indent=2)
         except Exception:
             pass
 
+    def set_break_system_enabled(self, enabled: bool) -> Dict:
+        """เปิดหรือปิดระบบแบ่งช่วงพักแถว (Break Batches System) ทั้งระบบ"""
+        self.break_system_enabled = bool(enabled)
+        self.sessions["break_system_enabled"] = self.break_system_enabled
+        self._save_sessions_config()
+        self._save_runtime_state()
+        return self.get_summary()
+
     def get_sessions_info(self) -> Dict:
         return {
             "active_session": self.active_session_key,
             "sessions": self.sessions,
-            "theme": getattr(self, "theme", "purple-yellow")
+            "theme": getattr(self, "theme", "purple-yellow"),
+            "break_system_enabled": getattr(self, "break_system_enabled", True)
         }
 
     def set_theme(self, theme: str) -> Dict:
@@ -459,8 +473,8 @@ class GraduationAnalytics:
 
         pre_start, pre_end, post_start, post_end = self._parse_break_targets()
 
-        # 1. ช่วงก่อนพักรับเกินเป้า (และประธานยังไม่ได้สั่งพักแถว)
-        if not getattr(self, "break_taken", False) and self.current_count > pre_end and self.current_count <= self.total_target:
+        # 1. ช่วงก่อนพักรับเกินเป้า (และประธานยังไม่ได้สั่งพักแถว และเปิดระบบพักแถวอยู่)
+        if getattr(self, "break_system_enabled", True) and not getattr(self, "break_taken", False) and self.current_count > pre_end and self.current_count <= self.total_target:
             actual_cut = self.current_count
             self.pre_break_range = f"{pre_start}-{actual_cut:,}"
             self.post_break_range = f"{actual_cut + 1:,}-{self.total_target:,}"
@@ -979,13 +993,24 @@ class GraduationAnalytics:
         elapsed_formatted = str(timedelta(seconds=elapsed_sec))
 
         # Real-time Break Batches (คำนวณยอดช่วงก่อนพัก และ หลังพัก แบบเรียลไทม์)
+        break_enabled = getattr(self, "break_system_enabled", True)
         pre_start, pre_end, post_start, post_end = self._parse_break_targets()
         pre_target = max(1, pre_end - pre_start + 1)
         post_target = max(1, post_end - post_start + 1)
 
         is_break_done = getattr(self, "break_taken", False)
 
-        if not is_break_done:
+        if not break_enabled:
+            # ระบบพักแถวถูกปิดอยู่: นับต่อเนื่องรวดเดียวจบ (Single Run)
+            pre_current = self.current_count
+            pre_remaining = max(0, self.total_target - self.current_count)
+            pre_pct = round((self.current_count / self.total_target) * 100, 1) if self.total_target > 0 else 0.0
+            post_current = 0
+            post_remaining = 0
+            post_pct = 0.0
+            stage_status = "SINGLE_RUN"
+            stage_label = f"นับรอบเดียวจบ ({self.current_count:,}/{self.total_target:,} คน)"
+        elif not is_break_done:
             # 1. ยังอยู่ในช่วงก่อนพัก (ประธานยังไม่ได้สั่งพักแถว)
             pre_current = min(self.current_count, pre_end)
             pre_remaining = max(0, pre_end - self.current_count)
@@ -1028,7 +1053,10 @@ class GraduationAnalytics:
         # 4. เวลาคาดการณ์ที่จะถึงจุดพักแถว (Break ETA)
         break_est_time = None
         break_remaining_text = ""
-        if not is_break_done and pre_remaining > 0:
+        if not break_enabled:
+            break_est_time = None
+            break_remaining_text = "ปิดระบบพักแถว (นับรวดเดียว)"
+        elif not is_break_done and pre_remaining > 0:
             sec_to_break = int(pre_remaining * steady_pace)
             b_dt = datetime.now() + timedelta(seconds=sec_to_break)
             break_est_time = b_dt.strftime("%H:%M:%S")
@@ -1161,6 +1189,7 @@ class GraduationAnalytics:
             "break_est_time":           break_est_time,
             "break_remaining_text":     break_remaining_text,
             "break_taken":              getattr(self, "break_taken", False),
+            "break_system_enabled":     getattr(self, "break_system_enabled", True),
             "auto_deduct_excess":       getattr(self, "auto_deduct_excess", True),
             "last_switched_from":       getattr(self, "last_switched_from", None),
             "can_undo_switch":          bool(getattr(self, "last_switched_from", None)),

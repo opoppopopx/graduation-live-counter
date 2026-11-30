@@ -609,6 +609,20 @@ async def toggle_break_phase_api():
     await broadcast_stats()
     return {"status": "ok", "break_taken": analytics.break_taken}
 
+class ToggleBreakSystemRequest(BaseModel):
+    enabled: Optional[bool] = None
+
+@app.post("/api/toggle_break_system")
+async def toggle_break_system_api(req: Optional[ToggleBreakSystemRequest] = None):
+    """เปิดหรือปิดระบบแบ่งช่วงพักแถว (Break Batches System) ทั้งระบบ"""
+    if req and req.enabled is not None:
+        target_state = bool(req.enabled)
+    else:
+        target_state = not getattr(analytics, "break_system_enabled", True)
+    analytics.set_break_system_enabled(target_state)
+    await broadcast_stats()
+    return {"status": "ok", "break_system_enabled": analytics.break_system_enabled}
+
 @app.post("/api/auto_deduct_excess")
 async def set_auto_deduct_excess_api(enabled: bool):
     """เปิด/ปิดโหมดหักลดยอดช่วงหลังอัตโนมัติเมื่อรับเกิน"""

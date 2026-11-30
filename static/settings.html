@@ -789,6 +789,22 @@
                 </div>
             </div>
 
+            <!-- Break Batches System Toggle Card -->
+            <div style="background: #FAF4FA; border: 1.5px solid rgba(142, 56, 144, 0.25); border-radius: 12px; padding: 14px 18px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+                <div>
+                    <div style="font-size: 14px; font-weight: 800; color: #5B185D; display: flex; align-items: center; gap: 8px;">
+                        <span>⏸️</span> ระบบแบ่งช่วงพักแถว (Break Batches System)
+                        <span id="settings-break-status-badge" style="font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 12px; background: #DEF7EC; color: #03543F; border: 1px solid #10B981;">🟢 เปิดใช้งานอยู่</span>
+                    </div>
+                    <div style="font-size: 12px; color: #64748B; margin-top: 4px;">
+                        สำหรับพิธีที่มีการพักครึ่งแถว หากปิดระบบจะเปลี่ยนเป็นการนับรวดเดียวจบ (Single Run) และซ่อนแถบสถานะพักแถวในหน้า Stage/Admin
+                    </div>
+                </div>
+                <button type="button" id="btn-settings-break-toggle" class="btn-action" style="background: linear-gradient(135deg, #6E2271, #4A154B); color: #fff; padding: 9px 18px; font-weight: 700; font-size: 13px; border-radius: 8px; cursor: pointer;" onclick="toggleBreakSystemSettings()">
+                    🔄 สลับ เปิด/ปิด ระบบพักแถว
+                </button>
+            </div>
+
             <!-- Session Switcher Buttons -->
             <div style="display: flex; gap: 10px; margin-bottom: 18px;">
                 <button type="button" class="btn-nav" id="btn-sess-m" style="background: linear-gradient(135deg, #F59E0B, #D97706); color: #fff; padding: 10px 22px; font-size: 14px; font-weight: 800;" onclick="switchSessionConfigTab('m')">
@@ -2074,6 +2090,49 @@
         // ==========================================
         let morningUniversities = [];
         let afternoonUniversities = [];
+        let currentBreakSystemEnabled = true;
+
+        async function toggleBreakSystemSettings() {
+            try {
+                const nextState = !currentBreakSystemEnabled;
+                const res = await fetch('/api/toggle_break_system', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ enabled: nextState })
+                });
+                const data = await res.json();
+                if (data.status === 'ok') {
+                    currentBreakSystemEnabled = data.break_system_enabled;
+                    updateBreakSystemUI(currentBreakSystemEnabled);
+                    showToast(currentBreakSystemEnabled ? '🟢 เปิดใช้งานระบบพักแถวแล้ว' : '⚪ ปิดระบบพักแถวแล้ว (นับรวดเดียว)');
+                }
+            } catch(e) {
+                showToast('❌ ผิดพลาด: ' + e.message);
+            }
+        }
+
+        function updateBreakSystemUI(enabled) {
+            currentBreakSystemEnabled = !!enabled;
+            const badge = document.getElementById('settings-break-status-badge');
+            const btn = document.getElementById('btn-settings-break-toggle');
+            if (badge) {
+                if (currentBreakSystemEnabled) {
+                    badge.textContent = '🟢 เปิดใช้งานอยู่';
+                    badge.style.background = '#DEF7EC';
+                    badge.style.color = '#03543F';
+                    badge.style.borderColor = '#10B981';
+                } else {
+                    badge.textContent = '⚪ ปิดระบบ (นับรวดเดียว)';
+                    badge.style.background = '#F1F5F9';
+                    badge.style.color = '#64748B';
+                    badge.style.borderColor = '#CBD5E1';
+                }
+            }
+            if (btn) {
+                btn.textContent = currentBreakSystemEnabled ? '⚪ ปิดระบบพักแถว (นับรวดเดียว)' : '🟢 เปิดใช้งานระบบพักแถว';
+            }
+        }
+
         let activeConfigSession = 'm';
 
         function switchSessionConfigTab(prefix) {
@@ -2520,6 +2579,9 @@
                     if (msg.type === "STATS_UPDATE") {
                         const d = msg.data;
                         window.saveStateBackupLocally(d);
+                        if (d.break_system_enabled !== undefined) {
+                            updateBreakSystemUI(d.break_system_enabled);
+                        }
                         const steady = document.getElementById('steady-pace-val');
                         if (steady) steady.innerHTML = `${d.avg_duration_sec}s <span style="font-size: 14px; font-weight: 600; color: #8A658F;">/ คน</span>`;
                         

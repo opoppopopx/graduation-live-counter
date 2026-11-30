@@ -535,16 +535,16 @@
             </span>
         </div>
         <div class="ceremony-sub-row">
-            <div class="sub-item green">
+            <div class="sub-item green" id="sub-pre-break-wrap">
                 <span>✅ ก่อนพัก:</span> <span id="pre-break-range">1-1,500</span>
                 <span id="pre-break-mini-badge" style="background: rgba(16,185,129,0.18); color:#059669; padding: 2px 7px; border-radius: 6px; font-size: 19px; font-weight: 800; padding: 2px 9px;">0/1,500</span>
             </div>
-            <div class="divider">|</div>
-            <div class="sub-item red">
+            <div class="divider" id="divider-pre-break">|</div>
+            <div class="sub-item red" id="sub-post-break-wrap">
                 <span>⏰ หลังพัก:</span> <span id="post-break-range">1,501-2,500</span>
                 <span id="post-break-mini-badge" style="background: rgba(239,68,68,0.14); color:#DC2626; padding: 2px 7px; border-radius: 6px; font-size: 19px; font-weight: 800; padding: 2px 9px;">รอเริ่ม</span>
             </div>
-            <div class="divider">|</div>
+            <div class="divider" id="divider-post-break">|</div>
             <div class="sub-item dark">
                 <span>รอบการรับ:</span> <span id="session-name">รอบเช้า</span> <span id="session-time" style="color: #0284C7; font-weight: 800;">(08:30 - 11:50 น.)</span>
             </div>
@@ -887,6 +887,19 @@
             }
 
             // Real-time Break Batches Update
+            const breakEnabled = (data.break_system_enabled !== false);
+            const breakStrip = document.querySelector('.break-progress-strip');
+            const preBreakWrap = document.getElementById('sub-pre-break-wrap');
+            const postBreakWrap = document.getElementById('sub-post-break-wrap');
+            const divPreBreak = document.getElementById('divider-pre-break');
+            const divPostBreak = document.getElementById('divider-post-break');
+
+            if (breakStrip) breakStrip.style.display = breakEnabled ? 'grid' : 'none';
+            if (preBreakWrap) preBreakWrap.style.display = breakEnabled ? 'inline-flex' : 'none';
+            if (postBreakWrap) postBreakWrap.style.display = breakEnabled ? 'inline-flex' : 'none';
+            if (divPreBreak) divPreBreak.style.display = breakEnabled ? 'inline' : 'none';
+            if (divPostBreak) divPostBreak.style.display = breakEnabled ? 'inline' : 'none';
+
             const preRange = data.pre_break_range || '1-1,500';
             const postRange = data.post_break_range || '1,501-2,500';
             const preCur = Number(data.pre_break_current) || 0;
