@@ -16,6 +16,7 @@ class VideoStreamReader:
         self.source_path = "0"
         self.is_running = False
         self.current_frame = None
+        self.frame_id = 0
         self.lock = threading.Lock()
         self.thread = None
         
@@ -39,6 +40,7 @@ class VideoStreamReader:
         """Allow external sources (e.g. browser getDisplayMedia) to push frames directly."""
         with self.lock:
             self.current_frame = frame
+            self.frame_id += 1
 
     def get_online_stream_url(self, online_url: str):
         """Extract stream URL or cache online video (YouTube / Facebook Live / Reels)."""
@@ -194,13 +196,14 @@ class VideoStreamReader:
                     cap = cv2.VideoCapture(index)
 
                 if cap and cap.isOpened():
-                    # Ultra-low latency: Buffer size = 1 frame (Prevents delay accumulation over hours)
+                    # Ultra-low latency: Buffer size = 1 frame & MJPG hardware compression to prevent YUY2 USB lag
                     cap.set(cv2.CAP_PROP_BUFFERSIZE, 1)
+                    cap.set(cv2.CAP_PROP_FOURCC, cv2.VideoWriter_fourcc(*'MJPG'))
                     # Request crisp 720p HD resolution from capture card / webcam
                     cap.set(cv2.CAP_PROP_FRAME_WIDTH, 1280)
                     cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 720)
                     cap.set(cv2.CAP_PROP_FPS, 30)
-                    logger.info(f"Connected to camera/capture card (index {index}) with Buffer=1, 720p requested.")
+                    logger.info(f"Connected to camera/capture card (index {index}) with MJPG, Buffer=1, 720p requested.")
                 else:
                     logger.warning(f"Could not open camera index {index}. Fallback to simulation.")
                     self.source_type = "simulation"
@@ -225,7 +228,7 @@ class VideoStreamReader:
                     self.source_type = "simulation"
             elif self.source_type in ["rtsp", "rtmp"]:
                 clean_path = str(self.source_path).strip().strip('"').strip("'")
-                os.environ["OPENCV_FFMPEG_CAPTURE_OPTIONS"] = "rtsp_transport;tcp|fflags;nobuffer|max_delay;500000"
+                os.environ["OPENCV_FFMPEG_CAPTURE_OPTIONS"] = "rtsp_transport;tcp|fflags;nobuffer|flags;low_delay|max_delay;0|analyzeduration;0|probesize;32"
                 cap = cv2.VideoCapture(clean_path, cv2.CAP_FFMPEG)
                 if not cap.isOpened():
                     cap = cv2.VideoCapture(clean_path)
@@ -436,7 +439,8 @@ class VideoStreamReader:
 
             if frame is not None:
                 with self.lock:
-                    self.current_frame = frame.copy()
+                    self.current_frame = frame
+                    self.frame_id += 1
 
         # Clean up
         if cap:
@@ -456,3 +460,9 @@ class VideoStreamReader:
             if self.current_frame is not None:
                 return self.current_frame.copy()
             return None
+
+    def get_latest_frame_with_id(self):
+        with self.lock:
+            if self.current_frame is not None:
+                return self.current_frame.copy(), self.frame_id
+            return None, self.frame_id

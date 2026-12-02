@@ -2201,7 +2201,7 @@
                     document.getElementById('source-badge').textContent = "Source: SCREEN CAPTURE (LIVE)";
 
                     screenInterval = setInterval(() => {
-                        if (screenWs && screenWs.readyState === WebSocket.OPEN && v.videoWidth > 0) {
+                        if (screenWs && screenWs.readyState === WebSocket.OPEN && screenWs.bufferedAmount < 65536 && v.videoWidth > 0) {
                             const maxW = 960;
                             const scale = Math.min(1.0, maxW / v.videoWidth);
                             c.width = Math.round(v.videoWidth * scale);

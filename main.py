@@ -217,28 +217,36 @@ async def startup_event():
 def shutdown_event():
     stream_reader.stop()
 
-# Frame generator for Admin Live Monitor
+# Frame generator for Admin Live Monitor (Low-latency: skip duplicate frames, zero artificial sleep)
 def generate_mjpeg_frames():
+    last_frame_id = -1
     while True:
         try:
-            frame = stream_reader.get_latest_frame()
-            if frame is not None:
-                annotated_frame, _ = pose_detector.process_frame(frame)
-                if annotated_frame is not None:
-                    ret, buffer = cv2.imencode('.jpg', annotated_frame, [cv2.IMWRITE_JPEG_QUALITY, 75])
-                    if ret:
-                        frame_bytes = buffer.tobytes()
-                        yield (b'--frame\r\n'
-                               b'Content-Type: image/jpeg\r\n\r\n' + frame_bytes + b'\r\n')
+            frame, frame_id = stream_reader.get_latest_frame_with_id()
+            if frame is None or frame_id == last_frame_id:
+                time.sleep(0.004)
+                continue
+            last_frame_id = frame_id
+            annotated_frame, _ = pose_detector.process_frame(frame)
+            if annotated_frame is not None:
+                ret, buffer = cv2.imencode('.jpg', annotated_frame, [cv2.IMWRITE_JPEG_QUALITY, 70])
+                if ret:
+                    frame_bytes = buffer.tobytes()
+                    yield (b'--frame\r\n'
+                           b'Content-Type: image/jpeg\r\n\r\n' + frame_bytes + b'\r\n')
         except Exception as e:
             logger.error(f"Error in frame generation: {e}")
-        time.sleep(0.020) # ~30-40fps smooth streaming
+            time.sleep(0.01)
 
 @app.get("/video_feed")
 def video_feed():
     return StreamingResponse(
         generate_mjpeg_frames(),
-        media_type="multipart/x-mixed-replace; boundary=frame"
+        media_type="multipart/x-mixed-replace; boundary=frame",
+        headers={
+            "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
+            "Pragma": "no-cache"
+        }
     )
 
 @app.websocket("/ws")
