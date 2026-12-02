@@ -1471,98 +1471,6 @@
             .report-kpi-card { background: #f8f9fa !important; border-color: #eee !important; color: black !important; }
             .report-kpi-num { color: #000 !important; }
         }
-
-        /* ==========================================
-           ⏸️ SIDE HOVER DRAWER FOR BREAK BATCHES
-           ========================================== */
-        .break-side-drawer {
-            position: fixed;
-            top: 50%;
-            right: 0;
-            transform: translateY(-50%) translateX(100%);
-            width: min(560px, 90vw);
-            max-height: 88vh;
-            z-index: 950;
-            background: #FFFFFF;
-            border: 2px solid rgba(142, 56, 144, 0.35);
-            border-right: none;
-            border-radius: 18px 0 0 18px;
-            box-shadow: -8px 4px 30px rgba(74, 21, 75, 0.18);
-            padding: 18px 20px;
-            transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
-            margin-bottom: 0 !important;
-        }
-
-        .break-side-drawer:hover,
-        .break-side-drawer.pinned,
-        .break-side-drawer.open {
-            transform: translateY(-50%) translateX(0);
-        }
-
-        .break-side-tab {
-            position: absolute;
-            left: -46px;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 46px;
-            padding: 16px 8px;
-            background: linear-gradient(180deg, #6E2271, #4A154B);
-            color: #FFFFFF;
-            border: 2px solid rgba(255, 255, 255, 0.25);
-            border-right: none;
-            border-radius: 14px 0 0 14px;
-            box-shadow: -4px 2px 14px rgba(74, 21, 75, 0.25);
-            cursor: pointer;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            user-select: none;
-            transition: background 0.2s;
-        }
-
-        .break-side-drawer:hover .break-side-tab,
-        .break-side-drawer.pinned .break-side-tab,
-        .break-side-drawer.open .break-side-tab {
-            background: linear-gradient(180deg, #8E3890, #5B185D);
-        }
-
-        .break-side-tab-text {
-            writing-mode: vertical-rl;
-            text-orientation: mixed;
-            font-size: 13px;
-            font-weight: 800;
-            letter-spacing: 0.5px;
-            white-space: nowrap;
-        }
-
-        .break-side-tab-arrow {
-            font-size: 13px;
-            font-weight: 900;
-            transition: transform 0.3s ease;
-        }
-
-        .break-side-drawer:hover .break-side-tab-arrow,
-        .break-side-drawer.pinned .break-side-tab-arrow,
-        .break-side-drawer.open .break-side-tab-arrow {
-            transform: rotate(180deg);
-        }
-
-        .break-side-content {
-            overflow-y: auto;
-            max-height: calc(88vh - 40px);
-        }
-
-        @media (max-width: 640px) {
-            .break-side-drawer {
-                width: 88vw;
-                padding: 14px;
-            }
-            #break-batches-body > div {
-                grid-template-columns: 1fr !important;
-            }
-        }
     </style>
 </head>
 <body>
@@ -1966,38 +1874,32 @@
                 </div> <!-- End quick-controls-body -->
             </div>
 
-            <!-- Real-Time Break Batch Progress Side Hover Drawer -->
-            <div class="break-side-drawer" id="card-break-batches">
-                <!-- Side Hover Tab Handle -->
-                <div class="break-side-tab" onclick="toggleBreakBatchesCard()" title="ชี้เมาส์หรือคลิกเพื่อเลื่อนดูสถิติพักแถว">
-                    <span class="break-side-tab-arrow">◀</span>
-                    <span id="break-tab-status-dot" style="width: 10px; height: 10px; border-radius: 50%; background: #10B981; border: 1.5px solid #fff; display: inline-block;"></span>
-                    <span style="font-size: 16px;">⏸️</span>
-                    <span class="break-side-tab-text">สถิติพักแถว</span>
-                </div>
-
-                <div class="break-side-content">
-                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
-                        <div class="card-title" style="margin-bottom: 0; font-size: 16px; font-weight: 900; color: #5B185D; display: flex; align-items: center; gap: 8px;">
-                            <span>⏸️</span> สถิติช่วงก่อนพัก & หลังพัก
-                        </div>
-                        <div style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
-                            <button type="button" id="btn-pin-break-drawer" onclick="toggleBreakDrawerPin()" class="btn-action" style="padding: 4px 10px; font-size: 12px; font-weight: 800; border-radius: 20px; background: #F8FAFC; color: #475569; border: 1.5px solid #CBD5E1; cursor: pointer; box-shadow: none;" title="ปักหมุดค้างไว้ / ยกเลิกปักหมุด">
-                                📌 ปักหมุด
-                            </button>
-                            <button type="button" id="btn-toggle-break-sys" onclick="toggleBreakSystem()" class="btn-action" style="padding: 4px 10px; font-size: 12px; font-weight: 800; border-radius: 20px; background: #FAF5FF; color: #6E2271; border: 1.5px solid #D8B4FE; cursor: pointer; transition: all 0.2s; box-shadow: none;" title="คลิกเพื่อสลับเปิด/ปิดระบบแบ่งช่วงพักแถว">
-                                <span id="btn-toggle-break-sys-text">🟢 ระบบพักแถว: เปิด</span>
-                            </button>
+            <!-- Real-Time Break Batch Progress Card (Collapsible with Arrow) -->
+            <div class="card" id="card-break-batches" style="margin-bottom: 20px; background: #FFFFFF; border: 2px solid rgba(142, 56, 144, 0.25); padding: 16px 20px; transition: all 0.25s;">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; cursor: pointer; user-select: none;" onclick="toggleBreakBatchesCard()" title="คลิกเพื่อพับเก็บหรือขยายสถิติช่วงก่อน-หลังพัก">
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        <button type="button" id="btn-toggle-break-arrow" style="background: #F3E8F5; border: 2px solid rgba(142, 56, 144, 0.35); color: #5B185D; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 900; cursor: pointer; transition: transform 0.2s;" title="คลิกเพื่อพับเก็บ / ขยาย">
+                            <span id="break-arrow-icon">▼</span>
+                        </button>
+                        <div>
+                            <div class="card-title" style="margin-bottom: 0; font-size: 18px; font-weight: 900; color: #5B185D; display: flex; align-items: center; gap: 8px;">
+                                <span>⏸️</span> สถิตินับแยกช่วงก่อนพัก & หลังพัก (Break Batches)
+                                <span id="break-toggle-hint" style="font-size: 13px; color: #8A658F; font-weight: 700; margin-left: 4px;">(คลิกเพื่อพับเก็บ ▲)</span>
+                            </div>
                         </div>
                     </div>
-                    <div style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-bottom: 8px;">
-                        <span id="admin-auto-deduct-badge" style="font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 20px; background: rgba(56, 189, 248, 0.15); color: #0284C7; border: 1.5px solid rgba(56, 189, 248, 0.4);" title="เมื่อรับเกินระบบจะหักลดจากยอดช่วงหลังหรือรอบบ่ายให้อัตโนมัติ">
+                    <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;" onclick="event.stopPropagation()">
+                        <button type="button" id="btn-toggle-break-sys" onclick="toggleBreakSystem()" class="btn-action" style="padding: 5px 12px; font-size: 13px; font-weight: 800; border-radius: 20px; background: #FAF5FF; color: #6E2271; border: 1.5px solid #D8B4FE; cursor: pointer; transition: all 0.2s; box-shadow: none;" title="คลิกเพื่อสลับเปิด/ปิดระบบแบ่งช่วงพักแถว">
+                            <span id="btn-toggle-break-sys-text">🟢 ระบบพักแถว: เปิด</span>
+                        </button>
+                        <span id="admin-auto-deduct-badge" style="font-size: 13px; font-weight: 800; padding: 5px 14px; border-radius: 20px; background: rgba(56, 189, 248, 0.15); color: #0284C7; border: 1.5px solid rgba(56, 189, 248, 0.4);" title="เมื่อรับเกินระบบจะหักลดจากยอดช่วงหลังหรือรอบบ่ายให้อัตโนมัติ">
                             ⚡ หักลดยอดข้างหลังอัตโนมัติ (Auto-Deduct ON)
                         </span>
-                        <span id="admin-stage-badge" style="font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 20px; background: rgba(16, 185, 129, 0.2); color: #047857; border: 1.5px solid rgba(16, 185, 129, 0.5);">
+                        <span id="admin-stage-badge" style="font-size: 13px; font-weight: 800; padding: 5px 14px; border-radius: 20px; background: rgba(16, 185, 129, 0.2); color: #047857; border: 1.5px solid rgba(16, 185, 129, 0.5);">
                             🟢 กำลังรับช่วงก่อนพัก
                         </span>
                     </div>
+                </div>
 
                 <!-- Break Disabled Banner (แสดงเมื่อปิดระบบพักแถว) -->
                 <div id="break-disabled-banner" style="display: none; background: #F8FAFC; border: 1.5px dashed #CBD5E1; border-radius: 14px; padding: 18px 24px; text-align: center; margin-top: 14px;">
@@ -2050,7 +1952,6 @@
                         </div>
                     </div>
                 </div>
-                </div> <!-- End break-side-content -->
             </div>
 
 
@@ -2761,60 +2662,50 @@
         }
         
         // ==========================================
-        // ⏸️ SIDE HOVER DRAWER FOR BREAK BATCHES
+        // ⏸️ COLLAPSIBLE BREAK BATCHES CARD
         // ==========================================
         let lastBreakSystemEnabled = true;
 
-        function isBreakDrawerPinned() {
-            return localStorage.getItem('break_drawer_pinned') === 'true';
+        function isBreakBatchesCardOpen() {
+            return localStorage.getItem('break_batches_open') !== 'false';
         }
 
         function renderBreakBatchesCardState() {
-            const card = document.getElementById('card-break-batches');
+            const isOpen = isBreakBatchesCardOpen();
             const body = document.getElementById('break-batches-body');
             const banner = document.getElementById('break-disabled-banner');
-            const pinBtn = document.getElementById('btn-pin-break-drawer');
-            const statusDot = document.getElementById('break-tab-status-dot');
-
-            const pinned = isBreakDrawerPinned();
-            if (card) {
-                card.classList.toggle('pinned', pinned);
-            }
-            if (pinBtn) {
-                pinBtn.textContent = pinned ? '📍 ปักหมุดอยู่' : '📌 ปักหมุด';
-                pinBtn.style.background = pinned ? '#F3E8F5' : '#F8FAFC';
-                pinBtn.style.color = pinned ? '#5B185D' : '#475569';
-                pinBtn.style.borderColor = pinned ? '#C084FC' : '#CBD5E1';
-            }
-            if (statusDot) {
-                statusDot.style.background = lastBreakSystemEnabled ? '#10B981' : '#94A3B8';
-            }
-
-            if (!lastBreakSystemEnabled) {
-                if (banner) banner.style.display = 'block';
-                if (body) body.style.display = 'none';
-            } else {
-                if (banner) banner.style.display = 'none';
-                if (body) body.style.display = 'block';
-            }
-        }
-
-        function toggleBreakDrawerPin() {
-            const nextPinned = !isBreakDrawerPinned();
-            try { localStorage.setItem('break_drawer_pinned', nextPinned ? 'true' : 'false'); } catch (e) {}
+            const arrow = document.getElementById('break-arrow-icon');
+            const hint = document.getElementById('break-toggle-hint');
             const card = document.getElementById('card-break-batches');
-            if (card && !nextPinned) card.classList.remove('open');
-            renderBreakBatchesCardState();
+
+            if (!isOpen) {
+                // พับเก็บอยู่ -> ซ่อนทั้งเนื้อหาและป้ายเตือน ไม่ให้โผล่ออกมารบกวน
+                if (body) body.style.display = 'none';
+                if (banner) banner.style.display = 'none';
+                if (arrow) arrow.textContent = '▶';
+                if (hint) hint.textContent = '(คลิกเพื่อขยายดูสถิติ ▾)';
+                if (card) card.style.padding = '12px 20px';
+            } else {
+                // เปิดขยายอยู่ -> แสดงเนื้อหาตามสถานะระบบพักแถว
+                if (arrow) arrow.textContent = '▼';
+                if (hint) hint.textContent = '(คลิกเพื่อพับเก็บ ▲)';
+                if (card) card.style.padding = '16px 20px';
+
+                if (!lastBreakSystemEnabled) {
+                    if (banner) banner.style.display = 'block';
+                    if (body) body.style.display = 'none';
+                } else {
+                    if (banner) banner.style.display = 'none';
+                    if (body) body.style.display = 'block';
+                }
+            }
         }
 
         function toggleBreakBatchesCard(forceState) {
-            const card = document.getElementById('card-break-batches');
-            if (!card) return;
-            if (forceState !== undefined) {
-                card.classList.toggle('open', !!forceState);
-            } else {
-                card.classList.toggle('open');
-            }
+            const currentOpen = isBreakBatchesCardOpen();
+            const shouldOpen = (forceState !== undefined) ? forceState : !currentOpen;
+            try { localStorage.setItem('break_batches_open', shouldOpen ? 'true' : 'false'); } catch (e) {}
+            renderBreakBatchesCardState();
         }
 
         function initBreakBatchesCollapse() {
