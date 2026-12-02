@@ -369,21 +369,9 @@
             color: #B45309 !important;
             font-weight: 600 !important;
         }
-        body.theme-purple-yellow button[onclick*="triggerSyncTargetToActual"] {
-            background: #FFFFFF !important;
-            border: 1.5px solid rgba(142, 56, 144, 0.25) !important;
-            color: #5B185D !important;
-            font-weight: 800 !important;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.05) !important;
-        }
-        body.theme-purple-yellow button[onclick*="triggerSyncTargetToActual"] span[style*="color: #7DD3FC"] {
-            color: #7B247D !important;
-            font-weight: 600 !important;
-        }
         body.theme-purple-yellow #btn-pause:hover,
         body.theme-purple-yellow .btn-reset:hover,
-        body.theme-purple-yellow #btn-break-phase:hover,
-        body.theme-purple-yellow button[onclick*="triggerSyncTargetToActual"]:hover {
+        body.theme-purple-yellow #btn-break-phase:hover {
             background: #F9FAFB !important;
             transform: translateY(-1px);
             box-shadow: 0 3px 8px rgba(0,0,0,0.08) !important;
@@ -1839,14 +1827,11 @@
                         </button>
                     </div>
 
-                    <!-- 3. Live Ceremony Interventions: Break & Sync -->
-                    <div id="operator-actions-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px;">
+                    <!-- 3. Live Ceremony Interventions: Break -->
+                    <div id="operator-actions-grid" style="display: grid; grid-template-columns: 1fr; gap: 8px; margin-bottom: 10px;">
                         <button class="btn-action" id="btn-break-phase" style="height: 44px; min-height: 44px; padding: 0 12px; font-size: 14.5px; font-weight: 800; background: #FFFFFF; border: 1.5px solid rgba(142, 56, 144, 0.25); color: #92400E; border-radius: 10px; display: flex; align-items: center; justify-content: center; gap: 6px; text-align: center; cursor: pointer; box-sizing: border-box; box-shadow: 0 1px 3px rgba(0,0,0,0.05);" onclick="handleBreakButtonClick()" title="ใช้เมื่อประธานสั่งพักแถว">
                             <span id="btn-break-text" style="font-size: 14.5px; font-weight: 800;">⏸️ พักแถว</span>
                             <span id="btn-break-subtext" style="display: none;"></span>
-                        </button>
-                        <button class="btn-action" style="height: 44px; min-height: 44px; padding: 0 12px; font-size: 14.5px; font-weight: 800; background: #FFFFFF; border: 1.5px solid rgba(142, 56, 144, 0.25); color: #5B185D; border-radius: 10px; display: flex; align-items: center; justify-content: center; gap: 6px; text-align: center; cursor: pointer; box-sizing: border-box; box-shadow: 0 1px 3px rgba(0,0,0,0.05);" onclick="triggerSyncTargetToActual()" title="ปรับเป้าหมายให้เท่ากับยอดรับจริงทันที">
-                            <span style="font-size: 14.5px; font-weight: 800;">🎯 ปรับเป้า = ยอดจริง</span>
                         </button>
                     </div>
 
@@ -2760,18 +2745,6 @@
                 }
             } catch(e) {
                 showToast('❌ ข้อผิดพลาด: ' + e.message);
-            }
-        }
-
-        async function triggerSyncTargetToActual() {
-            if (confirm("ยืนยันปรับเป้าหมายรอบนี้ให้เท่ากับยอดคนรับจริงขณะนี้ (คนขาด/เกิน ปิดงาน 100%) หรือไม่?")) {
-                try {
-                    const res = await fetch('/api/target_sync_actual', { method: 'POST' });
-                    const d = await res.json();
-                    showToast(`🎯 ปรับเป้าหมายให้เท่ากับยอดจริง ${Number(d.total_target).toLocaleString()} คนเรียบร้อย (100% พอดี)`);
-                } catch (err) {
-                    showToast("❌ ปรับเป้าหมายไม่สำเร็จ: " + err.message);
-                }
             }
         }
 
@@ -4011,7 +3984,8 @@
                             btnBreak.style.display = breakEnabled ? 'flex' : 'none';
                         }
                         if (opActionsGrid) {
-                            opActionsGrid.style.gridTemplateColumns = breakEnabled ? '1fr 1fr' : '1fr';
+                            opActionsGrid.style.display = breakEnabled ? 'grid' : 'none';
+                            opActionsGrid.style.gridTemplateColumns = '1fr';
                         }
 
                         if (btnBreak && btnBreakText && btnBreakSubtext) {
