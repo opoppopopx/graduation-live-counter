@@ -880,6 +880,77 @@
             width: 100%;
             height: 100%;
             object-fit: contain;
+            pointer-events: none;
+            user-select: none;
+            -webkit-user-drag: none;
+        }
+
+        .video-zoom-stage {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-origin: 50% 50%;
+            transition: transform 0.1s ease-out;
+            will-change: transform;
+        }
+
+        .video-box.is-zoomed {
+            cursor: grab;
+        }
+
+        .video-box.is-panning {
+            cursor: grabbing !important;
+        }
+
+        .video-box.is-panning .video-zoom-stage {
+            transition: none !important;
+        }
+
+        .video-zoom-toolbar {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            z-index: 45;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: rgba(15, 23, 42, 0.78);
+            backdrop-filter: blur(8px);
+            border: 1.5px solid rgba(255, 255, 255, 0.22);
+            border-radius: 10px;
+            padding: 4px 6px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+            user-select: none;
+        }
+
+        .video-zoom-btn {
+            background: rgba(255, 255, 255, 0.14);
+            color: #FFFFFF;
+            border: none;
+            border-radius: 6px;
+            width: 26px;
+            height: 26px;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.15s;
+        }
+
+        .video-zoom-btn:hover {
+            background: rgba(255, 255, 255, 0.28);
+        }
+
+        .video-zoom-label {
+            color: #FDE047;
+            font-size: 12px;
+            font-weight: 800;
+            padding: 0 6px;
+            min-width: 52px;
+            text-align: center;
+            cursor: pointer;
         }
 
         .source-badge {
@@ -1560,8 +1631,9 @@
 
             <!-- Video Feed Frame -->
             <div class="video-box" id="video-box">
-                <img src="/video_feed" id="video-stream" alt="Live Camera / Stream Feed">
                 <div class="source-badge" id="source-badge">Source: Simulation Mode</div>
+                <div class="video-zoom-stage" id="video-zoom-stage">
+                    <img src="/video_feed" id="video-stream" alt="Live Camera / Stream Feed">
                 
                 <!-- 1. Person ROI Box (Purple) -->
                 <div id="roi-person" class="roi-interactive-box roi-person" data-zone="person" style="left: 25%; top: 20%; width: 33%; height: 68%;">
@@ -1594,6 +1666,16 @@
                     <div style="position: absolute; bottom: 4px; left: 6px; font-size: 11px; font-weight: 700; color: #fff; background: rgba(239, 68, 68, 0.92); padding: 2px 7px; border-radius: 4px; pointer-events: none;">
                         🚫 กรอบที่ 3: ท่านประธาน (พื้นที่ยกเว้น ไม่นับ)
                     </div>
+                </div>
+
+                </div> <!-- End video-zoom-stage -->
+
+                <!-- Client-Side Preview Zoom Controls (Does NOT affect main signal) -->
+                <div class="video-zoom-toolbar" onclick="event.stopPropagation()" onmousedown="event.stopPropagation()" title="ซูมดูภาพตัวอย่างอย่างอิสระ (ไม่กระทบสัญญาณภาพหลักและ AI)">
+                    <button type="button" class="video-zoom-btn" onclick="stepPreviewZoom(-0.25)" title="ซูมออก">➖</button>
+                    <span class="video-zoom-label" id="video-zoom-label" onclick="resetPreviewZoom()" title="คลิกเพื่อรีเซ็ตซูมเป็น 1.0x">🔍 1.0x</span>
+                    <button type="button" class="video-zoom-btn" onclick="stepPreviewZoom(0.25)" title="ซูมเข้า">➕</button>
+                    <button type="button" class="video-zoom-btn" id="btn-reset-preview-zoom" onclick="resetPreviewZoom()" style="width: auto; padding: 0 7px; font-size: 11px; display: none;" title="รีเซ็ตซูม">↺ 1x</button>
                 </div>
 
                 <!-- ROI Lock Toggle Button -->
@@ -4169,6 +4251,7 @@
         const handBoxEl = document.getElementById('roi-hand');
         const excludeBoxEl = document.getElementById('roi-exclude');
         const videoBoxEl = document.getElementById('video-box');
+        const videoZoomStageEl = document.getElementById('video-zoom-stage');
         const lockBtnEl = document.getElementById('roi-lock-btn');
         const lockIconEl = document.getElementById('lock-icon');
         const lockTextEl = document.getElementById('lock-text');
@@ -4230,6 +4313,114 @@
         }
         fetchInitialRois();
 
+        // ==========================================
+        // 🔍 CLIENT-SIDE FREE ZOOM & PAN (Non-destructive to main signal)
+        // ==========================================
+        let previewZoom = 1.0;
+        let previewPanX = 0;
+        let previewPanY = 0;
+        let isPanningPreview = false;
+        let panStartX = 0;
+        let panStartY = 0;
+        let panOriginX = 0;
+        let panOriginY = 0;
+
+        function clampPreviewPan() {
+            if (!videoBoxEl || previewZoom <= 1.0) {
+                previewPanX = 0;
+                previewPanY = 0;
+                return;
+            }
+            const rect = videoBoxEl.getBoundingClientRect();
+            const maxX = ((previewZoom - 1) * rect.width) / 2;
+            const maxY = ((previewZoom - 1) * rect.height) / 2;
+            previewPanX = Math.max(-maxX, Math.min(maxX, previewPanX));
+            previewPanY = Math.max(-maxY, Math.min(maxY, previewPanY));
+        }
+
+        function applyPreviewZoomTransform() {
+            clampPreviewPan();
+            if (videoZoomStageEl) {
+                videoZoomStageEl.style.transform = `translate(${previewPanX}px, ${previewPanY}px) scale(${previewZoom})`;
+            }
+            if (videoBoxEl) {
+                videoBoxEl.classList.toggle('is-zoomed', previewZoom > 1.0);
+            }
+            const lbl = document.getElementById('video-zoom-label');
+            const rst = document.getElementById('btn-reset-preview-zoom');
+            if (lbl) lbl.textContent = `🔍 ${previewZoom.toFixed(1)}x`;
+            if (rst) rst.style.display = previewZoom > 1.01 ? 'inline-flex' : 'none';
+        }
+
+        function stepPreviewZoom(delta, anchorClientX, anchorClientY) {
+            const oldZoom = previewZoom;
+            const nextZoom = Math.max(1.0, Math.min(5.0, Math.round((oldZoom + delta) * 100) / 100));
+            if (nextZoom === oldZoom) return;
+
+            if (anchorClientX !== undefined && anchorClientY !== undefined && videoBoxEl) {
+                const rect = videoBoxEl.getBoundingClientRect();
+                const cx = anchorClientX - (rect.left + rect.width / 2);
+                const cy = anchorClientY - (rect.top + rect.height / 2);
+                const ratio = nextZoom / oldZoom;
+                previewPanX = cx - (cx - previewPanX) * ratio;
+                previewPanY = cy - (cy - previewPanY) * ratio;
+            }
+
+            previewZoom = nextZoom;
+            applyPreviewZoomTransform();
+        }
+
+        function resetPreviewZoom() {
+            previewZoom = 1.0;
+            previewPanX = 0;
+            previewPanY = 0;
+            applyPreviewZoomTransform();
+        }
+
+        if (videoBoxEl) {
+            videoBoxEl.addEventListener('wheel', (e) => {
+                e.preventDefault();
+                const step = e.deltaY < 0 ? 0.25 : -0.25;
+                stepPreviewZoom(step, e.clientX, e.clientY);
+            }, { passive: false });
+
+            videoBoxEl.addEventListener('mousedown', (e) => {
+                if (e.button !== 0 || previewZoom <= 1.0) return;
+                if (e.target.closest('.video-zoom-toolbar') || e.target.closest('#roi-lock-btn')) return;
+                if (!isRoiLocked && e.target.closest('.roi-interactive-box')) return;
+                isPanningPreview = true;
+                panStartX = e.clientX;
+                panStartY = e.clientY;
+                panOriginX = previewPanX;
+                panOriginY = previewPanY;
+                videoBoxEl.classList.add('is-panning');
+                e.preventDefault();
+            });
+
+            window.addEventListener('mousemove', (e) => {
+                if (!isPanningPreview) return;
+                previewPanX = panOriginX + (e.clientX - panStartX);
+                previewPanY = panOriginY + (e.clientY - panStartY);
+                applyPreviewZoomTransform();
+            });
+
+            window.addEventListener('mouseup', () => {
+                if (isPanningPreview) {
+                    isPanningPreview = false;
+                    if (videoBoxEl) videoBoxEl.classList.remove('is-panning');
+                }
+            });
+
+            videoBoxEl.addEventListener('dblclick', (e) => {
+                if (e.target.closest('.video-zoom-toolbar') || e.target.closest('#roi-lock-btn')) return;
+                if (previewZoom > 1.0) {
+                    resetPreviewZoom();
+                } else {
+                    stepPreviewZoom(1.0, e.clientX, e.clientY);
+                }
+            });
+        }
+
         function bindRoiEvents(boxEl, zoneName) {
             boxEl.addEventListener('pointerdown', (e) => {
                 if (isRoiLocked) return;
@@ -4264,7 +4455,7 @@
 
         function onRoiPointerMove(e) {
             if (!isDragging && !isResizing) return;
-            const vRect = videoBoxEl.getBoundingClientRect();
+            const vRect = (videoZoomStageEl || videoBoxEl).getBoundingClientRect();
             if (vRect.width === 0 || vRect.height === 0) return;
 
             const boxEl = (activeDragZone === 'person') ? personBoxEl : ((activeDragZone === 'exclude') ? excludeBoxEl : handBoxEl);
