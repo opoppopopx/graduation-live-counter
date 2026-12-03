@@ -368,12 +368,24 @@
             color: #B45309 !important;
             font-weight: 600 !important;
         }
-        body.theme-purple-yellow #btn-pause:hover,
+        body.theme-purple-yellow #btn-pause:not(.is-paused-active):hover,
         body.theme-purple-yellow .btn-reset:hover,
         body.theme-purple-yellow #btn-break-phase:hover {
             background: #F9FAFB !important;
             transform: translateY(-1px);
             box-shadow: 0 3px 8px rgba(0,0,0,0.08) !important;
+        }
+        body.theme-purple-yellow #btn-pause.is-paused-active {
+            background: #10B981 !important;
+            border-color: #059669 !important;
+            color: #FFFFFF !important;
+        }
+        body.theme-purple-yellow #btn-pause.is-paused-active:hover {
+            background: #059669 !important;
+            border-color: #047857 !important;
+            color: #FFFFFF !important;
+            transform: translateY(-1px);
+            box-shadow: 0 3px 8px rgba(16,185,129,0.3) !important;
         }
         body.theme-purple-yellow #quick-uni-status-bar {
             background: #FAF4FA !important;
@@ -2583,8 +2595,7 @@
                 });
             } catch (e) {}
         }
-        window.addEventListener('DOMContentLoaded', ensureAdminAutoMode);
-        window.addEventListener('focus', ensureAdminAutoMode);
+// Pause state persists across page switches/focus (do not auto-unpause)
 
         async function updateTarget() {
             const val = parseInt(document.getElementById('target-input').value);
