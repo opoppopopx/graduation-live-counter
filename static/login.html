@@ -10,18 +10,18 @@
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Sarabun:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary: #8E3890;
-            --primary-dark: #6E2271;
-            --primary-deep: #4A124D;
-            --accent: #F59E0B;
-            --accent-gold: #D97706;
-            --bg-dark: #120A17;
-            --card-bg: rgba(255, 255, 255, 0.96);
-            --card-border: rgba(142, 56, 144, 0.25);
-            --text-main: #2A122D;
-            --text-muted: #6B4E70;
-            --error-red: #EF4444;
-            --success-green: #10B981;
+            --primary: #111111;
+            --primary-dark: #000000;
+            --primary-deep: #111111;
+            --accent: #333333;
+            --accent-gold: #111111;
+            --bg-dark: #F5F5F5;
+            --card-bg: #FFFFFF;
+            --card-border: #111111;
+            --text-main: #111111;
+            --text-muted: #555555;
+            --error-red: #111111;
+            --success-green: #111111;
         }
 
         * {
@@ -33,7 +33,7 @@
 
         body {
             min-height: 100vh;
-            background: radial-gradient(circle at top right, #3C1340 0%, #1A071E 50%, #0D0310 100%);
+            background: #F4F4F5;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -54,16 +54,8 @@
             pointer-events: none;
             z-index: 0;
         }
-        .glow-1 {
-            top: -100px;
-            right: -80px;
-            background: #A855F7;
-        }
-        .glow-2 {
-            bottom: -120px;
-            left: -80px;
-            background: #F59E0B;
-            opacity: 0.18;
+        .glow-1, .glow-2 {
+            display: none;
         }
 
         /* Login Card */
@@ -87,12 +79,11 @@
         }
 
         .login-card {
-            background: var(--card-bg);
-            border: 2px solid var(--card-border);
-            border-radius: 24px;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.1);
+            background: #FFFFFF;
+            border: 2px solid #111111;
+            border-radius: 18px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
             padding: 36px 32px 30px;
-            backdrop-filter: blur(16px);
         }
 
         .brand-header {
@@ -104,7 +95,7 @@
             height: 76px;
             width: auto;
             object-fit: contain;
-            filter: drop-shadow(0 6px 14px rgba(110, 34, 113, 0.35));
+            filter: grayscale(100%) contrast(1.1);
             margin-bottom: 12px;
             transition: transform 0.25s ease;
         }
@@ -121,15 +112,15 @@
         }
 
         .sub-name {
-            font-size: 13px;
+            font-size: 12px;
             font-weight: 800;
-            color: #B45309;
-            background: #FEF3C7;
+            color: #111111;
+            background: #F4F4F5;
             display: inline-block;
             padding: 3px 12px;
-            border-radius: 8px;
+            border-radius: 6px;
             margin-top: 6px;
-            border: 1px solid rgba(245, 158, 11, 0.35);
+            border: 1px solid #D4D4D8;
             letter-spacing: 0.5px;
         }
 
@@ -159,14 +150,14 @@
             to { opacity: 1; transform: translateY(0); }
         }
         .alert-error {
-            background: #FEE2E2;
-            color: #991B1B;
-            border: 1.5px solid #FCA5A5;
+            background: #F4F4F5;
+            color: #111111;
+            border: 1.5px solid #111111;
         }
         .alert-success {
-            background: #D1FAE5;
-            color: #065F46;
-            border: 1.5px solid #6EE7B7;
+            background: #111111;
+            color: #FFFFFF;
+            border: 1.5px solid #111111;
         }
 
         /* Form Group */
@@ -200,21 +191,21 @@
         .form-control {
             width: 100%;
             height: 48px;
-            padding: 0 44px 0 44px;
+            padding: 0 16px;
             font-size: 15px;
             font-weight: 600;
-            color: #1F2937;
-            background: #FAF5FF;
-            border: 2px solid rgba(142, 56, 144, 0.22);
-            border-radius: 12px;
+            color: #111111;
+            background: #FFFFFF;
+            border: 1.5px solid #D4D4D8;
+            border-radius: 10px;
             outline: none;
             transition: all 0.2s ease;
         }
 
         .form-control:focus {
             background: #FFFFFF;
-            border-color: var(--primary);
-            box-shadow: 0 0 0 4px rgba(142, 56, 144, 0.15);
+            border-color: #111111;
+            box-shadow: 0 0 0 3px rgba(17, 17, 17, 0.1);
         }
 
         .toggle-password-btn {
@@ -223,8 +214,9 @@
             background: none;
             border: none;
             cursor: pointer;
-            font-size: 17px;
-            color: #94A3B8;
+            font-size: 13px;
+            font-weight: 700;
+            color: #555555;
             padding: 6px;
             display: flex;
             align-items: center;
@@ -264,15 +256,15 @@
         /* Submit Button */
         .btn-submit {
             width: 100%;
-            height: 52px;
-            background: linear-gradient(135deg, #8E3890 0%, #6E2271 100%);
+            height: 50px;
+            background: #111111;
             color: #FFFFFF;
             border: none;
-            border-radius: 14px;
+            border-radius: 10px;
             font-size: 16px;
             font-weight: 800;
             cursor: pointer;
-            box-shadow: 0 6px 18px rgba(110, 34, 113, 0.35);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -281,9 +273,9 @@
         }
 
         .btn-submit:hover {
-            background: linear-gradient(135deg, #9C3EA0 0%, #7D2881 100%);
-            box-shadow: 0 8px 24px rgba(110, 34, 113, 0.45);
-            transform: translateY(-1.5px);
+            background: #27272A;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+            transform: translateY(-1px);
         }
 
         .btn-submit:active {
@@ -343,7 +335,7 @@
             text-align: center;
             font-size: 13px;
             font-weight: 700;
-            color: rgba(255, 255, 255, 0.75);
+            color: #71717A;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -352,7 +344,7 @@
         }
 
         .public-links a {
-            color: #FBBF24;
+            color: #27272A;
             text-decoration: none;
             transition: all 0.2s ease;
             display: inline-flex;
@@ -360,7 +352,7 @@
             gap: 5px;
         }
         .public-links a:hover {
-            color: #FDE68A;
+            color: #000000;
             text-decoration: underline;
         }
 
@@ -392,7 +384,7 @@
                 <h1 class="uni-name">มหาวิทยาลัยราชภัฏบุรีรัมย์</h1>
                 <div class="sub-name">AI LIVE CEREMONY COUNTER</div>
                 <div class="login-heading">
-                    <span>🔒 เข้าสู่ระบบแผงควบคุมผู้ดูแล (Admin Access)</span>
+                    <span>เข้าสู่ระบบแผงควบคุมผู้ดูแล (Admin Access)</span>
                 </div>
             </div>
 
@@ -405,8 +397,7 @@
                 <div class="form-group">
                     <label class="form-label" for="username">ชื่อผู้ใช้งาน (Username)</label>
                     <div class="input-wrapper">
-                        <span class="input-icon">👤</span>
-                        <input type="text" id="username" class="form-control" placeholder="กรอกชื่อผู้ใช้..." autocomplete="username" required autofocus>
+                                                <input type="text" id="username" class="form-control" placeholder="กรอกชื่อผู้ใช้..." autocomplete="username" required autofocus>
                     </div>
                 </div>
 
@@ -414,10 +405,9 @@
                 <div class="form-group">
                     <label class="form-label" for="password">รหัสผ่าน (Password)</label>
                     <div class="input-wrapper">
-                        <span class="input-icon">🔑</span>
-                        <input type="password" id="password" class="form-control" placeholder="กรอกรหัสผ่าน..." autocomplete="current-password" required>
+                                                <input type="password" id="password" class="form-control" placeholder="กรอกรหัสผ่าน..." autocomplete="current-password" style="padding-right: 60px;" required>
                         <button type="button" class="toggle-password-btn" onclick="togglePasswordVisibility()" title="แสดง/ซ่อนรหัสผ่าน">
-                            <span id="eye-icon">👁️</span>
+                            <span id="eye-icon">แสดง</span>
                         </button>
                     </div>
                 </div>
@@ -432,7 +422,7 @@
 
                 <!-- Submit Button -->
                 <button type="submit" id="btn-login" class="btn-submit">
-                    <span id="btn-text">เข้าสู่ระบบแอดมิน ➔</span>
+                    <span id="btn-text">เข้าสู่ระบบแอดมิน</span>
                     <span id="btn-spinner" class="spinner"></span>
                 </button>
             </form>
@@ -442,11 +432,11 @@
         <!-- Public Screens Links (No login required) -->
         <div class="public-links">
             <a href="/stage" target="_blank" title="เปิดจอแสดงผลหน้างานโดยตรง ไม่ต้องล็อกอิน">
-                📺 จอแสดงผลหน้างาน (Stage)
+                จอแสดงผลหน้างาน (Stage)
             </a>
             <span>•</span>
             <a href="/overlay" target="_blank" title="สำหรับใช้ใน OBS Studio">
-                🎬 หน้า OBS Overlay
+                หน้า OBS Overlay
             </a>
         </div>
     </div>
@@ -476,10 +466,10 @@
             const eyeIcon = document.getElementById('eye-icon');
             if (pwdInput.type === 'password') {
                 pwdInput.type = 'text';
-                eyeIcon.textContent = '🙈';
+                eyeIcon.textContent = 'ซ่อน';
             } else {
                 pwdInput.type = 'password';
-                eyeIcon.textContent = '👁️';
+                eyeIcon.textContent = 'แสดง';
             }
         }
 
@@ -513,7 +503,7 @@
             const remember = rememberInput.checked;
 
             if (!username || !password) {
-                showAlert('⚠️ กรุณากรอกชื่อผู้ใช้และรหัสผ่านให้ครบถ้วน');
+                showAlert('กรุณากรอกชื่อผู้ใช้และรหัสผ่านให้ครบถ้วน');
                 return;
             }
 
@@ -536,7 +526,7 @@
                 const result = await response.json();
 
                 if (response.ok && result.success) {
-                    showAlert('✅ เข้าสู่ระบบสำเร็จ กำลังนำท่านเข้าสู่ระบบ...', 'success');
+                    showAlert('เข้าสู่ระบบสำเร็จ กำลังนำท่านเข้าสู่ระบบ...', 'success');
                     
                     // Store token in localStorage / sessionStorage for client scripts
                     if (result.token) {
@@ -552,18 +542,18 @@
                         window.location.href = redirectUrl;
                     }, 600);
                 } else {
-                    showAlert(`❌ ${result.detail || 'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง'}`);
+                    showAlert(`${result.detail || 'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง'}`);
                     btnLogin.disabled = false;
-                    btnText.textContent = 'เข้าสู่ระบบแอดมิน ➔';
+                    btnText.textContent = 'เข้าสู่ระบบแอดมิน';
                     btnSpinner.style.display = 'none';
                     passwordInput.value = '';
                     passwordInput.focus();
                 }
             } catch (error) {
                 console.error('Login error:', error);
-                showAlert('❌ ไม่สามารถเชื่อมต่อกับเซิร์ฟเวอร์ได้ กรุณาตรวจสอบว่าระบบกำลังทำงานอยู่');
+                showAlert('ไม่สามารถเชื่อมต่อกับเซิร์ฟเวอร์ได้ กรุณาตรวจสอบว่าระบบกำลังทำงานอยู่');
                 btnLogin.disabled = false;
-                btnText.textContent = 'เข้าสู่ระบบแอดมิน ➔';
+                btnText.textContent = 'เข้าสู่ระบบแอดมิน';
                 btnSpinner.style.display = 'none';
             }
         }
