@@ -461,9 +461,6 @@ class GraduationPoseDetector:
         # Person zone
         p_color = (200, 100, 255) if person_present else (100, 60, 130)
         cv2.rectangle(frame, (px1, py1), (px2, py2), p_color, 2)
-        cv2.rectangle(frame, (px1, max(0, py1 - 22)), (px1 + 200, py1), (20, 15, 30), -1)
-        cv2.putText(frame, "1. คน: ตรวจพบ" if person_present else "1. คน: รอ...",
-                    (px1 + 4, py1 - 6), cv2.FONT_HERSHEY_SIMPLEX, 0.42, p_color, 1)
 
         # Hand zone state display
         state_colors = {
@@ -492,9 +489,6 @@ class GraduationPoseDetector:
         overlay = frame.copy()
         cv2.rectangle(overlay, (hx1, hy1), (hx2, hy2), h_color, -1)
         cv2.addWeighted(overlay, 0.12, frame, 0.88, 0, frame)
-        cv2.rectangle(frame, (hx1, max(0, hy1 - 22)), (hx1 + 300, hy1), (20, 20, 20), -1)
-        cv2.putText(frame, h_label, (hx1 + 4, hy1 - 6),
-                    cv2.FONT_HERSHEY_SIMPLEX, 0.38, h_color, 1)
 
         # Draw motion direction arrow inside the hand zone
         if abs(h_vx) > 0.20 or abs(h_vy) > 0.20:
@@ -528,8 +522,5 @@ class GraduationPoseDetector:
             ey2 = max(0, int(self.roi_exclude["y_max"] * h))
             ex_color = (60, 60, 240)
             cv2.rectangle(frame, (ex1, ey1), (ex2, ey2), ex_color, 2)
-            cv2.rectangle(frame, (ex1, max(0, ey1 - 22)), (ex1 + 245, ey1), (25, 20, 60), -1)
-            cv2.putText(frame, f"3. ท่านประธาน (excl:{excl_motion:.2f})", (ex1 + 4, ey1 - 6),
-                        cv2.FONT_HERSHEY_SIMPLEX, 0.38, ex_color, 1)
 
         return frame, triggered
