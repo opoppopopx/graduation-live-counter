@@ -18,6 +18,7 @@ class VideoStreamReader:
         self.current_frame = None
         self.frame_id = 0
         self.lock = threading.Lock()
+        self.ai_crop = {"zoom": 1.0, "cx": 0.5, "cy": 0.5}
         self.thread = None
         
         # Playback control variables (for video files)
@@ -140,10 +141,39 @@ class VideoStreamReader:
                 logger.error(f"Failed to extract stream from {online_url}: {e}")
         return None
 
+    def set_ai_crop(self, zoom: float = 1.0, cx: float = 0.5, cy: float = 0.5):
+        z = max(1.0, min(5.0, float(zoom)))
+        x = max(0.0, min(1.0, float(cx)))
+        y = max(0.0, min(1.0, float(cy)))
+        with self.lock:
+            self.ai_crop = {"zoom": round(z, 2), "cx": round(x, 4), "cy": round(y, 4)}
+            self.frame_id += 1
+        logger.info(f"AI Digital Zoom updated: {self.ai_crop}")
+
+    def get_ai_crop(self):
+        with self.lock:
+            return dict(self.ai_crop)
+
+    def _apply_ai_crop(self, frame):
+        crop = self.ai_crop
+        z = crop.get("zoom", 1.0)
+        if z <= 1.01 or frame is None:
+            return frame
+        h, w = frame.shape[:2]
+        cw = max(64, int(w / z))
+        ch = max(64, int(h / z))
+        x1 = int(crop.get("cx", 0.5) * w - cw / 2)
+        y1 = int(crop.get("cy", 0.5) * h - ch / 2)
+        x1 = max(0, min(w - cw, x1))
+        y1 = max(0, min(h - ch, y1))
+        cropped = frame[y1:y1 + ch, x1:x1 + cw]
+        return cv2.resize(cropped, (w, h), interpolation=cv2.INTER_LINEAR)
+
     def start(self, source_type="simulation", source_path="0"):
         self.stop()
         self.source_type = source_type
         self.source_path = source_path
+        self.ai_crop = {"zoom": 1.0, "cx": 0.5, "cy": 0.5}
         self.is_running = True
         self.is_playback_paused = False
         self.seek_requested_pct = None
@@ -458,11 +488,16 @@ class VideoStreamReader:
     def get_latest_frame(self):
         with self.lock:
             if self.current_frame is not None:
-                return self.current_frame.copy()
-            return None
+                frame = self.current_frame.copy()
+            else:
+                return None
+        return self._apply_ai_crop(frame)
 
     def get_latest_frame_with_id(self):
         with self.lock:
             if self.current_frame is not None:
-                return self.current_frame.copy(), self.frame_id
-            return None, self.frame_id
+                frame = self.current_frame.copy()
+                fid = self.frame_id
+            else:
+                return None, self.frame_id
+        return self._apply_ai_crop(frame), fid

@@ -1665,12 +1665,14 @@
 
                 </div> <!-- End video-zoom-stage -->
 
-                <!-- Client-Side Preview Zoom Controls (Does NOT affect main signal) -->
-                <div class="video-zoom-toolbar" onclick="event.stopPropagation()" onmousedown="event.stopPropagation()" title="ซูมดูภาพตัวอย่างอย่างอิสระ (ไม่กระทบสัญญาณภาพหลักและ AI)">
+                <!-- Client-Side Preview Zoom & AI Digital Zoom Controls -->
+                <div class="video-zoom-toolbar" onclick="event.stopPropagation()" onmousedown="event.stopPropagation()" title="ซูมดูภาพตัวอย่างหรือส่งมุมซูมให้ AI ตรวจจับโดยตรง">
                     <button type="button" class="video-zoom-btn" onclick="stepPreviewZoom(-0.25)" title="ซูมออก">➖</button>
                     <span class="video-zoom-label" id="video-zoom-label" onclick="resetPreviewZoom()" title="คลิกเพื่อรีเซ็ตซูมเป็น 1.0x">🔍 1.0x</span>
                     <button type="button" class="video-zoom-btn" onclick="stepPreviewZoom(0.25)" title="ซูมเข้า">➕</button>
-                    <button type="button" class="video-zoom-btn" id="btn-reset-preview-zoom" onclick="resetPreviewZoom()" style="width: auto; padding: 0 7px; font-size: 11px; display: none;" title="รีเซ็ตซูม">↺ 1x</button>
+                    <button type="button" class="video-zoom-btn" id="btn-apply-ai-zoom" onclick="applyPreviewToAiZoom()" style="width: auto; padding: 0 9px; font-size: 11.5px; background: linear-gradient(135deg, #10B981, #059669); display: none; margin-left: 2px;" title="ส่งภาพที่ซูมนี้ให้ AI จับภาพ (ช่วยให้นับแม่นขึ้นเมื่อกล้องอยู่ไกล)">🎯 ใช้มุมนี้ให้ AI นับ</button>
+                    <button type="button" class="video-zoom-btn" id="btn-clear-ai-zoom" onclick="clearAiDigitalZoom()" style="width: auto; padding: 0 9px; font-size: 11.5px; background: #059669; display: none; margin-left: 2px;" title="คลิกเพื่อยกเลิก AI ซูม กลับเป็นภาพมุมกว้างปกติ">🟢 AI ซูม: 1.0x ✕</button>
+                    <button type="button" class="video-zoom-btn" id="btn-reset-preview-zoom" onclick="resetPreviewZoom()" style="width: auto; padding: 0 7px; font-size: 11px; display: none;" title="รีเซ็ตซูมตัวอย่าง">↺ 1x</button>
                 </div>
 
                 <!-- ROI Lock Toggle Button -->
@@ -4343,9 +4345,83 @@
             }
             const lbl = document.getElementById('video-zoom-label');
             const rst = document.getElementById('btn-reset-preview-zoom');
+            const applyAiBtn = document.getElementById('btn-apply-ai-zoom');
             if (lbl) lbl.textContent = `🔍 ${previewZoom.toFixed(1)}x`;
             if (rst) rst.style.display = previewZoom > 1.01 ? 'inline-flex' : 'none';
+            if (applyAiBtn) applyAiBtn.style.display = previewZoom > 1.01 ? 'inline-flex' : 'none';
         }
+
+        let currentAiCrop = { zoom: 1.0, cx: 0.5, cy: 0.5 };
+
+        function updateAiZoomBadge() {
+            const clearBtn = document.getElementById('btn-clear-ai-zoom');
+            if (clearBtn) {
+                if ((currentAiCrop.zoom || 1.0) > 1.01) {
+                    clearBtn.textContent = `🟢 AI ซูม: ${Number(currentAiCrop.zoom).toFixed(1)}x ✕`;
+                    clearBtn.style.display = 'inline-flex';
+                } else {
+                    clearBtn.style.display = 'none';
+                }
+            }
+        }
+
+        async function applyPreviewToAiZoom() {
+            if (!videoBoxEl || previewZoom <= 1.01) return;
+            const rect = videoBoxEl.getBoundingClientRect();
+            const w = rect.width || 1;
+            const h = rect.height || 1;
+            const localCx = Math.max(0.0, Math.min(1.0, 0.5 - previewPanX / (w * previewZoom)));
+            const localCy = Math.max(0.0, Math.min(1.0, 0.5 - previewPanY / (h * previewZoom)));
+
+            const oldZ = currentAiCrop.zoom || 1.0;
+            const globalCx = Math.max(0.0, Math.min(1.0, (currentAiCrop.cx || 0.5) + (localCx - 0.5) / oldZ));
+            const globalCy = Math.max(0.0, Math.min(1.0, (currentAiCrop.cy || 0.5) + (localCy - 0.5) / oldZ));
+            const targetZoom = Math.min(5.0, Math.round(oldZ * previewZoom * 100) / 100);
+
+            try {
+                const res = await fetch('/api/ai_crop', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ zoom: targetZoom, cx: globalCx, cy: globalCy })
+                });
+                const data = await res.json();
+                if (data.status === 'ok') {
+                    currentAiCrop = data.ai_crop || { zoom: 1.0, cx: 0.5, cy: 0.5 };
+                    updateAiZoomBadge();
+                    resetPreviewZoom();
+                    showToast(`🎯 ล็อกภาพซูม ${Number(currentAiCrop.zoom).toFixed(1)}x ให้ AI ตรวจจับเรียบร้อย! (ปรับกรอบ 3 สีให้ตรงตำแหน่งได้เลย)`);
+                }
+            } catch (e) {
+                showToast('❌ ตั้งค่า AI ซูมไม่สำเร็จ: ' + e.message);
+            }
+        }
+
+        async function clearAiDigitalZoom() {
+            try {
+                const res = await fetch('/api/ai_crop', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ zoom: 1.0, cx: 0.5, cy: 0.5 })
+                });
+                const data = await res.json();
+                if (data.status === 'ok') {
+                    currentAiCrop = { zoom: 1.0, cx: 0.5, cy: 0.5 };
+                    updateAiZoomBadge();
+                    resetPreviewZoom();
+                    showToast('↺ ยกเลิก AI ซูมแล้ว กลับเป็นภาพมุมกว้างปกติ');
+                }
+            } catch (e) {}
+        }
+
+        async function fetchInitialAiZoom() {
+            try {
+                const res = await fetch('/api/ai_crop');
+                const data = await res.json();
+                currentAiCrop = data || { zoom: 1.0, cx: 0.5, cy: 0.5 };
+                updateAiZoomBadge();
+            } catch (e) {}
+        }
+        fetchInitialAiZoom();
 
         function stepPreviewZoom(delta, anchorClientX, anchorClientY) {
             const oldZoom = previewZoom;

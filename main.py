@@ -366,9 +366,27 @@ async def update_roi(config: ROIConfig):
         pose_detector.set_roi_hand(config.x_min, config.y_min, config.x_max, config.y_max)
     return {"status": "ok", "rois": pose_detector.get_all_rois()}
 
+@app.post("/api/ai_crop")
+def set_ai_crop(config: AiCropConfig):
+    stream_reader.set_ai_crop(config.zoom, config.cx, config.cy)
+    pose_detector._prev_gray_hand = None
+    pose_detector._prev_gray_person = None
+    pose_detector._prev_gray_exclude = None
+    pose_detector._prev_global_gray = None
+    return {"status": "ok", "ai_crop": stream_reader.get_ai_crop()}
+
+@app.get("/api/ai_crop")
+def get_ai_crop():
+    return stream_reader.get_ai_crop()
+
 @app.get("/api/roi")
 async def get_roi():
     return pose_detector.get_all_rois()
+
+class AiCropConfig(BaseModel):
+    zoom: float = 1.0
+    cx: float = 0.5
+    cy: float = 0.5
 
 class TuningConfig(BaseModel):
     sensitivity: float = 2.0
