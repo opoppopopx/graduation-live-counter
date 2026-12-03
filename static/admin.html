@@ -7,8 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
+    <style>:root {
             --bg-dark: #0A0F1D;
             --card-bg: rgba(17, 24, 39, 0.85);
             --border-color: rgba(255, 255, 255, 0.08);
@@ -1543,8 +1542,7 @@
                  style="height: 42px; width: auto; object-fit: contain; cursor: pointer;"
                  onclick="window.location.reload();" title="คลิกเพื่อรีเฟรช">
             <div class="brand-text">
-                <h1 style="font-size: 18px; font-weight: 800; line-height: 1.2; display: flex; align-items: center; gap: 8px; color: #FFFFFF !important; margin: 0;">
-                    มหาวิทยาลัยราชภัฏบุรีรัมย์
+                <h1 style="font-size: 18px; font-weight: 800; line-height: 1.2; display: flex; align-items: center; gap: 8px; color: #FFFFFF !important; margin: 0;">มหาวิทยาลัยราชภัฏบุรีรัมย์
                     <span style="font-size: 11px; font-weight: 800; background: rgba(255,255,255,0.18); color: #FDE68A; padding: 2px 8px; border-radius: 6px; letter-spacing: 0.5px;">AI COUNTER</span>
                 </h1>
             </div>
@@ -1560,8 +1558,7 @@
                       border: 1px solid rgba(255,255,255,0.22); transition: all 0.2s;"
                onmouseover="this.style.background='rgba(255,255,255,0.2)'"
                onmouseout="this.style.background='rgba(255,255,255,0.12)'"
-               title="เปิดหน้าตั้งค่าขั้นสูง (รวมการตั้งค่า OBS Overlay)">
-                ⚙️ ตั้งค่า
+               title="เปิดหน้าตั้งค่าขั้นสูง (รวมการตั้งค่า OBS Overlay)">ตั้งค่า
             </a>
 
             <!-- Manual Mode Button -->
@@ -1572,8 +1569,7 @@
                       border: 1px solid rgba(255,255,255,0.22); transition: all 0.2s;"
                onmouseover="this.style.background='rgba(239,68,68,0.25)'; this.style.borderColor='rgba(239,68,68,0.45)';"
                onmouseout="this.style.background='rgba(255,255,255,0.12)'; this.style.borderColor='rgba(255,255,255,0.22)';"
-               title="เปิดหน้านับด้วยมือ (Manual Counter)">
-                ✋ นับมือ
+               title="เปิดหน้านับด้วยมือ (Manual Counter)">นับมือ
             </a>
 
             <!-- Stage Display -->
@@ -1584,16 +1580,14 @@
                       border: 1px solid rgba(255,255,255,0.22); transition: all 0.2s;"
                onmouseover="this.style.background='rgba(2,132,199,0.25)'; this.style.borderColor='rgba(2,132,199,0.45)';"
                onmouseout="this.style.background='rgba(255,255,255,0.12)'; this.style.borderColor='rgba(255,255,255,0.22)';"
-               title="เปิดจอแสดงผลหน้างานจริง">
-                📺 จอเวที ↗
+               title="เปิดจอแสดงผลหน้างานจริง">จอเวที ↗
             </a>
 
             <!-- Theme Toggle Button -->
             <button id="btn-theme-toggle" class="btn-theme-switch" onclick="toggleTheme()"
                     style="width: 38px; height: 38px; padding: 0; border-radius: 10px; font-size: 17px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22); color: #fff;"
                     title="สลับโหมดสว่าง / มืด">
-                <span id="theme-btn-text" style="font-size: 17px; line-height: 1;">🌙</span>
-            </button>
+                </button>
 
             <!-- Logout Button -->
             <button onclick="handleLogout()"
@@ -1602,8 +1596,7 @@
                            cursor: pointer; display: inline-flex; align-items: center; gap: 5px; transition: all 0.2s;"
                     onmouseover="this.style.background='rgba(239, 68, 68, 0.8)'; this.style.color='#FFFFFF';"
                     onmouseout="this.style.background='rgba(255,255,255,0.08)'; this.style.color='#FCA5A5';"
-                    title="ออกจากระบบผู้ดูแล (Logout)">
-                🚪 ออก
+                    title="ออกจากระบบผู้ดูแล (Logout)">ออก
             </button>
         </div>
     </header>
@@ -1611,11 +1604,10 @@
     <!-- Disaster Recovery Banner (Shows only if server restarted at 0 but browser has cookies from today) -->
     <div id="disaster-recovery-banner" style="display: none; background: #FEF3C7; border: 2px solid #F59E0B; border-radius: 12px; padding: 12px 18px; margin: 0 18px 18px; justify-content: space-between; align-items: center; gap: 12px; box-shadow: 0 4px 14px rgba(245, 158, 11, 0.25);">
         <div style="display: flex; align-items: center; gap: 10px; color: #92400E; font-weight: 800; font-size: 14px;">
-            <span style="font-size: 22px;">🍪</span>
             <span>ตรวจพบคุกกี้สำรองในเครื่องนี้: ยอดนับ <b id="disaster-cached-count" style="color: #B45309; font-size: 18px;">0</b> คน (ก่อนเครื่องดับ/ไฟดับ) ต้องการกู้คืนยอดนี้หรือไม่?</span>
         </div>
         <div style="display: flex; gap: 8px;">
-            <button onclick="restoreDisasterBackup()" style="background: #10B981; color: white; border: none; font-weight: 900; font-size: 14px; padding: 8px 16px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; gap: 6px;">✅ กู้คืนยอดนี้ทันที</button>
+            <button onclick="restoreDisasterBackup()" style="background: #10B981; color: white; border: none; font-weight: 900; font-size: 14px; padding: 8px 16px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; gap: 6px;">กู้คืนยอดนี้ทันที</button>
             <button onclick="dismissDisasterBanner()" style="background: rgba(0,0,0,0.1); color: #78350F; border: none; font-weight: 700; font-size: 13px; padding: 8px 12px; border-radius: 8px; cursor: pointer;">✕ ละเว้น</button>
         </div>
     </div>
@@ -1624,8 +1616,7 @@
         <!-- Left: Live Video Monitor & AI Calibration -->
         <div class="card">
             <div class="card-header">
-                <div class="card-title">
-                    <span>📹</span> สัญญาณภาพสด & การตรวจจับท่าทาง (AI Pose & ROI Monitor)
+                <div class="card-title">สัญญาณภาพสด & การตรวจจับท่าทาง (AI Pose & ROI Monitor)
                 </div>
                 <div style="font-size: 12px; color: var(--accent-green);">● AI วิเคราะห์แบบเรียลไทม์</div>
             </div>
@@ -1667,17 +1658,17 @@
 
                 <!-- Client-Side Preview Zoom & AI Digital Zoom Controls -->
                 <div class="video-zoom-toolbar" onclick="event.stopPropagation()" onmousedown="event.stopPropagation()" title="ซูมดูภาพตัวอย่างหรือส่งมุมซูมให้ AI ตรวจจับโดยตรง">
-                    <button type="button" class="video-zoom-btn" onclick="stepPreviewZoom(-0.25)" title="ซูมออก">➖</button>
-                    <span class="video-zoom-label" id="video-zoom-label" onclick="resetPreviewZoom()" title="คลิกเพื่อรีเซ็ตซูมเป็น 1.0x">🔍 1.0x</span>
-                    <button type="button" class="video-zoom-btn" onclick="stepPreviewZoom(0.25)" title="ซูมเข้า">➕</button>
-                    <button type="button" class="video-zoom-btn" id="btn-apply-ai-zoom" onclick="applyPreviewToAiZoom()" style="width: auto; padding: 0 9px; font-size: 11.5px; background: linear-gradient(135deg, #10B981, #059669); display: none; margin-left: 2px;" title="ส่งภาพที่ซูมนี้ให้ AI จับภาพ (ช่วยให้นับแม่นขึ้นเมื่อกล้องอยู่ไกล)">🎯 ใช้มุมนี้ให้ AI นับ</button>
-                    <button type="button" class="video-zoom-btn" id="btn-clear-ai-zoom" onclick="clearAiDigitalZoom()" style="width: auto; padding: 0 9px; font-size: 11.5px; background: #059669; display: none; margin-left: 2px;" title="คลิกเพื่อยกเลิก AI ซูม กลับเป็นภาพมุมกว้างปกติ">🟢 AI ซูม: 1.0x ✕</button>
+                    <button type="button" class="video-zoom-btn" onclick="stepPreviewZoom(-0.25)" title="ซูมออก">-</button>
+                    <span class="video-zoom-label" id="video-zoom-label" onclick="resetPreviewZoom()" title="คลิกเพื่อรีเซ็ตซูมเป็น 1.0x">1.0x</span>
+                    <button type="button" class="video-zoom-btn" onclick="stepPreviewZoom(0.25)" title="ซูมเข้า">+</button>
+                    <button type="button" class="video-zoom-btn" id="btn-apply-ai-zoom" onclick="applyPreviewToAiZoom()" style="width: auto; padding: 0 9px; font-size: 11.5px; background: linear-gradient(135deg, #10B981, #059669); display: none; margin-left: 2px;" title="ส่งภาพที่ซูมนี้ให้ AI จับภาพ (ช่วยให้นับแม่นขึ้นเมื่อกล้องอยู่ไกล)">ใช้มุมนี้ให้ AI นับ</button>
+                    <button type="button" class="video-zoom-btn" id="btn-clear-ai-zoom" onclick="clearAiDigitalZoom()" style="width: auto; padding: 0 9px; font-size: 11.5px; background: #059669; display: none; margin-left: 2px;" title="คลิกเพื่อยกเลิก AI ซูม กลับเป็นภาพมุมกว้างปกติ">AI ซูม: 1.0x ✕</button>
                     <button type="button" class="video-zoom-btn" id="btn-reset-preview-zoom" onclick="resetPreviewZoom()" style="width: auto; padding: 0 7px; font-size: 11px; display: none;" title="รีเซ็ตซูมตัวอย่าง">↺ 1x</button>
                 </div>
 
                 <!-- ROI Lock Toggle Button -->
                 <button id="roi-lock-btn" class="roi-lock-btn" onclick="toggleRoiLock()" title="คลิกเพื่อล็อคหรือปลดล็อคการเลื่อนทั้ง 3 กรอบ">
-                    <span id="lock-icon">🔓</span> <span id="lock-text">ปลดล็อคอยู่ (คลิกเพื่อล็อคทั้ง 3 กรอบ 🔒)</span>
+                    <span id="lock-text">ปลดล็อคอยู่ (คลิกเพื่อล็อคทั้ง 3 กรอบ )</span>
                 </button>
             </div>
 
@@ -1688,17 +1679,14 @@
                         <button type="button" id="btn-toggle-video-arrow" style="background: rgba(142, 56, 144, 0.12); border: 1.5px solid rgba(142, 56, 144, 0.25); color: #5B185D; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 900; cursor: pointer; transition: transform 0.2s;" title="คลิกเพื่อพับเก็บ / ขยาย">
                             <span id="video-arrow-icon">▼</span>
                         </button>
-                        <div style="font-size: 14.5px; font-weight: 800; color: #5B185D; display: flex; align-items: center; gap: 6px;">
-                            <span>🎬</span> ควบคุมวิดีโอ & สลับแหล่งภาพ
+                        <div style="font-size: 14.5px; font-weight: 800; color: #5B185D; display: flex; align-items: center; gap: 6px;">ควบคุมวิดีโอ & สลับแหล่งภาพ
                             <span id="video-toggle-hint" style="font-size: 12px; color: #8A658F; font-weight: 600; margin-left: 2px;">(คลิกเพื่อพับ ▲)</span>
                         </div>
                     </div>
                     <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;" onclick="event.stopPropagation()">
-                        <span id="video-active-source-badge" style="font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 6px; background: rgba(142, 56, 144, 0.12); color: #5B185D; border: 1px solid rgba(142, 56, 144, 0.25);" title="แหล่งสัญญาณภาพปัจจุบัน">
-                            🤖 จำลองภาพ
+                        <span id="video-active-source-badge" style="font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 6px; background: rgba(142, 56, 144, 0.12); color: #5B185D; border: 1px solid rgba(142, 56, 144, 0.25);" title="แหล่งสัญญาณภาพปัจจุบัน">จำลองภาพ
                         </span>
-                        <span id="video-active-spd-badge" style="font-size: 12px; font-weight: 800; padding: 3px 8px; border-radius: 6px; background: rgba(245, 158, 11, 0.15); color: #92400E; border: 1px solid rgba(245, 158, 11, 0.35);" title="ความเร็ววิดีโอปัจจุบัน">
-                            1.0x
+                        <span id="video-active-spd-badge" style="font-size: 12px; font-weight: 800; padding: 3px 8px; border-radius: 6px; background: rgba(245, 158, 11, 0.15); color: #92400E; border: 1px solid rgba(245, 158, 11, 0.35);" title="ความเร็ววิดีโอปัจจุบัน">1.0x
                         </span>
                     </div>
                 </div>
@@ -1709,17 +1697,16 @@
                     <div class="video-control-bar" id="video-control-bar">
                         <div class="timeline-row">
                             <button class="btn-vid-control" id="btn-vid-playpause" onclick="toggleVideoPlayPause()" title="คลิกเพื่อหยุดหรือเล่นคลิปวิดีโอต่อ">
-                                <span id="vid-play-icon" style="font-size: 18px;">⏸️</span>
                                 <span id="vid-play-text">หยุดคลิป</span>
                             </button>
-                            <button class="btn-vid-control" onclick="jumpVideoSeconds(-5)" title="ย้อนกลับ 5 วินาที">⏪ -5s</button>
-                            <button class="btn-vid-control" onclick="jumpVideoSeconds(5)" title="ข้ามไปข้างหน้า 5 วินาที">⏩ +5s</button>
+                            <button class="btn-vid-control" onclick="jumpVideoSeconds(-5)" title="ย้อนกลับ 5 วินาที">-5s</button>
+                            <button class="btn-vid-control" onclick="jumpVideoSeconds(5)" title="ข้ามไปข้างหน้า 5 วินาที">+5s</button>
                             <input type="range" class="timeline-slider" id="vid-timeline" min="0" max="100" value="0" step="0.1" oninput="onTimelineInput(this.value)" onchange="onTimelineChange(this.value)" title="ลากเพื่อเลื่อนเวลาคลิป">
                             <div class="time-display" id="vid-time-display">00:00 / 00:00</div>
                         </div>
                         <div class="playback-buttons-row" style="margin-top: 6px;">
                             <div style="font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 8px;">
-                                <span>⚡ สปีดคลิป:</span>
+                                <span>สปีดคลิป:</span>
                                 <div class="speed-btn-group">
                                     <button class="speed-btn" id="spd-0.5" onclick="changeVideoSpeed(0.5)">0.5x</button>
                                     <button class="speed-btn active" id="spd-1.0" onclick="changeVideoSpeed(1.0)">1.0x</button>
@@ -1733,29 +1720,25 @@
 
                     <!-- Video Source Selector (Clean Unified Segmented Tabs) -->
                     <div class="source-tabs" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin-top: 14px; margin-bottom: 12px;">
-                        <button class="tab-btn active" onclick="selectSourceTab('simulation')">🤖 จำลองภาพ</button>
-                        <button class="tab-btn" onclick="selectSourceTab('screen')">🖥️ จับหน้าจอสด</button>
-                        <button class="tab-btn" onclick="selectSourceTab('file')">📁 ไฟล์วิดีโอ</button>
-                        <button class="tab-btn" onclick="selectSourceTab('online')">🔴 ไลฟ์ออนไลน์</button>
-                        <button class="tab-btn" onclick="selectSourceTab('webcam')">📷 กล้อง/USB</button>
-                        <button class="tab-btn" onclick="selectSourceTab('rtsp')">🌐 RTSP/IP</button>
+                        <button class="tab-btn active" onclick="selectSourceTab('simulation')">จำลองภาพ</button>
+                        <button class="tab-btn" onclick="selectSourceTab('screen')">จับหน้าจอสด</button>
+                        <button class="tab-btn" onclick="selectSourceTab('file')">ไฟล์วิดีโอ</button>
+                        <button class="tab-btn" onclick="selectSourceTab('online')">ไลฟ์ออนไลน์</button>
+                        <button class="tab-btn" onclick="selectSourceTab('webcam')">กล้อง/USB</button>
+                        <button class="tab-btn" onclick="selectSourceTab('rtsp')">RTSP/IP</button>
                     </div>
 
                     <!-- Screen Capture UI Row (shown when 'screen' tab active) -->
                     <div id="screen-source-row" style="display:none; margin-top: 10px; background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 12px; padding: 16px; text-align: center;">
-                        <div style="font-size: 14px; font-weight: 700; color: #38BDF8; margin-bottom: 8px;">
-                            🖥️ จับภาพถ่ายทอดสดจากหน้าจอ / แท็บเบราว์เซอร์ (แนะนำสำหรับ Facebook Live)
+                        <div style="font-size: 14px; font-weight: 700; color: #38BDF8; margin-bottom: 8px;">จับภาพถ่ายทอดสดจากหน้าจอ / แท็บเบราว์เซอร์ (แนะนำสำหรับ Facebook Live)
                         </div>
                         <div style="display: flex; justify-content: center; gap: 12px; margin-bottom: 8px;">
-                            <button id="btn-start-screen" class="btn-action" style="background: linear-gradient(135deg, #0284C7, #38BDF8); font-size: 14px; padding: 10px 24px; border-radius: 8px; font-weight: 700;" onclick="startBrowserScreenCapture()">
-                                🎬 เลือกแท็บ Facebook Live เพื่อเริ่มจับภาพสด (คลิกที่นี่)
+                            <button id="btn-start-screen" class="btn-action" style="background: linear-gradient(135deg, #0284C7, #38BDF8); font-size: 14px; padding: 10px 24px; border-radius: 8px; font-weight: 700;" onclick="startBrowserScreenCapture()">เลือกแท็บ Facebook Live เพื่อเริ่มจับภาพสด (คลิกที่นี่)
                             </button>
-                            <button id="btn-stop-screen" class="btn-action" style="display:none; background: #EF4444; font-size: 14px; padding: 10px 24px; border-radius: 8px; font-weight: 700;" onclick="stopBrowserScreenCapture()">
-                                ⏹️ หยุดการจับภาพหน้าจอ
+                            <button id="btn-stop-screen" class="btn-action" style="display:none; background: #EF4444; font-size: 14px; padding: 10px 24px; border-radius: 8px; font-weight: 700;" onclick="stopBrowserScreenCapture()">หยุดการจับภาพหน้าจอ
                             </button>
                         </div>
-                        <div id="screen-capture-status" style="font-size: 12px; color: var(--text-muted);">
-                            💡 วิธีใช้: เปิด Facebook Live ในแท็บหรือหน้าต่างไว้ แล้วกดปุ่มนี้เพื่อเลือกแท็บนั้น ระบบจะดึงภาพสด 60 FPS เข้าตรวจจับทันที โดยไม่ต้องดาวน์โหลด!
+                        <div id="screen-capture-status" style="font-size: 12px; color: var(--text-muted);">วิธีใช้: เปิด Facebook Live ในแท็บหรือหน้าต่างไว้ แล้วกดปุ่มนี้เพื่อเลือกแท็บนั้น ระบบจะดึงภาพสด 60 FPS เข้าตรวจจับทันที โดยไม่ต้องดาวน์โหลด!
                         </div>
                     </div>
 
@@ -1766,13 +1749,10 @@
 
                     <!-- Online Tip Row (shown when 'online' tab active) -->
                     <div id="online-tip-row" style="display:none; margin-top: 8px; font-size: 12px; color: #F59E0B; background: rgba(245, 158, 11, 0.1); padding: 12px 16px; border-radius: 8px; border: 1px solid rgba(245, 158, 11, 0.3);">
-                        <div style="font-weight: 700; margin-bottom: 4px;">⚡ หากต้องการดูภาพสดล่าสุดแบบเรียลไทม์ (Real-Time Live):</div>
-                        <div style="color: var(--text-muted); line-height: 1.5;">
-                            การวางลิงก์ URL ของ Facebook จะได้เพียงคลิปย้อนหลังหรืออาจติดระบบบล็อกของ Facebook<br>
-                            เพื่อให้ได้ภาพสด<b>ล่าสุด ณ วินาทีนี้ (0 ดีเลย์)</b> แนะนำให้เปิด Facebook Live ไว้บนหน้าจอ แล้วกดปุ่มด้านล่างนี้ได้เลย:
+                        <div style="font-weight: 700; margin-bottom: 4px;">หากต้องการดูภาพสดล่าสุดแบบเรียลไทม์ (Real-Time Live):</div>
+                        <div style="color: var(--text-muted); line-height: 1.5;">การวางลิงก์ URL ของ Facebook จะได้เพียงคลิปย้อนหลังหรืออาจติดระบบบล็อกของ Facebook<br>เพื่อให้ได้ภาพสด<b>ล่าสุด ณ วินาทีนี้ (0 ดีเลย์)</b> แนะนำให้เปิด Facebook Live ไว้บนหน้าจอ แล้วกดปุ่มด้านล่างนี้ได้เลย:
                         </div>
-                        <button class="btn-action" style="margin-top: 8px; background: linear-gradient(135deg, #0284C7, #38BDF8); font-size: 13px; padding: 8px 18px; border-radius: 6px; font-weight: 700;" onclick="selectSourceTab('screen')">
-                            🖥️ สลับไปใช้ "จับภาพหน้าจอไลฟ์สด" (ดึงภาพสดล่าสุดทันที)
+                        <button class="btn-action" style="margin-top: 8px; background: linear-gradient(135deg, #0284C7, #38BDF8); font-size: 13px; padding: 8px 18px; border-radius: 6px; font-weight: 700;" onclick="selectSourceTab('screen')">สลับไปใช้ "จับภาพหน้าจอไลฟ์สด" (ดึงภาพสดล่าสุดทันที)
                         </button>
                     </div>
 
@@ -1786,7 +1766,7 @@
                             color: var(--gold-primary); text-align: center; transition: all 0.2s;"
                             onclick="document.getElementById('file-upload-input').click()"
                             ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleFileDrop(event)">
-                            <div style="font-size: 32px;">📁</div>
+                            <div style="font-size: 32px;"></div>
                             <div style="font-weight: 700; font-size: 14px;">คลิกเพื่อเลือกไฟล์ หรือ ลากไฟล์วิดีโอมาปล่อยที่นี่</div>
                             <div style="font-size: 12px; color: #94A3B8;">รองรับไฟล์ .mp4, .mov, .avi, .mkv (ระบบจะเล่นและคำนวณวนลูปให้อัตโนมัติ)</div>
                         </div>
@@ -1797,11 +1777,9 @@
                         <!-- Instant Click-to-Play Video Cards -->
                         <div id="video-list-container" style="display:none; background: rgba(0,0,0,0.25); padding: 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.08);">
                             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-                                <span style="font-size: 12px; font-weight: 700; color: #38BDF8;">
-                                    🎬 คลิปที่มีในเครื่อง (กดเล่นได้ทันที):
+                                <span style="font-size: 12px; font-weight: 700; color: #38BDF8;">คลิปที่มีในเครื่อง (กดเล่นได้ทันที):
                                 </span>
-                                <span style="font-size: 11px; color: #94A3B8;" id="clip-count-label"></span>
-                            </div>
+                                </div>
                             <div id="video-cards-grid" style="display: grid; grid-template-columns: 1fr; gap: 6px; max-height: 220px; overflow-y: auto;">
                                 <!-- Injected by loadSampleVideos() -->
                             </div>
@@ -1818,22 +1796,22 @@
             <!-- Live KPI Overview -->
             <div class="kpi-grid">
                 <div class="kpi-card" style="border-left: 3.5px solid var(--gold-primary); padding: 10px 14px; border-radius: 12px;">
-                    <div class="kpi-title" style="font-size: 12px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">🎓 บัณฑิตที่รับแล้ว</div>
+                    <div class="kpi-title" style="font-size: 12px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">บัณฑิตที่รับแล้ว</div>
                     <div class="kpi-value" id="kpi-count" style="font-size: 46px; font-weight: 900; color: var(--gold-primary); line-height: 1.0; margin: 4px 0;">0</div>
                     <div class="kpi-sub" id="kpi-target-sub" style="font-size: 12px; font-weight: 700;">เป้าหมาย: 1,500 คน</div>
                 </div>
                 <div class="kpi-card" style="border-left: 3.5px solid var(--accent-blue); padding: 10px 14px; border-radius: 12px;">
-                    <div class="kpi-title" style="font-size: 12px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">⏱️ เวลาต่อคนล่าสุด</div>
+                    <div class="kpi-title" style="font-size: 12px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">เวลาต่อคนล่าสุด</div>
                     <div class="kpi-value" id="kpi-last-dur" style="font-size: 40px; font-weight: 900; color: #0284C7; line-height: 1.0; margin: 4px 0;">0.0s</div>
                     <div class="kpi-sub" id="kpi-avg-sub" style="font-size: 12px; font-weight: 700;">เฉลี่ย: 3.0 วิ/คน</div>
                 </div>
                 <div class="kpi-card" style="border-left: 3.5px solid var(--accent-green); padding: 10px 14px; border-radius: 12px;">
-                    <div class="kpi-title" style="font-size: 12px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">🏁 คาดว่าจะเสร็จ (ETA)</div>
+                    <div class="kpi-title" style="font-size: 12px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">คาดว่าจะเสร็จ (ETA)</div>
                     <div class="kpi-value" id="kpi-eta" style="font-size: 32px; font-weight: 900; color: #059669; line-height: 1.0; margin: 4px 0;">--:--:--</div>
                     <div class="kpi-sub" id="kpi-remaining-sub" style="font-size: 12px; font-weight: 700; color: #059669;">อีก -- นาที (เหลือ 1,500)</div>
                 </div>
                 <div class="kpi-card" style="border-left: 3.5px solid #A855F7; padding: 10px 14px; border-radius: 12px;">
-                    <div class="kpi-title" style="font-size: 12px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">⚡ ความเร็ว (Pacing)</div>
+                    <div class="kpi-title" style="font-size: 12px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">ความเร็ว (Pacing)</div>
                     <div class="kpi-value" id="kpi-rate" style="font-size: 32px; font-weight: 900; color: #7C3AED; line-height: 1.0; margin: 4px 0;">20.0</div>
                     <div class="kpi-sub" style="font-size: 12px; font-weight: 700; color: #7C3AED;">คน / นาที (สม่ำเสมอ)</div>
                 </div>
@@ -1846,18 +1824,16 @@
                         <button type="button" id="btn-toggle-quick-arrow" style="background: rgba(142, 56, 144, 0.12); border: 1.5px solid rgba(142, 56, 144, 0.25); color: #5B185D; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 900; cursor: pointer; transition: transform 0.2s;" title="คลิกเพื่อพับเก็บ / ขยาย">
                             <span id="quick-arrow-icon">▼</span>
                         </button>
-                        <div style="font-size: 15px; font-weight: 800; color: #5B185D; display: flex; align-items: center; gap: 6px;">
-                            <span>🎛️</span> แผงควบคุมสด
+                        <div style="font-size: 15px; font-weight: 800; color: #5B185D; display: flex; align-items: center; gap: 6px;">แผงควบคุมสด
                             <span id="quick-toggle-hint" style="font-size: 12px; color: #8A658F; font-weight: 600; margin-left: 2px;">(คลิกเพื่อพับ ▲)</span>
                         </div>
                     </div>
                     <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;" onclick="event.stopPropagation()">
                         <button id="btn-quick-switch-session" onclick="triggerQuickSessionSwitch()" style="cursor: pointer; padding: 4px 12px; border-radius: 8px; font-size: 13px; font-weight: 800; display: flex; align-items: center; gap: 6px; background: rgba(245, 158, 11, 0.15); border: 1px solid rgba(245, 158, 11, 0.4); color: #92400E; transition: all 0.2s;" title="คลิกเพื่อสลับระหว่าง รอบเช้า <-> รอบบ่าย ได้ทันที">
-                            <span id="op-active-session" style="font-weight: 800;">☀️ รอบเช้า</span>
+                            <span id="op-active-session" style="font-weight: 800;">รอบเช้า</span>
                             <span id="op-switch-hint" style="font-size: 11px; opacity: 0.85;">(สลับ ⇄)</span>
                         </button>
-                        <span id="op-active-target" style="font-size: 13px; font-weight: 800; padding: 4px 12px; border-radius: 8px; background: rgba(2, 132, 199, 0.1); color: #0369A1; border: 1px solid rgba(2, 132, 199, 0.25);" title="จำนวนเป้าหมายบัณฑิตในรอบนี้">
-                            เป้าหมาย: 900 คน
+                        <span id="op-active-target" style="font-size: 13px; font-weight: 800; padding: 4px 12px; border-radius: 8px; background: rgba(2, 132, 199, 0.1); color: #0369A1; border: 1px solid rgba(2, 132, 199, 0.25);" title="จำนวนเป้าหมายบัณฑิตในรอบนี้">เป้าหมาย: 900 คน
                         </span>
                     </div>
                 </div>
@@ -1867,14 +1843,11 @@
                     <!-- Live Active University Indicator (for Multi-University/Faculty Queue) -->
                     <div id="quick-uni-status-bar" style="display: none; margin-bottom: 12px; background: rgba(2, 132, 199, 0.12); border: 1.5px solid rgba(56, 189, 248, 0.6); border-radius: 10px; padding: 10px 14px; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
                         <div style="display: flex; align-items: center; gap: 10px;">
-                            <span style="font-size: 22px;">🏫</span>
-                            <div style="font-size: 15px; font-weight: 800; color: #0C4A6E;">
-                                กำลังรับ: <span id="quick-uni-current-name" style="color: #0284C7; font-weight: 900; font-size: 18px;">-</span>
+                            <div style="font-size: 15px; font-weight: 800; color: #0C4A6E;">กำลังรับ: <span id="quick-uni-current-name" style="color: #0284C7; font-weight: 900; font-size: 18px;">-</span>
                                 <span id="quick-uni-current-progress" style="font-size: 13px; color: #075985; font-weight: 700; margin-left: 6px; background: rgba(2, 132, 199, 0.15); padding: 3px 10px; border-radius: 6px;">(คนที่ 0/0 ในสถาบันนี้)</span>
                             </div>
                         </div>
-                        <div id="quick-uni-next-box" style="font-size: 13px; color: #92400E; font-weight: 800; background: rgba(245, 158, 11, 0.2); border: 1px solid #F59E0B; padding: 5px 12px; border-radius: 8px;">
-                            สถาบันถัดไป: <span id="quick-uni-next-name" style="font-weight: 900;">-</span>
+                        <div id="quick-uni-next-box" style="font-size: 13px; color: #92400E; font-weight: 800; background: rgba(245, 158, 11, 0.2); border: 1px solid #F59E0B; padding: 5px 12px; border-radius: 8px;">สถาบันถัดไป: <span id="quick-uni-next-name" style="font-weight: 900;">-</span>
                         </div>
                     </div>
 
@@ -1882,14 +1855,12 @@
                     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px;">
                         <!-- Green +1 Button -->
                         <button class="btn-control btn-plus" onclick="adjustCount(1)" style="height: 48px; min-height: 48px; font-size: 16px; font-weight: 800; background: linear-gradient(135deg, #10B981 0%, #059669 100%); box-shadow: 0 3px 10px rgba(16, 185, 129, 0.25); border: 1.5px solid #34D399; border-radius: 10px; display: flex; align-items: center; justify-content: center; gap: 6px; box-sizing: border-box;" title="กดปุ่มนี้ หรือ เคาะ Spacebar เมื่อบัณฑิตรับปริญญาบัตร">
-                            <span style="font-size: 18px;">➕</span>
                             <span>นับเพิ่ม (+1)</span>
                             <span style="font-size: 10px; font-weight: 800; color: #D1FAE5; background: rgba(0,0,0,0.2); padding: 1px 5px; border-radius: 4px;">Space</span>
                         </button>
 
                         <!-- Red -1 Button -->
                         <button class="btn-control btn-minus" onclick="adjustCount(-1)" style="height: 48px; min-height: 48px; font-size: 16px; font-weight: 800; background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%); box-shadow: 0 3px 10px rgba(239, 68, 68, 0.25); border: 1.5px solid #F87171; border-radius: 10px; display: flex; align-items: center; justify-content: center; gap: 6px; box-sizing: border-box;" title="กดยกเลิกคนล่าสุด เมื่อเผลอกดเกินหรือข้ามคน">
-                            <span style="font-size: 18px;">➖</span>
                             <span>ลดจำนวน (-1)</span>
                         </button>
                     </div>
@@ -1897,11 +1868,9 @@
                     <!-- 2. Secondary Control Row: Pause & Reset -->
                     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px;">
                         <button class="btn-control btn-pause" id="btn-pause" onclick="togglePause()" style="height: 44px; min-height: 44px; font-size: 14.5px; font-weight: 800; background: #FFFFFF; color: #B45309; border: 1.5px solid rgba(142, 56, 144, 0.25); border-radius: 10px; display: flex; align-items: center; justify-content: center; gap: 6px; box-sizing: border-box; box-shadow: 0 1px 3px rgba(0,0,0,0.05);" title="กดเพื่อพักการนับชั่วคราว">
-                            <span style="font-size: 17px;">⏸️</span>
                             <span>พักการนับ</span>
                         </button>
                         <button class="btn-control btn-reset" onclick="resetCount()" style="height: 44px; min-height: 44px; font-size: 14.5px; font-weight: 800; background: #FFFFFF; color: #4A154B; border: 1.5px solid rgba(142, 56, 144, 0.25); border-radius: 10px; display: flex; align-items: center; justify-content: center; gap: 6px; box-sizing: border-box; box-shadow: 0 1px 3px rgba(0,0,0,0.05);" title="กดเพื่อเริ่มรอบใหม่">
-                            <span style="font-size: 17px;">🔄</span>
                             <span>รีเซ็ตรอบ</span>
                         </button>
                     </div>
@@ -1909,16 +1878,14 @@
                     <!-- 3. Live Ceremony Interventions: Break -->
                     <div id="operator-actions-grid" style="display: grid; grid-template-columns: 1fr; gap: 8px; margin-bottom: 10px;">
                         <button class="btn-action" id="btn-break-phase" style="height: 44px; min-height: 44px; padding: 0 12px; font-size: 14.5px; font-weight: 800; background: #FFFFFF; border: 1.5px solid rgba(142, 56, 144, 0.25); color: #92400E; border-radius: 10px; display: flex; align-items: center; justify-content: center; gap: 6px; text-align: center; cursor: pointer; box-sizing: border-box; box-shadow: 0 1px 3px rgba(0,0,0,0.05);" onclick="handleBreakButtonClick()" title="ใช้เมื่อประธานสั่งพักแถว">
-                            <span id="btn-break-text" style="font-size: 14.5px; font-weight: 800;">⏸️ พักแถว</span>
-                            <span id="btn-break-subtext" style="display: none;"></span>
-                        </button>
+                            <span id="btn-break-text" style="font-size: 14.5px; font-weight: 800;">พักแถว</span>
+                            </button>
                     </div>
 
                     <!-- 4. Direct Fast Count & Target Calibration -->
                     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: flex-end; padding-top: 8px; border-top: 1px solid rgba(142, 56, 144, 0.1);">
                         <div>
-                            <label style="font-size: 12px; color: #D97706; font-weight: 700; display: block; margin-bottom: 3px;">
-                                🔢 แก้ไขยอดรับจริง:
+                            <label style="font-size: 12px; color: #D97706; font-weight: 700; display: block; margin-bottom: 3px;">แก้ไขยอดรับจริง:
                             </label>
                             <div style="display: flex; gap: 4px;">
                                 <input type="number" id="current-count-input" class="input-field" placeholder="ยอดคน" min="0" style="padding: 6px 8px; font-size: 15px; font-weight: 800; height: 38px; text-align: center; border-radius: 8px;" onkeydown="if(event.key==='Enter') applyCurrentCount()">
@@ -1926,8 +1893,7 @@
                             </div>
                         </div>
                         <div>
-                            <label style="font-size: 12px; color: #4A154B; font-weight: 700; display: block; margin-bottom: 3px;">
-                                🎯 แก้เป้าหมายรอบนี้:
+                            <label style="font-size: 12px; color: #4A154B; font-weight: 700; display: block; margin-bottom: 3px;">แก้เป้าหมายรอบนี้:
                             </label>
                             <div style="display: flex; gap: 4px;">
                                 <input type="number" id="target-input" class="input-field" value="900" min="1" style="padding: 6px 8px; font-size: 15px; font-weight: 800; height: 38px; text-align: center; border-radius: 8px;" onkeydown="if(event.key==='Enter') updateTarget()">
@@ -1946,35 +1912,29 @@
                             <span id="break-arrow-icon">▼</span>
                         </button>
                         <div>
-                            <div class="card-title" style="margin-bottom: 0; font-size: 18px; font-weight: 900; color: #5B185D; display: flex; align-items: center; gap: 8px;">
-                                <span>⏸️</span> สถิตินับแยกช่วงก่อนพัก & หลังพัก (Break Batches)
+                            <div class="card-title" style="margin-bottom: 0; font-size: 18px; font-weight: 900; color: #5B185D; display: flex; align-items: center; gap: 8px;">สถิตินับแยกช่วงก่อนพัก & หลังพัก (Break Batches)
                                 <span id="break-toggle-hint" style="font-size: 13px; color: #8A658F; font-weight: 700; margin-left: 4px;">(คลิกเพื่อพับเก็บ ▲)</span>
                             </div>
                         </div>
                     </div>
                     <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;" onclick="event.stopPropagation()">
                         <button type="button" id="btn-toggle-break-sys" onclick="toggleBreakSystem()" class="btn-action" style="padding: 5px 12px; font-size: 13px; font-weight: 800; border-radius: 20px; background: #FAF5FF; color: #6E2271; border: 1.5px solid #D8B4FE; cursor: pointer; transition: all 0.2s; box-shadow: none;" title="คลิกเพื่อสลับเปิด/ปิดระบบแบ่งช่วงพักแถว">
-                            <span id="btn-toggle-break-sys-text">🟢 ระบบพักแถว: เปิด</span>
+                            <span id="btn-toggle-break-sys-text">ระบบพักแถว: เปิด</span>
                         </button>
-                        <span id="admin-auto-deduct-badge" style="font-size: 13px; font-weight: 800; padding: 5px 14px; border-radius: 20px; background: rgba(56, 189, 248, 0.15); color: #0284C7; border: 1.5px solid rgba(56, 189, 248, 0.4);" title="เมื่อรับเกินระบบจะหักลดจากยอดช่วงหลังหรือรอบบ่ายให้อัตโนมัติ">
-                            ⚡ หักลดยอดข้างหลังอัตโนมัติ (Auto-Deduct ON)
+                        <span id="admin-auto-deduct-badge" style="font-size: 13px; font-weight: 800; padding: 5px 14px; border-radius: 20px; background: rgba(56, 189, 248, 0.15); color: #0284C7; border: 1.5px solid rgba(56, 189, 248, 0.4);" title="เมื่อรับเกินระบบจะหักลดจากยอดช่วงหลังหรือรอบบ่ายให้อัตโนมัติ">หักลดยอดข้างหลังอัตโนมัติ (Auto-Deduct ON)
                         </span>
-                        <span id="admin-stage-badge" style="font-size: 13px; font-weight: 800; padding: 5px 14px; border-radius: 20px; background: rgba(16, 185, 129, 0.2); color: #047857; border: 1.5px solid rgba(16, 185, 129, 0.5);">
-                            🟢 กำลังรับช่วงก่อนพัก
+                        <span id="admin-stage-badge" style="font-size: 13px; font-weight: 800; padding: 5px 14px; border-radius: 20px; background: rgba(16, 185, 129, 0.2); color: #047857; border: 1.5px solid rgba(16, 185, 129, 0.5);">กำลังรับช่วงก่อนพัก
                         </span>
                     </div>
                 </div>
 
                 <!-- Break Disabled Banner (แสดงเมื่อปิดระบบพักแถว) -->
                 <div id="break-disabled-banner" style="display: none; background: #F8FAFC; border: 1.5px dashed #CBD5E1; border-radius: 14px; padding: 18px 24px; text-align: center; margin-top: 14px;">
-                    <div style="font-size: 16px; font-weight: 800; color: #475569; display: flex; align-items: center; justify-content: center; gap: 8px;">
-                        <span>⚪</span> ขณะนี้ระบบพักแถวถูกปิดอยู่ (Single-Run Mode)
+                    <div style="font-size: 16px; font-weight: 800; color: #475569; display: flex; align-items: center; justify-content: center; gap: 8px;">ขณะนี้ระบบพักแถวถูกปิดอยู่ (Single-Run Mode)
                     </div>
-                    <div style="font-size: 13px; color: #64748B; margin-top: 4px;">
-                        รอบนี้นับรวดเดียวจบตามเป้าหมายทั้งหมด ไม่มีการหยุดตัดช่วงพักแถว
+                    <div style="font-size: 13px; color: #64748B; margin-top: 4px;">รอบนี้นับรวดเดียวจบตามเป้าหมายทั้งหมด ไม่มีการหยุดตัดช่วงพักแถว
                     </div>
-                    <button type="button" class="btn-action" onclick="toggleBreakSystem(true)" style="margin-top: 12px; background: linear-gradient(135deg, #10B981, #059669); font-size: 13.5px; font-weight: 800; padding: 7px 18px; border-radius: 10px; border: none; color: #FFF; cursor: pointer;">
-                        🟢 เปิดใช้งานระบบพักแถว
+                    <button type="button" class="btn-action" onclick="toggleBreakSystem(true)" style="margin-top: 12px; background: linear-gradient(135deg, #10B981, #059669); font-size: 13.5px; font-weight: 800; padding: 7px 18px; border-radius: 10px; border: none; color: #FFF; cursor: pointer;">เปิดใช้งานระบบพักแถว
                     </button>
                 </div>
 
@@ -1984,7 +1944,7 @@
                         <!-- Pre-break Box -->
                         <div style="background: rgba(16, 185, 129, 0.08); border: 2px solid rgba(16, 185, 129, 0.35); border-radius: 14px; padding: 16px;">
                             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-                                <span style="font-size: 16px; font-weight: 900; color: #047857;">✅ ช่วงก่อนพัก (<span id="admin-pre-range">1-500</span>)</span>
+                                <span style="font-size: 16px; font-weight: 900; color: #047857;">ช่วงก่อนพัก (<span id="admin-pre-range">1-500</span>)</span>
                                 <span id="admin-pre-pct" style="font-size: 16px; font-weight: 900; color: #059669;">0.0%</span>
                             </div>
                             <div style="display: flex; align-items: baseline; gap: 8px; margin-bottom: 8px;">
@@ -1995,13 +1955,13 @@
                             <div style="height: 12px; background: rgba(0,0,0,0.1); border-radius: 8px; overflow: hidden; margin-bottom: 8px;">
                                 <div id="admin-pre-bar" style="height: 100%; width: 0%; background: linear-gradient(90deg, #10B981, #059669); border-radius: 8px; transition: width 0.3s;"></div>
                             </div>
-                            <div id="admin-pre-eta" style="font-size: 14px; color: #0284C7; font-weight: 800;">⌛ จุดพักแถว: รอเริ่ม...</div>
+                            <div id="admin-pre-eta" style="font-size: 14px; color: #0284C7; font-weight: 800;">จุดพักแถว: รอเริ่ม...</div>
                         </div>
 
                         <!-- Post-break Box -->
                         <div style="background: rgba(239, 68, 68, 0.08); border: 2px solid rgba(239, 68, 68, 0.35); border-radius: 14px; padding: 16px;">
                             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-                                <span style="font-size: 16px; font-weight: 900; color: #DC2626;">⏰ ช่วงหลังพัก (<span id="admin-post-range">501-900</span>)</span>
+                                <span style="font-size: 16px; font-weight: 900; color: #DC2626;">ช่วงหลังพัก (<span id="admin-post-range">501-900</span>)</span>
                                 <span id="admin-post-pct" style="font-size: 16px; font-weight: 900; color: #DC2626;">0.0%</span>
                             </div>
                             <div style="display: flex; align-items: baseline; gap: 8px; margin-bottom: 8px;">
@@ -2028,18 +1988,15 @@
         <div class="report-modal">
             <div class="report-header">
                 <div style="display: flex; align-items: center; gap: 12px;">
-                    <span style="font-size: 26px;">📊</span>
                     <div>
                         <h2 style="font-size: 18px; font-weight: 800; color: #fff;">รายงานสรุปสถิติพิธีพระราชทานปริญญาบัตร</h2>
                         <p style="font-size: 12px; color: #94A3B8;">Ceremony Pacing & Post-Event Executive Analytics Report</p>
                     </div>
                 </div>
                 <div style="display: flex; align-items: center; gap: 10px;" class="no-print">
-                    <button class="btn-action" style="background: linear-gradient(135deg, #10B981, #059669); font-size: 12px; font-weight: 700; padding: 7px 16px; border-radius: 8px;" onclick="exportReportCsv()">
-                        📥 ดาวน์โหลด Excel / CSV
+                    <button class="btn-action" style="background: linear-gradient(135deg, #10B981, #059669); font-size: 12px; font-weight: 700; padding: 7px 16px; border-radius: 8px;" onclick="exportReportCsv()">ดาวน์โหลด Excel / CSV
                     </button>
-                    <button class="btn-action" style="background: rgba(255,255,255,0.1); color: #CBD5E1; font-size: 12px; font-weight: 600; padding: 7px 14px; border-radius: 8px;" onclick="window.print()">
-                        🖨️ พิมพ์ / บันทึก PDF
+                    <button class="btn-action" style="background: rgba(255,255,255,0.1); color: #CBD5E1; font-size: 12px; font-weight: 600; padding: 7px 14px; border-radius: 8px;" onclick="window.print()">พิมพ์ / บันทึก PDF
                     </button>
                     <button style="background: none; border: none; font-size: 20px; color: #94A3B8; cursor: pointer; padding: 4px 8px;" onclick="closeCeremonyReportModal()" title="ปิด">✕</button>
                 </div>
@@ -2048,10 +2005,10 @@
             <div class="report-body">
                 <!-- Metadata strip -->
                 <div style="display: flex; justify-content: space-between; align-items: center; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.06); border-radius: 10px; padding: 10px 16px; margin-bottom: 18px; font-size: 12px;">
-                    <div>📅 เริ่มพิธี: <b id="rep-start-time" style="color: #38BDF8;">--</b></div>
-                    <div>🏁 สิ้นสุด/ปัจจุบัน: <b id="rep-end-time" style="color: #38BDF8;">--</b></div>
-                    <div>⏱️ เวลารวมทั้งหมด: <b id="rep-total-elapsed" style="color: #F59E0B;">--</b></div>
-                    <div>🎯 แผนกำหนดการ: <b id="rep-planned-time" style="color: #A78BFA;">--</b></div>
+                    <div>เริ่มพิธี: <b id="rep-start-time" style="color: #38BDF8;">--</b></div>
+                    <div>สิ้นสุด/ปัจจุบัน: <b id="rep-end-time" style="color: #38BDF8;">--</b></div>
+                    <div>เวลารวมทั้งหมด: <b id="rep-total-elapsed" style="color: #F59E0B;">--</b></div>
+                    <div>แผนกำหนดการ: <b id="rep-planned-time" style="color: #A78BFA;">--</b></div>
                 </div>
 
                 <!-- Executive KPIs Grid -->
@@ -2080,8 +2037,7 @@
 
                 <!-- Pace Distribution Summary Bar -->
                 <div style="background: rgba(30, 41, 59, 0.4); border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 14px 16px; margin-bottom: 20px;">
-                    <div style="font-size: 12px; font-weight: 700; color: #CBD5E1; margin-bottom: 8px;">
-                        📈 สัดส่วนจังหวะการรับปริญญา (Cadence Distribution)
+                    <div style="font-size: 12px; font-weight: 700; color: #CBD5E1; margin-bottom: 8px;">สัดส่วนจังหวะการรับปริญญา (Cadence Distribution)
                     </div>
                     <div style="display: flex; height: 12px; border-radius: 6px; overflow: hidden; margin-bottom: 10px; background: rgba(0,0,0,0.4);" id="rep-dist-bar">
                         <div id="dist-bar-fast" style="background: #38BDF8; width: 0%;" title="เร็วมาก"></div>
@@ -2090,21 +2046,20 @@
                         <div id="dist-bar-inter" style="background: #64748B; width: 0%;" title="พักแถว"></div>
                     </div>
                     <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; font-size: 11px;">
-                        <div style="color: #38BDF8;">⚡ เร็วมาก (&lt;2.6s): <b id="dist-cnt-fast">0</b> คน</div>
-                        <div style="color: #34D399;">✅ มาตรฐาน (2.6-4.2s): <b id="dist-cnt-normal">0</b> คน</div>
-                        <div style="color: #FBBF24;">⚠️ ช้า (&gt;4.2s): <b id="dist-cnt-slow">0</b> คน</div>
-                        <div style="color: #94A3B8;">⏸️ พักแถว/เปลี่ยนรอบ: <b id="dist-cnt-inter">0</b> ครั้ง</div>
+                        <div style="color: #38BDF8;">เร็วมาก (&lt;2.6s): <b id="dist-cnt-fast">0</b> คน</div>
+                        <div style="color: #34D399;">มาตรฐาน (2.6-4.2s): <b id="dist-cnt-normal">0</b> คน</div>
+                        <div style="color: #FBBF24;">ช้า (&gt;4.2s): <b id="dist-cnt-slow">0</b> คน</div>
+                        <div style="color: #94A3B8;">พักแถว/เปลี่ยนรอบ: <b id="dist-cnt-inter">0</b> ครั้ง</div>
                     </div>
                 </div>
 
                 <!-- Detailed Event History Table -->
                 <div>
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-                        <div style="font-size: 13px; font-weight: 700; color: #fff;">
-                            📜 ไทม์ไลน์บันทึกบัณฑิตทุกคน (Conferment Log)
+                        <div style="font-size: 13px; font-weight: 700; color: #fff;">ไทม์ไลน์บันทึกบัณฑิตทุกคน (Conferment Log)
                         </div>
                         <div style="display: flex; gap: 8px; align-items: center;" class="no-print">
-                            <input type="text" id="report-search" placeholder="🔍 ค้นหาลำดับ หรือเวลา..." style="background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.15); border-radius: 6px; padding: 4px 10px; font-size: 11px; color: #fff;" oninput="filterReportTable(this.value)">
+                            <input type="text" id="report-search" placeholder="ค้นหาลำดับ หรือเวลา..." style="background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.15); border-radius: 6px; padding: 4px 10px; font-size: 11px; color: #fff;" oninput="filterReportTable(this.value)">
                             <span id="rep-total-rows" style="font-size: 11px; color: var(--text-muted);">ทั้งหมด 0 รายการ</span>
                         </div>
                     </div>
@@ -2134,10 +2089,8 @@
 
     <div id="toast">บันทึกเรียบร้อย!</div>
 
-    <script>
-
-// =======================================================
-// 🍪 UNIVERSAL COOKIE & LOCALSTORAGE PERSISTENCE SYSTEM
+    <script>// =======================================================
+// UNIVERSAL COOKIE & LOCALSTORAGE PERSISTENCE SYSTEM
 // ป้องกันข้อมูลสูญหาย 100% แม้ไฟดับ คอมดับ หรือปิดโปรแกรม
 // =======================================================
 (function initClientPersistence() {
@@ -2272,8 +2225,8 @@
                 screenWs.binaryType = 'arraybuffer';
 
                 screenWs.onopen = () => {
-                    showToast("✅ เริ่มจับภาพหน้าจอเรียบร้อย! AI กำลังตรวจจับแบบเรียลไทม์");
-                    document.getElementById('screen-capture-status').textContent = "🟢 กำลังส่งภาพสดเข้า AI ประมวลผลแบบเรียลไทม์ (60 FPS)";
+                    showToast("เริ่มจับภาพหน้าจอเรียบร้อย! AI กำลังตรวจจับแบบเรียลไทม์");
+                    document.getElementById('screen-capture-status').textContent = "กำลังส่งภาพสดเข้า AI ประมวลผลแบบเรียลไทม์ (60 FPS)";
                     document.getElementById('screen-capture-status').style.color = "#10B981";
                     document.getElementById('btn-start-screen').style.display = 'none';
                     document.getElementById('btn-stop-screen').style.display = 'inline-block';
@@ -2303,7 +2256,7 @@
                     stopBrowserScreenCapture();
                 };
             } catch (err) {
-                showToast("⚠️ ไม่ได้เลือกหน้าจอ หรือยกเลิกการแชร์: " + err.message);
+                showToast("ไม่ได้เลือกหน้าจอ หรือยกเลิกการแชร์: " + err.message);
             }
         }
 
@@ -2322,7 +2275,7 @@
             }
             const statusEl = document.getElementById('screen-capture-status');
             if (statusEl) {
-                statusEl.textContent = "💡 วิธีใช้: เปิด Facebook Live ในแท็บหรือหน้าต่างไว้ แล้วกดปุ่มนี้เพื่อเลือกแท็บนั้น ระบบจะดึงภาพสด 60 FPS เข้าตรวจจับทันที!";
+                statusEl.textContent = "วิธีใช้: เปิด Facebook Live ในแท็บหรือหน้าต่างไว้ แล้วกดปุ่มนี้เพื่อเลือกแท็บนั้น ระบบจะดึงภาพสด 60 FPS เข้าตรวจจับทันที!";
                 statusEl.style.color = "var(--text-muted)";
             }
             const btnStart = document.getElementById('btn-start-screen');
@@ -2341,12 +2294,12 @@
             });
 
             const tabNames = {
-                'simulation': '🤖 จำลองภาพ',
-                'screen': '🖥️ จับหน้าจอสด',
-                'file': '📁 ไฟล์วิดีโอ',
-                'online': '🔴 ไลฟ์ออนไลน์',
-                'webcam': '📷 กล้อง/USB',
-                'rtsp': '🌐 RTSP/IP'
+                'simulation': 'จำลองภาพ',
+                'screen': 'จับหน้าจอสด',
+                'file': 'ไฟล์วิดีโอ',
+                'online': 'ไลฟ์ออนไลน์',
+                'webcam': 'กล้อง/USB',
+                'rtsp': 'RTSP/IP'
             };
             const activeBadge = document.getElementById('video-active-source-badge');
             if (activeBadge && tabNames[type]) {
@@ -2428,7 +2381,7 @@
             if (!file) return;
             const statusText = document.getElementById('upload-status-text');
             const mb = (file.size / (1024 * 1024)).toFixed(1);
-            statusText.textContent = `⏳ กำลังโหลดไฟล์ "${file.name}" (${mb} MB)... กรุณารอสักครู่`;
+            statusText.textContent = `กำลังโหลดไฟล์ "${file.name}" (${mb} MB)... กรุณารอสักครู่`;
             statusText.style.color = '#F59E0B';
 
             const formData = new FormData();
@@ -2442,18 +2395,18 @@
                 const data = await res.json();
                 if (res.ok) {
                     currentSourceType = 'file';
-                    statusText.textContent = `✅ กำลังเล่นคลิป: ${data.filename} (${mb} MB)`;
+                    statusText.textContent = `กำลังเล่นคลิป: ${data.filename} (${mb} MB)`;
                     statusText.style.color = '#10B981';
                     document.getElementById('source-input').value = data.path;
                     document.getElementById('source-badge').textContent = `Source: VIDEO FILE (${data.filename})`;
                     showToast(`โหลดวิดีโอ "${data.filename}" และเริ่มเล่นวนลูปทันที!`);
                     loadSampleVideos();
                 } else {
-                    statusText.textContent = `❌ ไม่สามารถอัปโหลดได้`;
+                    statusText.textContent = `ไม่สามารถอัปโหลดได้`;
                     statusText.style.color = '#EF4444';
                 }
             } catch (err) {
-                statusText.textContent = `❌ เกิดข้อผิดพลาด: ${err.message}`;
+                statusText.textContent = `เกิดข้อผิดพลาด: ${err.message}`;
                 statusText.style.color = '#EF4444';
             }
         }
@@ -2463,7 +2416,7 @@
             document.getElementById('source-input').value = path;
             const statusText = document.getElementById('upload-status-text');
             if (statusText) {
-                statusText.textContent = `✅ กำลังเล่นคลิป: ${filename}`;
+                statusText.textContent = `กำลังเล่นคลิป: ${filename}`;
                 statusText.style.color = '#10B981';
             }
             await applySource();
@@ -2488,17 +2441,13 @@
                         return `
                             <div style="display: flex; justify-content: space-between; align-items: center; background: rgba(15, 23, 42, 0.6); padding: 8px 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.06); gap: 10px;">
                                 <div style="display: flex; align-items: center; gap: 8px; overflow: hidden;">
-                                    <span style="font-size: 16px;">🎬</span>
-                                    <div style="font-size: 12px; font-weight: 600; color: #E2E8F0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" title="${item.filename}">
-                                        ${item.filename}
+                                    <div style="font-size: 12px; font-weight: 600; color: #E2E8F0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" title="${item.filename}">${item.filename}
                                         <span style="font-size: 11px; color: #94A3B8; font-weight: normal; margin-left: 6px;">${sizeStr}</span>
                                     </div>
                                 </div>
-                                <button class="btn-action" style="padding: 5px 12px; font-size: 11px; font-weight: 700; background: linear-gradient(135deg, #10B981, #059669); white-space: nowrap;" onclick="playClipDirectly('${safePath}', '${safeName}')">
-                                    ▶️ เล่นคลิปนี้
+                                <button class="btn-action" style="padding: 5px 12px; font-size: 11px; font-weight: 700; background: linear-gradient(135deg, #10B981, #059669); white-space: nowrap;" onclick="playClipDirectly('${safePath}', '${safeName}')">▶เล่นคลิปนี้
                                 </button>
-                            </div>
-                        `;
+                            </div>`;
                     }).join('');
                     container.style.display = 'block';
                 } else {
@@ -2527,7 +2476,7 @@
 
             const originalText = btn ? btn.textContent : 'เชื่อมต่อสัญญาณภาพ';
             if (btn) {
-                btn.textContent = '⏳ กำลังเชื่อมต่อ...';
+                btn.textContent = 'กำลังเชื่อมต่อ...';
                 btn.disabled = true;
             }
 
@@ -2544,10 +2493,10 @@
                     document.getElementById('source-badge').textContent = `Source: ${currentSourceType.toUpperCase()}`;
                     showToast(`เปลี่ยนแหล่งสัญญาณภาพเป็น ${currentSourceType.toUpperCase()} เรียบร้อย!`);
                 } else {
-                    showToast(`⚠️ การเชื่อมต่อสัญญาณภาพล้มเหลว กรุณาลองใหม่อีกครั้ง`);
+                    showToast(`การเชื่อมต่อสัญญาณภาพล้มเหลว กรุณาลองใหม่อีกครั้ง`);
                 }
             } catch (err) {
-                showToast(`❌ ข้อผิดพลาด: ${err.message}`);
+                showToast(`ข้อผิดพลาด: ${err.message}`);
             } finally {
                 if (btn) {
                     btn.textContent = originalText;
@@ -2610,13 +2559,13 @@
             const btn = document.getElementById('btn-pause');
             if (btn) {
                 if (data.is_paused) {
-                    btn.innerHTML = '<span>▶️</span> ดำเนินการนับต่อ';
+                    btn.innerHTML = '<span>▶</span> ดำเนินการนับต่อ';
                     btn.classList.add('is-paused-active');
                     btn.style.background = '#10B981';
                     btn.style.borderColor = '#059669';
                     btn.style.color = '#fff';
                 } else {
-                    btn.innerHTML = '<span>⏸️</span> พักการนับ';
+                    btn.innerHTML = 'พักการนับ';
                     btn.classList.remove('is-paused-active');
                     btn.style.background = '#FFFFFF';
                     btn.style.borderColor = 'rgba(142, 56, 144, 0.25)';
@@ -2652,7 +2601,7 @@
         let isBreakTaken = false;
 
         // ==========================================
-        // 🎬 COLLAPSIBLE VIDEO CONTROLS & SOURCE CARD
+        // COLLAPSIBLE VIDEO CONTROLS & SOURCE CARD
         // ==========================================
         function toggleVideoControlsCard(forceState) {
             const body = document.getElementById('video-controls-body');
@@ -2689,7 +2638,7 @@
         }
 
         // ==========================================
-        // 🎛️ COLLAPSIBLE LIVE OPERATOR QUICK BAR
+        // COLLAPSIBLE LIVE OPERATOR QUICK BAR
         // ==========================================
         function toggleQuickControlsCard(forceState) {
             const body = document.getElementById('quick-controls-body');
@@ -2726,7 +2675,7 @@
         }
         
         // ==========================================
-        // ⏸️ COLLAPSIBLE BREAK BATCHES CARD
+        // COLLAPSIBLE BREAK BATCHES CARD
         // ==========================================
         let lastBreakSystemEnabled = true;
 
@@ -2792,9 +2741,9 @@
             try {
                 const res = await fetch('/api/break_cutoff', { method: 'POST' });
                 const d = await res.json();
-                showToast(`⏸️ ตัดยอดช่วงก่อนพักที่คนปัจจุบันเรียบร้อย (${d.pre_break_range}) และเริ่มช่วงหลังพัก (${d.post_break_range})`);
+                showToast(`ตัดยอดช่วงก่อนพักที่คนปัจจุบันเรียบร้อย (${d.pre_break_range}) และเริ่มช่วงหลังพัก (${d.post_break_range})`);
             } catch (err) {
-                showToast("❌ ตัดยอดช่วงพักไม่สำเร็จ: " + err.message);
+                showToast("ตัดยอดช่วงพักไม่สำเร็จ: " + err.message);
             }
         }
 
@@ -2802,9 +2751,9 @@
             try {
                 const res = await fetch('/api/toggle_break_phase', { method: 'POST' });
                 const d = await res.json();
-                showToast(d.break_taken ? "▶️ เริ่มนับช่วงหลังพักแล้ว" : "🟢 สลับกลับมานับช่วงก่อนพักแล้ว");
+                showToast(d.break_taken ? "▶เริ่มนับช่วงหลังพักแล้ว" : "สลับกลับมานับช่วงก่อนพักแล้ว");
             } catch (err) {
-                showToast("❌ สลับสถานะไม่สำเร็จ: " + err.message);
+                showToast("สลับสถานะไม่สำเร็จ: " + err.message);
             }
         }
 
@@ -2820,10 +2769,10 @@
                 if (data.status === 'ok') {
                     lastBreakSystemEnabled = !!data.break_system_enabled;
                     renderBreakBatchesCardState();
-                    showToast(data.break_system_enabled ? '🟢 เปิดใช้งานระบบพักแถวแล้ว' : '⚪ ปิดระบบพักแถวแล้ว (นับรวดเดียว)');
+                    showToast(data.break_system_enabled ? 'เปิดใช้งานระบบพักแถวแล้ว' : 'ปิดระบบพักแถวแล้ว (นับรวดเดียว)');
                 }
             } catch(e) {
-                showToast('❌ ข้อผิดพลาด: ' + e.message);
+                showToast('ข้อผิดพลาด: ' + e.message);
             }
         }
 
@@ -2859,9 +2808,9 @@
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ current_count: val })
                 });
-                showToast(`✅ ตั้งจำนวนบัณฑิตเป็น ${val.toLocaleString()} คน (ETA อัปเดตแล้ว)`);
+                showToast(`ตั้งจำนวนบัณฑิตเป็น ${val.toLocaleString()} คน (ETA อัปเดตแล้ว)`);
             } else {
-                showToast('⚠️ กรุณากรอกจำนวนที่ถูกต้อง (ตัวเลข ≥ 0)');
+                showToast('กรุณากรอกจำนวนที่ถูกต้อง (ตัวเลข ≥ 0)');
             }
         }
 
@@ -2873,19 +2822,19 @@
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ pace_sec: val })
                 });
-                showToast(`✅ ตั้งเวลาเฉลี่ยเป็น ${val.toFixed(1)} วินาที/คน (ETA อัปเดตแล้ว)`);
+                showToast(`ตั้งเวลาเฉลี่ยเป็น ${val.toFixed(1)} วินาที/คน (ETA อัปเดตแล้ว)`);
             } else {
-                showToast('⚠️ กรุณากรอก 0.5 - 60 วินาที/คน');
+                showToast('กรุณากรอก 0.5 - 60 วินาที/คน');
             }
         }
 
         async function clearPace() {
             await fetch('/api/clear_pace', { method: 'POST' });
-            showToast('🤖 กลับสู่โหมดคำนวณอัตโนมัติเรียบร้อย!');
+            showToast('กลับสู่โหมดคำนวณอัตโนมัติเรียบร้อย!');
         }
 
         // ==========================================
-        // 🎬 OBS OVERLAY LIVE POSITION & SIZE CONTROLLER
+        // OBS OVERLAY LIVE POSITION & SIZE CONTROLLER
         // ==========================================
         let currentObsSettings = {
             position: 'bottom-left',
@@ -2916,9 +2865,9 @@
                 thName = `ลากวางอิสระ (${currentObsSettings.pos_x_pct}%, ${currentObsSettings.pos_y_pct}%)`;
             }
             const pill = document.getElementById('obs-live-pos-pill');
-            if (pill) pill.textContent = `📍 ตำแหน่งปัจจุบัน: ${thName}`;
+            if (pill) pill.textContent = `ตำแหน่งปัจจุบัน: ${thName}`;
             const topBadge = document.getElementById('top-obs-pos-badge');
-            if (topBadge) topBadge.textContent = `📍 ${pos === 'custom' ? 'อิสระ' : (posNamesTh[pos] ? posNamesTh[pos].split(' ')[0] : pos)}`;
+            if (topBadge) topBadge.textContent = `${pos === 'custom' ? 'อิสระ' : (posNamesTh[pos] ? posNamesTh[pos].split(' ')[0] : pos)}`;
 
             const scale = currentObsSettings.scale || 1.0;
             const scalePct = Math.round(scale * 100);
@@ -2977,7 +2926,7 @@
             delete currentObsSettings.pos_x_pct;
             delete currentObsSettings.pos_y_pct;
             sendObsSettingsToServer();
-            showToast(`📍 ปรับตำแหน่งป้าย OBS เป็น "${posNamesTh[pos] || pos}" เรียบร้อย`);
+            showToast(`ปรับตำแหน่งป้าย OBS เป็น "${posNamesTh[pos] || pos}" เรียบร้อย`);
         }
 
         function onObsScaleSliderChange(val) {
@@ -2988,7 +2937,7 @@
         function setObsScalePreset(val) {
             currentObsSettings.scale = parseFloat(val);
             sendObsSettingsToServer();
-            showToast(`🔍 ปรับขนาดป้าย OBS เป็น ${Math.round(val * 100)}% เรียบร้อย`);
+            showToast(`ปรับขนาดป้าย OBS เป็น ${Math.round(val * 100)}% เรียบร้อย`);
         }
 
         function onObsPadChange(axis, val) {
@@ -3016,12 +2965,12 @@
                 url += `?pos=${currentObsSettings.position}&scale=${Math.round(currentObsSettings.scale * 100)}&x=${currentObsSettings.pad_x}&y=${currentObsSettings.pad_y}`;
             }
             navigator.clipboard.writeText(url).then(() => {
-                showToast(isLocked ? "📋 คัดลอกลิงก์ OBS (แบบล็อคตำแหน่งนี้) เรียบร้อย!" : "📋 คัดลอกลิงก์ OBS (แบบซิงก์สดอัตโนมัติ) เรียบร้อย!");
+                showToast(isLocked ? "คัดลอกลิงก์ OBS (แบบล็อคตำแหน่งนี้) เรียบร้อย!" : "คัดลอกลิงก์ OBS (แบบซิงก์สดอัตโนมัติ) เรียบร้อย!");
             });
         }
 
         // =========================================================================
-        // 🔊 Sound Notification System (Harmonic Chime vs Human Voice Counting)
+        // Sound Notification System (Harmonic Chime vs Human Voice Counting)
         // =========================================================================
         let audioCtx = null;
         let lastKnownCount = -1;
@@ -3149,17 +3098,17 @@
             localStorage.setItem('grad_sound_mode', mode);
             const iconSpan = document.getElementById('admin-sound-icon');
             if (iconSpan) {
-                if (mode === 'voice') iconSpan.textContent = '🗣️';
-                else if (mode === 'mute') iconSpan.textContent = '🔇';
-                else iconSpan.textContent = '🔔';
+                if (mode === 'voice') iconSpan.textContent = '';
+                else if (mode === 'mute') iconSpan.textContent = '';
+                else iconSpan.textContent = '';
             }
             if (mode === 'voice') {
-                showToast('🗣️ สลับเป็นโหมดเสียงคนพูดนับเลขไทย (1, 2, 3...)');
+                showToast('สลับเป็นโหมดเสียงคนพูดนับเลขไทย (1, 2, 3...)');
                 speakNumberThai(1);
             } else if (mode === 'mute') {
-                showToast('🔇 ปิดเสียงเตือนเรียบร้อย (ไม่มีเสียง)');
+                showToast('ปิดเสียงเตือนเรียบร้อย (ไม่มีเสียง)');
             } else {
-                showToast('🔔 สลับเป็นโหมดเสียงกริ่งกระดิ่ง (Chime)');
+                showToast('สลับเป็นโหมดเสียงกริ่งกระดิ่ง (Chime)');
                 playSynthBell();
             }
         }
@@ -3170,9 +3119,9 @@
             if (sel) sel.value = mode;
             const iconSpan = document.getElementById('admin-sound-icon');
             if (iconSpan) {
-                if (mode === 'voice') iconSpan.textContent = '🗣️';
-                else if (mode === 'mute') iconSpan.textContent = '🔇';
-                else iconSpan.textContent = '🔔';
+                if (mode === 'voice') iconSpan.textContent = '';
+                else if (mode === 'mute') iconSpan.textContent = '';
+                else iconSpan.textContent = '';
             }
         }
         document.addEventListener('DOMContentLoaded', initSoundMode);
@@ -3181,7 +3130,7 @@
         async function applyPlannedFinish() {
             const timeVal = document.getElementById('planned-finish-input').value;
             if (!timeVal) {
-                showToast("⚠️ กรุณาระบุเวลาเป้าหมาย เช่น 11:50 หรือ 12:30");
+                showToast("กรุณาระบุเวลาเป้าหมาย เช่น 11:50 หรือ 12:30");
                 return;
             }
 
@@ -3199,14 +3148,14 @@
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ planned_time: timeVal })
             });
-            showToast(`⏱️ บันทึกกำหนดการเสร็จสิ้นเป็น ${timeVal} น. เรียบร้อย`);
+            showToast(`บันทึกกำหนดการเสร็จสิ้นเป็น ${timeVal} น. เรียบร้อย`);
         }
 
         async function clearPlannedFinish() {
             document.getElementById('planned-finish-input').value = '';
             document.getElementById('schedule-drift-badge').textContent = 'ยังไม่ระบุแผน';
             document.getElementById('schedule-drift-badge').style.color = '#94A3B8';
-            document.getElementById('schedule-hint-text').textContent = '💡 ระบุเวลาที่พิธีต้องเสร็จสิ้น เช่น 12:00 หรือ 16:30 เพื่อดูว่าช้าหรือเร็วกว่าแผนกี่นาที';
+            document.getElementById('schedule-hint-text').textContent = 'ระบุเวลาที่พิธีต้องเสร็จสิ้น เช่น 12:00 หรือ 16:30 เพื่อดูว่าช้าหรือเร็วกว่าแผนกี่นาที';
             document.getElementById('schedule-hint-text').style.color = 'var(--text-muted)';
 
             if (activeSessionKey === 'morning') {
@@ -3235,7 +3184,7 @@
                 renderReportData(data);
                 document.getElementById('report-modal-overlay').style.display = 'flex';
             } catch (err) {
-                showToast("❌ ไม่สามารถดึงรายงานได้: " + err.message);
+                showToast("ไม่สามารถดึงรายงานได้: " + err.message);
             }
         }
 
@@ -3245,7 +3194,7 @@
 
         function exportReportCsv() {
             window.location.href = '/api/report/export_csv';
-            showToast("📥 กำลังดาวน์โหลดไฟล์รายงาน Excel / CSV...");
+            showToast("กำลังดาวน์โหลดไฟล์รายงาน Excel / CSV...");
         }
 
         function renderReportData(data) {
@@ -3295,11 +3244,11 @@
             }
 
             const typeBadges = {
-                'fast': '<span style="color:#38BDF8; font-weight:700;">⚡ เร็วมาก</span>',
-                'normal': '<span style="color:#34D399; font-weight:700;">✅ มาตรฐาน</span>',
-                'slow': '<span style="color:#FBBF24; font-weight:700;">⚠️ ค่อนข้างช้า</span>',
-                'intermission': '<span style="color:#94A3B8; font-weight:700;">⏸️ หยุดพัก/เปลี่ยนแถว</span>',
-                'manual': '<span style="color:#C084FC; font-weight:700;">⚙️ ปรับแมนนวล</span>'
+                'fast': '<span style="color:#38BDF8; font-weight:700;">เร็วมาก</span>',
+                'normal': '<span style="color:#34D399; font-weight:700;">มาตรฐาน</span>',
+                'slow': '<span style="color:#FBBF24; font-weight:700;">ค่อนข้างช้า</span>',
+                'intermission': '<span style="color:#94A3B8; font-weight:700;">หยุดพัก/เปลี่ยนแถว</span>',
+                'manual': '<span style="color:#C084FC; font-weight:700;">ปรับแมนนวล</span>'
             };
 
             let html = '';
@@ -3316,8 +3265,7 @@
                         <td>${badge}</td>
                         <td style="color:#94A3B8;">${ev.running_pace}s (${ev.running_rate}/m)</td>
                         <td style="color:#CBD5E1;">${ev.notes || ''}</td>
-                    </tr>
-                `;
+                    </tr>`;
             });
             tbody.innerHTML = html;
         }
@@ -3337,7 +3285,7 @@
         }
 
         // ==========================================
-        // 🏛️ MULTI-UNIVERSITY SUB-QUEUE MANAGEMENT (ระบบคิวมหาวิทยาลัย/คณะย่อย)
+        // MULTI-UNIVERSITY SUB-QUEUE MANAGEMENT (ระบบคิวมหาวิทยาลัย/คณะย่อย)
         // ==========================================
         let morningUniversities = [];
         let afternoonUniversities = [];
@@ -3350,10 +3298,8 @@
 
             if (list.length === 0) {
                 container.innerHTML = `
-                    <div style="text-align: center; color: #64748B; font-size: 11px; padding: 10px; border: 1px dashed rgba(255,255,255,0.12); border-radius: 8px;">
-                        ยังไม่มีคิวมหาวิทยาลัยย่อย (จะใช้ชื่อหลักจากช่องด้านบนตามปกติ) หรือกดปุ่ม <b>"➕ เพิ่มสถาบัน"</b> / <b>"🪄 ตัวอย่าง"</b> ด้านบน
-                    </div>
-                `;
+                    <div style="text-align: center; color: #64748B; font-size: 11px; padding: 10px; border: 1px dashed rgba(255,255,255,0.12); border-radius: 8px;">ยังไม่มีคิวมหาวิทยาลัยย่อย (จะใช้ชื่อหลักจากช่องด้านบนตามปกติ) หรือกดปุ่ม <b>"เพิ่มสถาบัน"</b> / <b>"ตัวอย่าง"</b> ด้านบน
+                    </div>`;
                 if (badge) badge.textContent = `ยอดรวมคิว: 0 คน`;
                 return;
             }
@@ -3375,15 +3321,12 @@
                             <input type="number" class="input-field" value="${target}" min="1" 
                                    onchange="updateUniversityRow('${prefix}', ${idx}, 'target', this.value)" style="padding: 6px 10px; font-size: 12px; font-weight: 700; text-align: center; color: #38BDF8;">
                         </div>
-                        <span style="font-size: 11px; font-weight: 700; color: #F59E0B; text-align: center; white-space: nowrap;">
-                            ${startNum.toLocaleString()} - ${endNum.toLocaleString()}
+                        <span style="font-size: 11px; font-weight: 700; color: #F59E0B; text-align: center; white-space: nowrap;">${startNum.toLocaleString()} - ${endNum.toLocaleString()}
                         </span>
                         <button type="button" onclick="removeUniversityRow('${prefix}', ${idx})" 
-                                style="background: rgba(239, 68, 68, 0.2); border: 1px solid rgba(239, 68, 68, 0.4); color: #FCA5A5; border-radius: 6px; cursor: pointer; height: 30px; font-size: 12px; display: flex; align-items: center; justify-content: center;" title="ลบสถาบันนี้">
-                            ✕
+                                style="background: rgba(239, 68, 68, 0.2); border: 1px solid rgba(239, 68, 68, 0.4); color: #FCA5A5; border-radius: 6px; cursor: pointer; height: 30px; font-size: 12px; display: flex; align-items: center; justify-content: center;" title="ลบสถาบันนี้">✕
                         </button>
-                    </div>
-                `;
+                    </div>`;
             });
 
             container.innerHTML = rowsHtml;
@@ -3406,7 +3349,7 @@
             list.push({ name: defName, target: target });
             renderUniversityTable(prefix);
             saveUniversitiesQueue(prefix);
-            showToast(`➕ เพิ่มสถาบัน "${defName}" เรียบร้อยแล้ว`);
+            showToast(`เพิ่มสถาบัน "${defName}" เรียบร้อยแล้ว`);
         }
 
         function removeUniversityRow(prefix, index) {
@@ -3437,7 +3380,7 @@
             list.push({ name: "ม.ราชภัฏชัยภูมิ", target: 200 });
             renderUniversityTable(prefix);
             saveUniversitiesQueue(prefix);
-            showToast(`🪄 โหลดตัวอย่าง บุรีรัมย์ 500 + สุรินทร์ 520 + ชัยภูมิ 200 (รวม 1,220 คน) เรียบร้อย!`);
+            showToast(`โหลดตัวอย่าง บุรีรัมย์ 500 + สุรินทร์ 520 + ชัยภูมิ 200 (รวม 1,220 คน) เรียบร้อย!`);
         }
 
         async function saveUniversitiesQueue(prefix) {
@@ -3458,7 +3401,7 @@
         }
 
         // ==========================================
-        // ☀️/⛅ DUAL-SESSION MANAGEMENT (รอบเช้า / รอบบ่าย)
+        // /DUAL-SESSION MANAGEMENT (รอบเช้า / รอบบ่าย)
         // ==========================================
         let activeSessionKey = 'morning';
 
@@ -3589,7 +3532,7 @@
                 return;
             }
             const afternoonTarget = dayTotal - morningTarget;
-            if (confirm(`ยืนยันแบ่งยอดทั้งวัน ${dayTotal.toLocaleString()} คน:\n\n☀️ รอบเช้า: ${morningTarget.toLocaleString()} คน\n⛅ รอบบ่าย: ${afternoonTarget.toLocaleString()} คน\n\nระบบจะอัปเดตการตั้งค่ารอบเช้า-บ่ายให้อัตโนมัติทันที!`)) {
+            if (confirm(`ยืนยันแบ่งยอดทั้งวัน ${dayTotal.toLocaleString()} คน:\n\nรอบเช้า: ${morningTarget.toLocaleString()} คน\nรอบบ่าย: ${afternoonTarget.toLocaleString()} คน\n\nระบบจะอัปเดตการตั้งค่ารอบเช้า-บ่ายให้อัตโนมัติทันที!`)) {
                 try {
                     const res = await fetch('/api/sessions/split_day', {
                         method: 'POST',
@@ -3601,7 +3544,7 @@
                     });
                     if (res.ok) {
                         const data = await res.json();
-                        showToast(`✅ แบ่งยอดสำเร็จ: เช้า ${data.morning_target} คน / บ่าย ${data.afternoon_target} คน เรียบร้อย!`);
+                        showToast(`แบ่งยอดสำเร็จ: เช้า ${data.morning_target} คน / บ่าย ${data.afternoon_target} คน เรียบร้อย!`);
                         document.getElementById('m-target').value = data.morning_target;
                         document.getElementById('m-pre-break').value = data.morning_pre;
                         document.getElementById('m-post-break').value = data.morning_post;
@@ -3625,7 +3568,7 @@
                         if (opTar) opTar.textContent = `เป้าหมาย: ${Number(curTar).toLocaleString()} คน`;
                     }
                 } catch (e) {
-                    showToast("❌ เกิดข้อผิดพลาดในการแบ่งยอด");
+                    showToast("เกิดข้อผิดพลาดในการแบ่งยอด");
                 }
             }
         }
@@ -3735,7 +3678,7 @@
                 body: JSON.stringify(aData)
             });
 
-            showToast("💾 บันทึกการตั้งค่าและคิวมหาวิทยาลัยทั้งรอบเช้า-บ่ายเรียบร้อยแล้ว!");
+            showToast("บันทึกการตั้งค่าและคิวมหาวิทยาลัยทั้งรอบเช้า-บ่ายเรียบร้อยแล้ว!");
         }
 
         let currentCountInMemory = 0;
@@ -3743,17 +3686,17 @@
 
         async function triggerQuickSessionSwitch() {
             const nextKey = (activeSessionKey === 'morning') ? 'afternoon' : 'morning';
-            const curLabel = (activeSessionKey === 'morning') ? '☀️ รอบเช้า' : '⛅ รอบบ่าย';
-            const nextLabel = (nextKey === 'morning') ? '☀️ รอบเช้า' : '⛅ รอบบ่าย';
+            const curLabel = (activeSessionKey === 'morning') ? 'รอบเช้า' : 'รอบบ่าย';
+            const nextLabel = (nextKey === 'morning') ? 'รอบเช้า' : 'รอบบ่าย';
             const savedNextCount = savedSessionCounts[nextKey] || 0;
 
             let promptMsg = "";
             let resetCount = true;
 
             if (currentCountInMemory > 0) {
-                promptMsg = `⚠️ คำเตือน: ขณะนี้กำลังนับ ${curLabel} อยู่ (${currentCountInMemory.toLocaleString()} คน)\n\n` +
+                promptMsg = `คำเตือน: ขณะนี้กำลังนับ ${curLabel} อยู่ (${currentCountInMemory.toLocaleString()} คน)\n\n` +
                             `ยืนยันจะสลับไปใช้งาน "${nextLabel}" หรือไม่?\n\n` +
-                            `🔒 (ระบบจะเซฟยอด ${currentCountInMemory.toLocaleString()} คนของรอบนี้ไว้ให้ทันที หากกดผิดสามารถกดปุ่ม [↩️ กู้คืน] เพื่อกลับมานับต่อได้ 100%)\n\n` +
+                            `(ระบบจะเซฟยอด ${currentCountInMemory.toLocaleString()} คนของรอบนี้ไว้ให้ทันที หากกดผิดสามารถกดปุ่ม [↩กู้คืน] เพื่อกลับมานับต่อได้ 100%)\n\n` +
                             `• กด [ OK / ตกลง ] : สลับไป ${nextLabel}\n` +
                             `• กด [ Cancel / ยกเลิก ] : ยกเลิก ไม่เปลี่ยนคงรอบเดิมไว้`;
             } else {
@@ -3780,9 +3723,9 @@
                             reset_count: resetCount
                         })
                     });
-                    showToast(`🚀 สลับไประบบ ${nextLabel} เรียบร้อยแล้ว! (ยอดรอบเดิมถูกบันทึกไว้อย่างปลอดภัย)`);
+                    showToast(`สลับไประบบ ${nextLabel} เรียบร้อยแล้ว! (ยอดรอบเดิมถูกบันทึกไว้อย่างปลอดภัย)`);
                 } catch (err) {
-                    showToast("❌ สลับรอบไม่สำเร็จ: " + err.message);
+                    showToast("สลับรอบไม่สำเร็จ: " + err.message);
                 }
             }
         }
@@ -3791,10 +3734,10 @@
             try {
                 const res = await fetch('/api/sessions/undo_switch', { method: 'POST' });
                 if (res.ok) {
-                    showToast("↩️ กู้คืนกลับมารอบเดิมพร้อมยอดนับเรียบร้อยแล้ว!");
+                    showToast("↩กู้คืนกลับมารอบเดิมพร้อมยอดนับเรียบร้อยแล้ว!");
                 }
             } catch (err) {
-                showToast("❌ กู้คืนไม่สำเร็จ: " + err.message);
+                showToast("กู้คืนไม่สำเร็จ: " + err.message);
             }
         }
 
@@ -3802,7 +3745,7 @@
             await saveAllSessions();
 
             const doReset = confirm(
-                `สลับไปยัง ${sessionKey === 'morning' ? '☀️ รอบเช้า' : '⛅ รอบบ่าย'} เรียบร้อย!\n\nต้องการรีเซ็ตเริ่มนับคนใหม่ที่ 0 คน หรือไม่?\n(กด OK เพื่อเริ่มนับคนใหม่ที่ 0 / กด Cancel เพื่อนับยอดต่อเนื่อง)`
+                `สลับไปยัง ${sessionKey === 'morning' ? 'รอบเช้า' : 'รอบบ่าย'} เรียบร้อย!\n\nต้องการรีเซ็ตเริ่มนับคนใหม่ที่ 0 คน หรือไม่?\n(กด OK เพื่อเริ่มนับคนใหม่ที่ 0 / กด Cancel เพื่อนับยอดต่อเนื่อง)`
             );
 
             await fetch('/api/sessions/switch', {
@@ -3814,13 +3757,13 @@
                 })
             });
 
-            showToast(`🚀 สลับและเปิดใช้งาน ${sessionKey === 'morning' ? 'รอบเช้า' : 'รอบบ่าย'} เรียบร้อย!`);
+            showToast(`สลับและเปิดใช้งาน ${sessionKey === 'morning' ? 'รอบเช้า' : 'รอบบ่าย'} เรียบร้อย!`);
         }
 
         async function promptResetSessionCount() {
             if (confirm("ยืนยันรีเซ็ตจำนวนบัณฑิตที่รับแล้วเป็น 0 คนเพื่อเริ่มรอบนี้ใหม่หรือไม่?")) {
                 await fetch('/api/reset', { method: 'POST' });
-                showToast("🔄 รีเซ็ตยอดนับของรอบนี้เป็น 0 เรียบร้อย!");
+                showToast("รีเซ็ตยอดนับของรอบนี้เป็น 0 เรียบร้อย!");
             }
         }
 
@@ -3834,7 +3777,7 @@
                 document.documentElement.setAttribute('data-theme', 'purple-yellow');
                 const btn = document.getElementById('btn-theme-toggle');
                 if (btn) {
-                    btn.innerHTML = `<span id="theme-btn-text" style="font-size: 20px; line-height: 1;">🌙</span>`;
+                    btn.innerHTML = ``;
                     btn.title = "สลับเป็นโหมดมืด (Dark Theme)";
                 }
             } else {
@@ -3842,7 +3785,7 @@
                 document.documentElement.setAttribute('data-theme', 'default');
                 const btn = document.getElementById('btn-theme-toggle');
                 if (btn) {
-                    btn.innerHTML = `<span id="theme-btn-text" style="font-size: 20px; line-height: 1;">☀️</span>`;
+                    btn.innerHTML = ``;
                     btn.title = "สลับเป็นโหมดสว่างม่วง (Light Theme)";
                 }
             }
@@ -3943,13 +3886,13 @@
                         const pauseBtn = document.getElementById('btn-pause');
                         if (pauseBtn) {
                             if (d.is_paused) {
-                                pauseBtn.innerHTML = '<span>▶️</span> ดำเนินการนับต่อ';
+                                pauseBtn.innerHTML = '<span>▶</span> ดำเนินการนับต่อ';
                                 pauseBtn.classList.add('is-paused-active');
                                 pauseBtn.style.background = '#10B981';
                                 pauseBtn.style.borderColor = '#059669';
                                 pauseBtn.style.color = '#fff';
                             } else {
-                                pauseBtn.innerHTML = '<span>⏸️</span> พักการนับ';
+                                pauseBtn.innerHTML = 'พักการนับ';
                                 pauseBtn.classList.remove('is-paused-active');
                                 pauseBtn.style.background = '#FFFFFF';
                                 pauseBtn.style.borderColor = 'rgba(142, 56, 144, 0.25)';
@@ -3966,12 +3909,12 @@
                             const badge = document.getElementById('active-session-badge');
                             if (badge) {
                                 if (d.active_session === 'morning') {
-                                    badge.innerHTML = `☀️ กำลังใช้งาน: รอบเช้า (${d.session_time_range || ''})`;
+                                    badge.innerHTML = `กำลังใช้งาน: รอบเช้า (${d.session_time_range || ''})`;
                                     badge.style.color = '#F59E0B';
                                     badge.style.borderColor = 'rgba(245, 158, 11, 0.4)';
                                     badge.style.background = 'rgba(245, 158, 11, 0.15)';
                                 } else {
-                                    badge.innerHTML = `⛅ กำลังใช้งาน: รอบบ่าย (${d.session_time_range || ''})`;
+                                    badge.innerHTML = `กำลังใช้งาน: รอบบ่าย (${d.session_time_range || ''})`;
                                     badge.style.color = '#38BDF8';
                                     badge.style.borderColor = 'rgba(56, 189, 248, 0.4)';
                                     badge.style.background = 'rgba(56, 189, 248, 0.15)';
@@ -3981,8 +3924,8 @@
                             const opHint = document.getElementById('op-switch-hint');
                             const btnSwitch = document.getElementById('btn-quick-switch-session');
                             if (d.active_session === 'morning') {
-                                if (opSession) opSession.innerHTML = '☀️ กำลังใช้งาน: รอบเช้า';
-                                if (opHint) opHint.innerHTML = '(คลิกสลับเป็นรอบบ่าย ⛅)';
+                                if (opSession) opSession.innerHTML = 'กำลังใช้งาน: รอบเช้า';
+                                if (opHint) opHint.innerHTML = '(คลิกสลับเป็นรอบบ่าย )';
                                 if (btnSwitch) {
                                     btnSwitch.style.background = 'linear-gradient(135deg, rgba(245, 158, 11, 0.25), rgba(217, 119, 6, 0.35))';
                                     btnSwitch.style.borderColor = '#F59E0B';
@@ -3990,8 +3933,8 @@
                                     btnSwitch.title = 'คลิกเพื่อสลับไประบบรอบบ่ายทันที';
                                 }
                             } else {
-                                if (opSession) opSession.innerHTML = '⛅ กำลังใช้งาน: รอบบ่าย';
-                                if (opHint) opHint.innerHTML = '(คลิกสลับเป็นรอบเช้า ☀️)';
+                                if (opSession) opSession.innerHTML = 'กำลังใช้งาน: รอบบ่าย';
+                                if (opHint) opHint.innerHTML = '(คลิกสลับเป็นรอบเช้า )';
                                 if (btnSwitch) {
                                     btnSwitch.style.background = 'linear-gradient(135deg, rgba(2, 132, 199, 0.25), rgba(56, 189, 248, 0.35))';
                                     btnSwitch.style.borderColor = '#38BDF8';
@@ -4051,7 +3994,7 @@
                         const opActionsGrid = document.getElementById('operator-actions-grid');
 
                         if (breakSysBtnText) {
-                            breakSysBtnText.textContent = breakEnabled ? '🟢 ระบบพักแถว: เปิด' : '⚪ ระบบพักแถว: ปิด (นับรวดเดียว)';
+                            breakSysBtnText.textContent = breakEnabled ? 'ระบบพักแถว: เปิด' : 'ระบบพักแถว: ปิด (นับรวดเดียว)';
                         }
 
                         renderBreakBatchesCardState();
@@ -4079,7 +4022,7 @@
                                     btnBreak.style.borderColor = '#EF4444';
                                     btnBreak.style.color = '#FCA5A5';
                                 }
-                                btnBreakText.textContent = '🟢 หลังพักแถวแล้ว';
+                                btnBreakText.textContent = 'หลังพักแถวแล้ว';
                                 btnBreakSubtext.textContent = '(คลิกเพื่อสลับกลับไปช่วงก่อนพัก)';
                                 btnBreakSubtext.style.color = '#EF4444';
                             } else {
@@ -4092,7 +4035,7 @@
                                     btnBreak.style.borderColor = '#F59E0B';
                                     btnBreak.style.color = '#FDE68A';
                                 }
-                                btnBreakText.textContent = '⏸️ พักแถว';
+                                btnBreakText.textContent = 'พักแถว';
                                 btnBreakSubtext.textContent = '(ตัดยอดช่วงก่อนพัก ณ บัณฑิตคนนี้ทันที)';
                                 btnBreakSubtext.style.color = '#B45309';
                             }
@@ -4101,12 +4044,12 @@
                         const autoDeductBadge = document.getElementById('admin-auto-deduct-badge');
                         if (autoDeductBadge) {
                             if (d.auto_deduct_excess !== false) {
-                                autoDeductBadge.textContent = '⚡ หักลดยอดข้างหลังอัตโนมัติ (Auto-Deduct ON)';
+                                autoDeductBadge.textContent = 'หักลดยอดข้างหลังอัตโนมัติ (Auto-Deduct ON)';
                                 autoDeductBadge.style.color = '#38BDF8';
                                 autoDeductBadge.style.borderColor = 'rgba(56, 189, 248, 0.4)';
                                 autoDeductBadge.style.background = 'rgba(56, 189, 248, 0.15)';
                             } else {
-                                autoDeductBadge.textContent = '⚡ หักลดยอดข้างหลัง (OFF)';
+                                autoDeductBadge.textContent = 'หักลดยอดข้างหลัง (OFF)';
                                 autoDeductBadge.style.color = '#94A3B8';
                                 autoDeductBadge.style.borderColor = 'rgba(255, 255, 255, 0.2)';
                                 autoDeductBadge.style.background = 'rgba(255, 255, 255, 0.05)';
@@ -4115,7 +4058,7 @@
 
                         if (!breakEnabled) {
                             if (stageBadge) {
-                                stageBadge.innerHTML = '⚪ นับรวดเดียว (ปิดระบบพักแถว)';
+                                stageBadge.innerHTML = 'นับรวดเดียว (ปิดระบบพักแถว)';
                                 stageBadge.style.color = '#64748B';
                                 stageBadge.style.background = '#F1F5F9';
                             }
@@ -4125,10 +4068,10 @@
                                 adminPreRem.style.color = '#EF4444';
                             }
                             if (adminPreEta) {
-                                adminPreEta.textContent = d.break_est_time ? `⌛ จุดพักแถว: ประมาณ ~${d.break_est_time} น. (${d.break_remaining_text})` : '⌛ จุดพักแถว: รอคำนวณ...';
+                                adminPreEta.textContent = d.break_est_time ? `จุดพักแถว: ประมาณ ~${d.break_est_time} น. (${d.break_remaining_text})` : 'จุดพักแถว: รอคำนวณ...';
                             }
                             if (stageBadge) {
-                                stageBadge.innerHTML = `🟢 กำลังรับช่วงก่อนพัก (${preCur.toLocaleString()}/${preTar.toLocaleString()})`;
+                                stageBadge.innerHTML = `กำลังรับช่วงก่อนพัก (${preCur.toLocaleString()}/${preTar.toLocaleString()})`;
                                 stageBadge.style.color = '#10B981';
                                 stageBadge.style.background = 'rgba(16, 185, 129, 0.2)';
                             }
@@ -4138,28 +4081,28 @@
                                 adminPreRem.style.color = '#F59E0B';
                             }
                             if (adminPreEta) {
-                                adminPreEta.textContent = '⚡ รับเกินยอดเดิม หักลดยอดช่วงหลังให้แล้ว';
+                                adminPreEta.textContent = 'รับเกินยอดเดิม หักลดยอดช่วงหลังให้แล้ว';
                             }
                             if (stageBadge) {
-                                stageBadge.innerHTML = `🟢 รับเกินช่วงก่อนพัก (${preCur.toLocaleString()} คน)`;
+                                stageBadge.innerHTML = `รับเกินช่วงก่อนพัก (${preCur.toLocaleString()} คน)`;
                                 stageBadge.style.color = '#F59E0B';
                                 stageBadge.style.background = 'rgba(245, 158, 11, 0.2)';
                             }
                         } else {
                             if (adminPreRem) {
-                                adminPreRem.textContent = `ตัดยอดแล้ว (${preTar.toLocaleString()} คน) ✅`;
+                                adminPreRem.textContent = `ตัดยอดแล้ว (${preTar.toLocaleString()} คน) `;
                                 adminPreRem.style.color = '#10B981';
                             }
                             if (adminPreEta) {
-                                adminPreEta.textContent = '✅ ผ่านจุดพักแถวเรียบร้อย';
+                                adminPreEta.textContent = 'ผ่านจุดพักแถวเรียบร้อย';
                             }
                             if (stageBadge) {
                                 if (postRem > 0) {
-                                    stageBadge.innerHTML = `⏰ กำลังรับช่วงหลังพัก (${postCur.toLocaleString()}/${postTar.toLocaleString()})`;
+                                    stageBadge.innerHTML = `กำลังรับช่วงหลังพัก (${postCur.toLocaleString()}/${postTar.toLocaleString()})`;
                                     stageBadge.style.color = '#F87171';
                                     stageBadge.style.background = 'rgba(239, 68, 68, 0.2)';
                                 } else {
-                                    stageBadge.innerHTML = `🎉 เสร็จสิ้นพิธีสมบูรณ์`;
+                                    stageBadge.innerHTML = `เสร็จสิ้นพิธีสมบูรณ์`;
                                     stageBadge.style.color = '#10B981';
                                     stageBadge.style.background = 'rgba(16, 185, 129, 0.3)';
                                 }
@@ -4218,7 +4161,7 @@
                             currentObsSettings = d.obs_settings;
                             const topBadge = document.getElementById('top-obs-pos-badge');
                             if (topBadge && posNamesTh && posNamesTh[d.obs_settings.position]) {
-                                topBadge.textContent = `📍 ${posNamesTh[d.obs_settings.position].split(' ')[0]}`;
+                                topBadge.textContent = `${posNamesTh[d.obs_settings.position].split(' ')[0]}`;
                             }
                         }
 
@@ -4234,7 +4177,7 @@
         }
 
         // ==========================================
-        // 🎯 DUAL-ZONE INTERACTIVE ROI (PERSON & HAND)
+        // DUAL-ZONE INTERACTIVE ROI (PERSON & HAND)
         // ==========================================
         let isRoiLocked = false;
         let activeDragZone = null;
@@ -4260,17 +4203,17 @@
                 handBoxEl.classList.add('locked');
                 excludeBoxEl.classList.add('locked');
                 lockBtnEl.classList.add('locked');
-                lockIconEl.textContent = '🔒';
-                lockTextEl.textContent = 'ล็อคทั้ง 3 กรอบแล้ว (คลิกเพื่อปลดล็อค 🔓)';
-                showToast("🔒 ล็อคตำแหน่งทั้ง 3 กรอบเรียบร้อย!");
+                if (lockIconEl) lockIconEl.textContent = '';
+                lockTextEl.textContent = 'ล็อคทั้ง 3 กรอบแล้ว (คลิกเพื่อปลดล็อค )';
+                showToast("ล็อคตำแหน่งทั้ง 3 กรอบเรียบร้อย!");
             } else {
                 personBoxEl.classList.remove('locked');
                 handBoxEl.classList.remove('locked');
                 excludeBoxEl.classList.remove('locked');
                 lockBtnEl.classList.remove('locked');
-                lockIconEl.textContent = '🔓';
-                lockTextEl.textContent = 'ปลดล็อคอยู่ (คลิกเพื่อล็อคทั้ง 3 กรอบ 🔒)';
-                showToast("🔓 ปลดล็อคแล้ว: สามารถคลิกลากย้าย/ย่อขยายกรอบได้อิสระ");
+                if (lockIconEl) lockIconEl.textContent = '';
+                lockTextEl.textContent = 'ปลดล็อคอยู่ (คลิกเพื่อล็อคทั้ง 3 กรอบ )';
+                showToast("ปลดล็อคแล้ว: สามารถคลิกลากย้าย/ย่อขยายกรอบได้อิสระ");
             }
         }
 
@@ -4311,7 +4254,7 @@
         fetchInitialRois();
 
         // ==========================================
-        // 🔍 CLIENT-SIDE FREE ZOOM & PAN (Non-destructive to main signal)
+        // CLIENT-SIDE FREE ZOOM & PAN (Non-destructive to main signal)
         // ==========================================
         let previewZoom = 1.0;
         let previewPanX = 0;
@@ -4346,7 +4289,7 @@
             const lbl = document.getElementById('video-zoom-label');
             const rst = document.getElementById('btn-reset-preview-zoom');
             const applyAiBtn = document.getElementById('btn-apply-ai-zoom');
-            if (lbl) lbl.textContent = `🔍 ${previewZoom.toFixed(1)}x`;
+            if (lbl) lbl.textContent = `${previewZoom.toFixed(1)}x`;
             if (rst) rst.style.display = previewZoom > 1.01 ? 'inline-flex' : 'none';
             if (applyAiBtn) applyAiBtn.style.display = previewZoom > 1.01 ? 'inline-flex' : 'none';
         }
@@ -4357,7 +4300,7 @@
             const clearBtn = document.getElementById('btn-clear-ai-zoom');
             if (clearBtn) {
                 if ((currentAiCrop.zoom || 1.0) > 1.01) {
-                    clearBtn.textContent = `🟢 AI ซูม: ${Number(currentAiCrop.zoom).toFixed(1)}x ✕`;
+                    clearBtn.textContent = `AI ซูม: ${Number(currentAiCrop.zoom).toFixed(1)}x ✕`;
                     clearBtn.style.display = 'inline-flex';
                 } else {
                     clearBtn.style.display = 'none';
@@ -4389,10 +4332,10 @@
                     currentAiCrop = data.ai_crop || { zoom: 1.0, cx: 0.5, cy: 0.5 };
                     updateAiZoomBadge();
                     resetPreviewZoom();
-                    showToast(`🎯 ล็อกภาพซูม ${Number(currentAiCrop.zoom).toFixed(1)}x ให้ AI ตรวจจับเรียบร้อย! (ปรับกรอบ 3 สีให้ตรงตำแหน่งได้เลย)`);
+                    showToast(`ล็อกภาพซูม ${Number(currentAiCrop.zoom).toFixed(1)}x ให้ AI ตรวจจับเรียบร้อย! (ปรับกรอบ 3 สีให้ตรงตำแหน่งได้เลย)`);
                 }
             } catch (e) {
-                showToast('❌ ตั้งค่า AI ซูมไม่สำเร็จ: ' + e.message);
+                showToast('ตั้งค่า AI ซูมไม่สำเร็จ: ' + e.message);
             }
         }
 
@@ -4617,7 +4560,7 @@
         }
 
         // ==========================================
-        // 🎬 VIDEO PLAYBACK CONTROLS & TIMELINE
+        // VIDEO PLAYBACK CONTROLS & TIMELINE
         // ==========================================
         let isTimelineUserDragging = false;
         let currentVideoDuration = 0;
@@ -4636,10 +4579,10 @@
                 const icon = document.getElementById('vid-play-icon');
                 const text = document.getElementById('vid-play-text');
                 if (data.is_paused) {
-                    icon.textContent = '▶️';
+                    icon.textContent = '▶';
                     text.textContent = 'เล่นคลิป';
                 } else {
-                    icon.textContent = '⏸️';
+                    if (icon) icon.textContent = '';
                     text.textContent = 'หยุดคลิป';
                 }
             } catch (e) {}
@@ -4653,7 +4596,7 @@
                 if (activeBtn) activeBtn.classList.add('active');
                 const spdBadge = document.getElementById('video-active-spd-badge');
                 if (spdBadge) spdBadge.textContent = `${spd}x`;
-                showToast(`⚡ ปรับความเร็วคลิปเป็น ${spd}x เรียบร้อย`);
+                showToast(`ปรับความเร็วคลิปเป็น ${spd}x เรียบร้อย`);
             } catch (e) {}
         }
 
@@ -4698,10 +4641,10 @@
                     const icon = document.getElementById('vid-play-icon');
                     const text = document.getElementById('vid-play-text');
                     if (st.is_paused) {
-                        icon.textContent = '▶️';
+                        icon.textContent = '▶';
                         text.textContent = 'เล่นคลิป';
                     } else {
-                        icon.textContent = '⏸️';
+                        if (icon) icon.textContent = '';
                         text.textContent = 'หยุดคลิป';
                     }
                 }
@@ -4711,7 +4654,7 @@
         setInterval(updateVideoPlaybackStatus, 500);
 
         // ==========================================
-        // 🎛️ SENSITIVITY & TUNING CONTROLS (ANTI-MISS)
+        // SENSITIVITY & TUNING CONTROLS (ANTI-MISS)
         // ==========================================
         let currentDetectionMode = 'hand_priority';
 
@@ -4722,12 +4665,12 @@
             if (btn) btn.classList.add('active');
             onTuningChange();
             const modeNames = {
-                'arm_raise':    '🦾 แขนยกขึ้น-ลง (แม่นยำ)',
-                'hand_priority':'✋ มือเป็นหลัก (เร็ว คล่องตัว)',
-                'dual':         '👥 คน + มือ (เข้มงวด)',
-                'tripwire':     '🚶 คนเดินผ่าน (Tripwire)'
+                'arm_raise':    'แขนยกขึ้น-ลง (แม่นยำ)',
+                'hand_priority':'มือเป็นหลัก (เร็ว คล่องตัว)',
+                'dual':         'คน + มือ (เข้มงวด)',
+                'tripwire':     'คนเดินผ่าน (Tripwire)'
             };
-            showToast(`🎯 สลับโหมดเป็น: ${modeNames[mode] || mode}`);
+            showToast(`สลับโหมดเป็น: ${modeNames[mode] || mode}`);
         }
 
         async function onTuningChange() {
@@ -4755,7 +4698,7 @@
         }
 
         // ==========================================
-        // ⌨️ KEYBOARD SHORTCUTS (FOR OPERATOR)
+        // KEYBOARD SHORTCUTS (FOR OPERATOR)
         // ==========================================
         window.addEventListener('keydown', (e) => {
             // If typing in input, ignore shortcuts
@@ -4764,11 +4707,11 @@
             if (e.code === 'Space' || e.key === '+') {
                 e.preventDefault();
                 adjustCount(1);
-                showToast("➕ นับเพิ่มฉุกเฉิน (+1) ด้วยแป้นพิมพ์ Spacebar");
+                showToast("นับเพิ่มฉุกเฉิน (+1) ด้วยแป้นพิมพ์ Spacebar");
             } else if (e.key === '-' || e.key === '_') {
                 e.preventDefault();
                 adjustCount(-1);
-                showToast("➖ ลดจำนวน (-1) ด้วยแป้นพิมพ์");
+                showToast("ลดจำนวน (-1) ด้วยแป้นพิมพ์");
             } else if (e.key === 'p' || e.key === 'P') {
                 togglePause();
             }
