@@ -488,7 +488,7 @@
 
                 const result = await res.json();
 
-                if (res.ok && result.status === 'ok') {
+                if (res.ok && (result.success || result.status === 'ok')) {
                     showAlert('เข้าสู่ระบบสำเร็จ กำลังนำท่านเข้าสู่ระบบ...', 'success');
                     const params = new URLSearchParams(window.location.search);
                     const nextUrl = params.get('redirect') || '/admin';
