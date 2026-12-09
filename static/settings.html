@@ -3005,14 +3005,25 @@
                 const res = await fetch('/api/report/summary');
                 const data = await res.json();
 
-                document.getElementById('rep-count').textContent = Number(data.current_count).toLocaleString();
-                document.getElementById('rep-count-sub').textContent = `เป้าหมาย: ${Number(data.total_target).toLocaleString()} คน (${data.progress_percent}%)`;
-                document.getElementById('rep-avg-pace').textContent = `${data.avg_duration_sec}s`;
-                document.getElementById('rep-rate-sub').textContent = `อัตรา: ${data.rate_per_min} คน/นาที`;
-                document.getElementById('rep-active-time').textContent = data.elapsed_time || '00:00:00';
-                document.getElementById('rep-speed-range').textContent = `เร็วสุด: ${data.min_duration_sec || 0}s | ช้าสุด: ${data.max_duration_sec || 0}s`;
-                document.getElementById('rep-pause-time').textContent = data.total_pause_time_formatted || '00:00:00';
-                document.getElementById('rep-pause-count').textContent = `จุดพัก/สลับรอบ: ${data.pause_count || 0} ครั้ง`;
+                const totalGraduates = data.total_graduates ?? data.current_count ?? 0;
+                const totalTarget = data.total_target ?? 0;
+                const progressPct = data.progress_percent ?? 0;
+                const avgPace = data.avg_pace_sec ?? data.avg_duration_sec ?? 0;
+                const avgRate = data.avg_rate_per_min ?? data.rate_per_min ?? 0;
+                const activeTimeStr = data.active_time_str || data.total_elapsed_str || data.elapsed_time || '00:00:00';
+                const fastestPace = data.fastest_pace_sec ?? data.min_duration_sec ?? 0;
+                const slowestPace = data.slowest_active_pace_sec ?? data.max_duration_sec ?? 0;
+                const pauseTimeStr = data.pause_time_str || data.total_pause_time_formatted || '00:00:00';
+                const pauseCount = data.intermission_count ?? data.pause_count ?? 0;
+
+                document.getElementById('rep-count').textContent = Number(totalGraduates).toLocaleString();
+                document.getElementById('rep-count-sub').textContent = `เป้าหมาย: ${Number(totalTarget).toLocaleString()} คน (${progressPct}%)`;
+                document.getElementById('rep-avg-pace').textContent = `${avgPace}s`;
+                document.getElementById('rep-rate-sub').textContent = `อัตรา: ${avgRate} คน/นาที`;
+                document.getElementById('rep-active-time').textContent = activeTimeStr;
+                document.getElementById('rep-speed-range').textContent = `เร็วสุด: ${fastestPace}s | ช้าสุด: ${slowestPace}s`;
+                document.getElementById('rep-pause-time').textContent = pauseTimeStr;
+                document.getElementById('rep-pause-count').textContent = `จุดพัก/สลับรอบ: ${pauseCount} ครั้ง`;
 
                 allReportEvents = data.events || [];
                 renderReportTable(allReportEvents);
@@ -3024,22 +3035,31 @@
         function renderReportTable(events) {
             const tbody = document.getElementById('report-table-body');
             if (!tbody) return;
-            if (events.length === 0) {
+            if (!events || events.length === 0) {
                 tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; color: #8A658F; padding: 20px;">ยังไม่มีประวัติการนับบัณฑิตในรอบนี้</td></tr>';
                 return;
             }
 
-            tbody.innerHTML = events.map(ev => {
+            const displayList = [...events].reverse().slice(0, 500);
+            tbody.innerHTML = displayList.map(ev => {
+                const evType = ev.event_type || ev.status || 'normal';
                 let badge = '<span style="color:#059669; font-weight:700;">ปกติ</span>';
-                if (ev.status === 'fast') badge = '<span style="color:#0284C7; font-weight:700;">รวดเร็ว</span>';
-                else if (ev.status === 'slow') badge = '<span style="color:#D97706; font-weight:700;">ช้ากว่าเกณฑ์</span>';
-                else if (ev.status === 'pause') badge = '<span style="color:#7B247D; font-weight:700;">พักแถว</span>';
+                if (evType === 'fast') badge = '<span style="color:#0284C7; font-weight:700;">รวดเร็ว</span>';
+                else if (evType === 'slow') badge = '<span style="color:#D97706; font-weight:700;">ช้ากว่าเกณฑ์</span>';
+                else if (evType === 'pause' || evType === 'intermission') badge = '<span style="color:#7B247D; font-weight:700;">พักแถว</span>';
+                else if (evType === 'manual') badge = '<span style="color:#8E3890; font-weight:700;">ปรับแมนนวล</span>';
+
+                const idx = ev.index ?? ev.id ?? '--';
+                const timeStr = ev.time_str || ev.time || ev.timestamp || '--';
+                const dur = ev.duration_sec ?? ev.duration ?? 0;
+                const durText = dur > 0 ? `${dur}s` : '--';
+                const desc = ev.university_name || ev.notes || '-';
 
                 return `<tr>
-                    <td><b>#${ev.id}</b></td>
-                    <td>${ev.time}</td>
-                    <td><b>${ev.duration}s</b></td>
-                    <td>${ev.university_name || '-'}</td>
+                    <td><b>#${idx}</b></td>
+                    <td>${timeStr}</td>
+                    <td><b>${durText}</b></td>
+                    <td>${desc}</td>
                     <td>${badge}</td>
                 </tr>`;
             }).join('');
@@ -3051,10 +3071,12 @@
                 renderReportTable(allReportEvents);
                 return;
             }
-            const filtered = allReportEvents.filter(ev =>String(ev.id).includes(q) || 
-                (ev.university_name && ev.university_name.toLowerCase().includes(q)) ||
-                String(ev.time).includes(q)
-            );
+            const filtered = allReportEvents.filter(ev => {
+                const idx = String(ev.index ?? ev.id ?? '');
+                const timeStr = String(ev.time_str || ev.time || ev.timestamp || '');
+                const desc = String(ev.university_name || ev.notes || '').toLowerCase();
+                return idx.includes(q) || desc.includes(q) || timeStr.includes(q);
+            });
             renderReportTable(filtered);
         }
 
@@ -3086,13 +3108,16 @@
                         const strip = document.getElementById('cadence-strip');
                         if (strip && d.recent_events && d.recent_events.length > 0) {
                             strip.innerHTML = d.recent_events.map(ev => {
+                                const evType = ev.type || ev.status || 'normal';
                                 let cls = 'normal';
-                                if (ev.status === 'fast') cls = 'fast';
-                                else if (ev.status === 'slow') cls = 'slow';
-                                else if (ev.status === 'pause') cls = 'pause';
+                                if (evType === 'fast') cls = 'fast';
+                                else if (evType === 'slow') cls = 'slow';
+                                else if (evType === 'pause' || evType === 'intermission') cls = 'pause';
+                                const evCount = ev.count ?? ev.id ?? '--';
+                                const evDur = ev.duration ?? ev.duration_sec ?? 0;
                                 return `<div class="cadence-pill ${cls}">
-                                    <span>#${ev.id}</span>
-                                    <span>${ev.duration}s</span>
+                                    <span>#${evCount}</span>
+                                    <span>${evDur}s</span>
                                 </div>`;
                             }).join('');
                         }

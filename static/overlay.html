@@ -620,8 +620,9 @@
                 if (titleEl) titleEl.textContent = data.session_title;
             }
             const sBadge = document.getElementById('session-badge');
-            if (sBadge && data.session_label) {
-                sBadge.textContent = data.session_label;
+            const sLabel = data.session_label || data.session_name;
+            if (sBadge && sLabel) {
+                sBadge.textContent = sLabel;
                 sBadge.style.display = 'inline-block';
             }
 

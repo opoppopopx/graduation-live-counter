@@ -2,6 +2,7 @@ import os
 import json
 import time
 import re
+import threading
 from datetime import datetime, timedelta
 from typing import List, Dict, Optional, Tuple
 
@@ -88,6 +89,8 @@ class GraduationAnalytics:
         # Configuration thresholds for realistic ceremony pacing
         self.MIN_CADENCE_SEC = 1.5   # ต่ำกว่านี้ถือเป็น glitch / เบิ้ล
         self.MAX_CADENCE_SEC = 8.0   # เกินกว่านี้ถือเป็นการพักแถว/เปลี่ยนคณะ (Intermission)
+
+        self._save_lock = threading.Lock()
 
         # Automatic Persistence: โหลดสถานะการนับจาก runtime_state.json ป้องกันไฟดับ/คอมดับ
         self._load_runtime_state()
@@ -206,10 +209,11 @@ class GraduationAnalytics:
                 "break_system_enabled": getattr(self, "break_system_enabled", True)
             }
             tmp_file = RUNTIME_STATE_FILE + ".tmp"
-            with open(tmp_file, "w", encoding="utf-8") as f:
-                json.dump(state, f, ensure_ascii=False, indent=2)
-            os.replace(tmp_file, RUNTIME_STATE_FILE)
-        except Exception as e:
+            with self._save_lock:
+                with open(tmp_file, "w", encoding="utf-8") as f:
+                    json.dump(state, f, ensure_ascii=False, indent=2)
+                os.replace(tmp_file, RUNTIME_STATE_FILE)
+        except Exception:
             pass
 
     def _load_sessions_config(self) -> Dict:

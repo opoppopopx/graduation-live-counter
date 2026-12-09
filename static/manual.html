@@ -1327,8 +1327,8 @@
                     if (sb) sb.textContent = `Source: ${data.source_name}`;
                 }
 
-                currentVideoDuration = data.duration || 0;
-                currentVideoTime = data.position || 0;
+                currentVideoDuration = data.duration_sec || data.duration || 0;
+                currentVideoTime = data.current_sec || data.position || 0;
 
                 const timeDisp = document.getElementById('vid-time-display');
                 if (timeDisp) {
@@ -1382,11 +1382,10 @@
 
         async function jumpVideoSeconds(seconds) {
             try {
-                await fetch('/api/video/jump', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ seconds: seconds })
-                });
+                if (currentVideoDuration <= 0) return;
+                const targetSec = Math.max(0, Math.min(currentVideoDuration, currentVideoTime + seconds));
+                const pct = (targetSec / currentVideoDuration) * 100.0;
+                await fetch(`/api/video/seek?percent=${pct.toFixed(2)}`, { method: 'POST' });
                 pollVideoStatus();
             } catch (e) {}
         }
@@ -1401,11 +1400,9 @@
 
         async function onTimelineChange(val) {
             try {
-                await fetch('/api/video/seek', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ position: parseFloat(val) })
-                });
+                const sec = parseFloat(val) || 0;
+                const pct = currentVideoDuration > 0 ? Math.max(0, Math.min(100, (sec / currentVideoDuration) * 100.0)) : Math.max(0, Math.min(100, sec));
+                await fetch(`/api/video/seek?percent=${pct.toFixed(2)}`, { method: 'POST' });
             } catch (e) {}
             isTimelineUserDragging = false;
             pollVideoStatus();
@@ -1413,11 +1410,7 @@
 
         async function setPlaybackSpeed(speed) {
             try {
-                await fetch('/api/video/speed', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ speed: speed })
-                });
+                await fetch(`/api/video/speed?speed=${encodeURIComponent(speed)}`, { method: 'POST' });
                 pollVideoStatus();
                 showToast(`เร่งความเร็ววิดีโอเป็น ${speed}x`);
             } catch (e) {}
