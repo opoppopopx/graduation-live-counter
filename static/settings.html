@@ -30,7 +30,7 @@
             color: #2A122D !important;
             font-family: 'Sarabun', 'Outfit', sans-serif;
             margin: 0;
-            padding: 24px 32px;
+            padding: 24px 32px 24px 92px;
             min-height: 100vh;
             box-sizing: border-box;
             font-size: 18px;
@@ -204,78 +204,74 @@
 
         .tabs-dropdown-menu {
             position: fixed;
-            top: 50%;
+            top: 0;
             left: 0;
-            transform: translateY(-50%) translateX(-100%);
-            width: 370px;
-            max-width: 88vw;
-            max-height: 90vh;
+            height: 100vh;
+            width: 68px;
             background: #FFFFFF;
-            border: 2px solid #8E3890;
-            border-left: none;
-            border-radius: 0 18px 18px 0;
-            padding: 12px;
-            box-shadow: 8px 4px 32px rgba(142, 56, 144, 0.24);
-            transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+            border-right: 2px solid rgba(142, 56, 144, 0.25);
+            padding: 18px 10px;
+            box-shadow: 4px 0 20px rgba(142, 56, 144, 0.10);
+            transition: width 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
+            overflow: hidden;
             z-index: 99999;
+            display: flex;
+            flex-direction: column;
         }
 
         .tabs-dropdown-menu:hover,
         .tabs-dropdown-menu.open {
-            transform: translateY(-50%) translateX(0);
+            width: 350px;
+            max-width: 90vw;
+            box-shadow: 12px 0 36px rgba(142, 56, 144, 0.22);
         }
 
-        .left-tabs-handle {
-            position: absolute;
-            right: -42px;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 42px;
-            padding: 16px 6px;
-            background: linear-gradient(180deg, #8E3890, #6E2271);
-            color: #FFFFFF;
-            border: 2px solid rgba(255, 255, 255, 0.25);
-            border-left: none;
-            border-radius: 0 14px 14px 0;
-            box-shadow: 4px 2px 14px rgba(74, 21, 75, 0.25);
-            cursor: pointer;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            user-select: none;
-            transition: background 0.2s;
+        .tabs-dropdown-menu .tabs-dropdown-header-bar {
+            white-space: nowrap;
+            overflow: hidden;
+            padding: 6px 4px 12px;
+            margin-bottom: 10px;
+            justify-content: flex-start;
+            gap: 10px;
         }
 
-        .tabs-dropdown-menu:hover .left-tabs-handle,
-        .tabs-dropdown-menu.open .left-tabs-handle {
-            background: linear-gradient(180deg, #9C3EA0, #7D2881);
-        }
-
-        .left-tabs-handle-text {
-            writing-mode: vertical-rl;
-            text-orientation: mixed;
-            font-size: 13px;
-            font-weight: 800;
-            letter-spacing: 0.5px;
+        .tabs-dropdown-menu .sidebar-title-text,
+        .tabs-dropdown-menu .btn-close-dropdown,
+        .tabs-dropdown-menu .tab-card-text,
+        .tabs-dropdown-menu .tab-card-badge {
+            opacity: 0;
+            transition: opacity 0.18s ease;
             white-space: nowrap;
         }
 
-        .left-tabs-handle-arrow {
-            font-size: 13px;
-            font-weight: 900;
-            transition: transform 0.28s ease;
+        .tabs-dropdown-menu:hover .sidebar-title-text,
+        .tabs-dropdown-menu.open .sidebar-title-text,
+        .tabs-dropdown-menu:hover .btn-close-dropdown,
+        .tabs-dropdown-menu.open .btn-close-dropdown,
+        .tabs-dropdown-menu:hover .tab-card-text,
+        .tabs-dropdown-menu.open .tab-card-text,
+        .tabs-dropdown-menu:hover .tab-card-badge,
+        .tabs-dropdown-menu.open .tab-card-badge {
+            opacity: 1;
         }
 
-        .tabs-dropdown-menu:hover .left-tabs-handle-arrow,
-        .tabs-dropdown-menu.open .left-tabs-handle-arrow {
-            transform: rotate(180deg);
+        .tabs-dropdown-menu .tab-card-row {
+            padding: 6px 4px;
+            gap: 12px;
+        }
+
+        .tabs-dropdown-menu .tab-card-icon {
+            width: 38px;
+            height: 38px;
+            min-width: 38px;
+            font-size: 19px;
         }
 
         .tabs-grid-list {
-            max-height: calc(90vh - 70px);
+            flex: 1;
             overflow-y: auto;
+            overflow-x: hidden;
+            gap: 8px;
         }
 
         @keyframes tabsSlideDown {
@@ -654,15 +650,11 @@
                 <div class="nav-trigger-arrow" id="nav-trigger-arrow">▼</div>
             </div>
 
-            <!-- Left-Side Hover Slide-Out Menu Drawer -->
+            <!-- Left-Side Expand-on-Hover Icon-Rail Sidebar -->
             <div class="tabs-dropdown-menu" id="tabs-dropdown-menu">
-                <div class="left-tabs-handle" onclick="toggleTabsDropdown()" title="ชี้เมาส์หรือคลิกเพื่อเลื่อนดูเมนูตั้งค่า">
-                    <span class="left-tabs-handle-arrow">▶</span>
-                    <span style="font-size: 16px;">📑</span>
-                    <span class="left-tabs-handle-text">เมนูตั้งค่า</span>
-                </div>
                 <div class="tabs-dropdown-header-bar">
-                    <span>📑 สลับเมนูตั้งค่า (คลิกเลือกแถบ)</span>
+                    <span style="font-size: 20px; min-width: 38px; text-align: center; display: inline-block;">📑</span>
+                    <span class="sidebar-title-text" style="flex: 1;">เมนูตั้งค่า</span>
                     <button type="button" class="btn-close-dropdown" onclick="toggleTabsDropdown(false)">✕ ปิด</button>
                 </div>
                 <div class="tabs-grid-list">
