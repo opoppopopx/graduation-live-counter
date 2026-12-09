@@ -594,16 +594,6 @@
             </span>
         </div>
         <div class="ceremony-sub-row">
-            <div class="sub-item green" id="sub-pre-break-wrap">
-                <span>ก่อนพัก:</span> <span id="pre-break-range">1-1,500</span>
-                <span id="pre-break-mini-badge" style="background: rgba(16,185,129,0.18); color:#059669; padding: 2px 7px; border-radius: 6px; font-size: 19px; font-weight: 800; padding: 2px 9px;">0/1,500</span>
-            </div>
-            <div class="divider" id="divider-pre-break">|</div>
-            <div class="sub-item red" id="sub-post-break-wrap">
-                <span>หลังพัก:</span> <span id="post-break-range">1,501-2,500</span>
-                <span id="post-break-mini-badge" style="background: rgba(239,68,68,0.14); color:#DC2626; padding: 2px 7px; border-radius: 6px; font-size: 19px; font-weight: 800; padding: 2px 9px;">รอเริ่ม</span>
-            </div>
-            <div class="divider" id="divider-post-break">|</div>
             <div class="sub-item dark">
                 <span>รอบการรับ:</span> <span id="session-name">รอบเช้า</span> <span id="session-time" style="color: #0284C7; font-weight: 800;">(08:30 - 11:50 น.)</span>
             </div>
@@ -624,47 +614,8 @@
         </div>
     </div>
 
-    <!-- Real-time Break Progress Banner -->
-    <div class="break-progress-strip">
-        <!-- Phase 1: Pre-break -->
-        <div class="break-col pre" id="col-pre-break">
-            <div class="break-col-header">
-                <div class="break-tag tag-green">
-                    <span>ช่วงก่อนพัก (<span id="track-pre-range">1-1,500</span>)</span>
-                    <span id="badge-pre-phase" style="font-size: 18px; padding: 3px 10px; border-radius: 8px; background: rgba(16,185,129,0.2); color: #059669; font-weight: 800;">กำลังรับ</span>
-                </div>
-                <div class="break-stat-text">รับแล้ว <b id="pre-count-live" style="color:#059669; font-size:28px; font-weight:900;">0</b> / <span id="pre-target-live">1,500</span> คน 
-                    (<span id="pre-pct-live" style="font-weight:800;">0.0%</span>) • <span id="pre-rem-live" style="color:#DC2626; font-weight:800;">เหลืออีก 1,500</span>
-                    <span id="pre-eta-live" style="color:#0284C7; font-weight:800; margin-left:4px;"></span>
-                </div>
-            </div>
-            <div class="break-track-bar">
-                <div class="break-fill-bar fill-green" id="bar-pre-fill" style="width: 0%;"></div>
-            </div>
-        </div>
-
-        <!-- Center Checkpoint Badge -->
-        <div class="break-checkpoint-pill" id="checkpoint-pill">
-            <span id="checkpoint-icon" style="font-size: 18px;"></span>
-            <span id="checkpoint-label">จุดพักแถว</span>
-        </div>
-
-        <!-- Phase 2: Post-break -->
-        <div class="break-col post" id="col-post-break">
-            <div class="break-col-header">
-                <div class="break-tag tag-red">
-                    <span>ช่วงหลังพัก (<span id="track-post-range">1,501-2,500</span>)</span>
-                    <span id="badge-post-phase" style="font-size: 18px; padding: 3px 10px; border-radius: 8px; background: rgba(148,163,184,0.2); color: #64748B; font-weight: 800;">รอเริ่ม</span>
-                </div>
-                <div class="break-stat-text">รับแล้ว <b id="post-count-live" style="color:#DC2626; font-size:28px; font-weight:900;">0</b> / <span id="post-target-live">1,000</span> คน 
-                    (<span id="post-pct-live" style="font-weight:800;">0.0%</span>) • <span id="post-rem-live" style="color:#64748B; font-weight:800;">เหลือ 1,000</span>
-                </div>
-            </div>
-            <div class="break-track-bar">
-                <div class="break-fill-bar fill-red" id="bar-post-fill" style="width: 0%;"></div>
-            </div>
-        </div>
-    </div>
+    <!-- Real-time Per-University Round Progress Strip -->
+    <div class="break-progress-strip" id="uni-progress-strip" style="gap: 14px; padding: 8px 16px;"></div>
 
     <!-- 2. Main 2 Hero KPI Cards -->
     <div class="hero-grid">
@@ -916,12 +867,7 @@
             if (data.ceremony_title) {
                 document.getElementById('ceremony-title').textContent = data.ceremony_title;
             }
-            if (data.pre_break_range) {
-                document.getElementById('pre-break-range').textContent = data.pre_break_range;
-            }
-            if (data.post_break_range) {
-                document.getElementById('post-break-range').textContent = data.post_break_range;
-            }
+
             if (data.session_name) {
                 document.getElementById('session-name').textContent = data.session_name;
             }
@@ -942,101 +888,80 @@
                 }
             }
 
-            // Real-time Break Batches Update
+            // Real-time Per-University Round Progress Update
             const breakEnabled = (data.break_system_enabled !== false);
-            const breakStrip = document.querySelector('.break-progress-strip');
-            const preBreakWrap = document.getElementById('sub-pre-break-wrap');
-            const postBreakWrap = document.getElementById('sub-post-break-wrap');
-            const divPreBreak = document.getElementById('divider-pre-break');
-            const divPostBreak = document.getElementById('divider-post-break');
+            const uniStrip = document.getElementById('uni-progress-strip');
+            if (uniStrip) {
+                const unis = (Array.isArray(data.universities_queue) && data.universities_queue.length > 0)
+                    ? data.universities_queue
+                    : [{
+                        index: 1,
+                        name: data.ceremony_title || 'รอบปัจจุบัน',
+                        target: total,
+                        range_str: `1 - ${total.toLocaleString()}`,
+                        sub_count: current,
+                        sub_remaining: remaining,
+                        sub_percent: Number(pctDone) || 0,
+                        is_done: current >= total && total > 0,
+                        is_current: true
+                    }];
 
-            if (breakStrip) breakStrip.style.display = breakEnabled ? 'grid' : 'none';
-            if (preBreakWrap) preBreakWrap.style.display = breakEnabled ? 'inline-flex' : 'none';
-            if (postBreakWrap) postBreakWrap.style.display = breakEnabled ? 'inline-flex' : 'none';
-            if (divPreBreak) divPreBreak.style.display = breakEnabled ? 'inline' : 'none';
-            if (divPostBreak) divPostBreak.style.display = breakEnabled ? 'inline' : 'none';
-
-            const preRange = data.pre_break_range || '1-1,500';
-            const postRange = data.post_break_range || '1,501-2,500';
-            const preCur = Number(data.pre_break_current) || 0;
-            const preTar = Number(data.pre_break_target) || 1500;
-            const preRem = Number(data.pre_break_remaining) || (preTar - preCur);
-            const prePct = Number(data.pre_break_percent) || 0;
-
-            const postCur = Number(data.post_break_current) || 0;
-            const postTar = Number(data.post_break_target) || 1000;
-            const postRem = Number(data.post_break_remaining) || (postTar - postCur);
-            const postPct = Number(data.post_break_percent) || 0;
-
-            document.getElementById('track-pre-range').textContent = preRange;
-            document.getElementById('track-post-range').textContent = postRange;
-
-            document.getElementById('pre-count-live').textContent = preCur.toLocaleString();
-            document.getElementById('pre-target-live').textContent = preTar.toLocaleString();
-            document.getElementById('pre-pct-live').textContent = `${prePct.toFixed(1)}%`;
-            document.getElementById('bar-pre-fill').style.width = `${Math.min(100, prePct)}%`;
-
-            document.getElementById('post-count-live').textContent = postCur.toLocaleString();
-            document.getElementById('post-target-live').textContent = postTar.toLocaleString();
-            document.getElementById('post-pct-live').textContent = `${postPct.toFixed(1)}%`;
-            document.getElementById('bar-post-fill').style.width = `${Math.min(100, postPct)}%`;
-
-            const preMini = document.getElementById('pre-break-mini-badge');
-            const postMini = document.getElementById('post-break-mini-badge');
-            const chkPill = document.getElementById('checkpoint-pill');
-            const preBadge = document.getElementById('badge-pre-phase');
-            const postBadge = document.getElementById('badge-post-phase');
-            const preEta = document.getElementById('pre-eta-live');
-
-            const isBreakDone = !!data.break_taken;
-
-            if (!isBreakDone) {
-                if (preRem > 0) {
-                    document.getElementById('pre-rem-live').textContent = `เหลืออีก ${preRem.toLocaleString()}`;
-                    preBadge.textContent = 'กำลังรับ';
-                    preBadge.style.background = 'rgba(16,185,129,0.2)';
-                    preBadge.style.color = '#059669';
-
-                    if (preMini) {
-                        preMini.textContent = `${preCur.toLocaleString()}/${preTar.toLocaleString()}`;
-                    }
-                    if (data.break_est_time) {
-                        preEta.textContent = `(พักเวลา ~${data.break_est_time} น.)`;
-                    } else {
-                        preEta.textContent = '';
-                    }
+                if (!breakEnabled) {
+                    uniStrip.style.display = 'none';
                 } else {
-                    document.getElementById('pre-rem-live').textContent = `ขยาย (${preCur.toLocaleString()})`;
-                    preBadge.textContent = 'ขยาย';
-                    preBadge.style.background = 'rgba(245, 158, 11, 0.2)';
-                    preBadge.style.color = '#D97706';
-                }
+                    uniStrip.style.display = 'grid';
+                    uniStrip.style.gridTemplateColumns = `repeat(${unis.length}, minmax(0, 1fr))`;
+                    uniStrip.innerHTML = unis.map((u, idx) => {
+                        const isDone = !!u.is_done;
+                        const isCur = !!u.is_current && !isDone;
+                        const pct = Math.min(100, Math.max(0, Number(u.sub_percent) || 0));
+                        const cnt = Number(u.sub_count) || 0;
+                        const tar = Number(u.target) || 0;
+                        const rem = Number(u.sub_remaining) || 0;
 
-                postBadge.textContent = 'รอเริ่ม';
-                postBadge.style.background = 'rgba(148,163,184,0.2)';
-                postBadge.style.color = '#64748B';
-                document.getElementById('post-rem-live').textContent = `เหลือ ${postTar.toLocaleString()}`;
-                if (postMini) {
-                    postMini.textContent = `รอเริ่ม`;
-                }
-                chkPill.className = 'break-checkpoint-pill';
-                document.getElementById('checkpoint-label').textContent = 'จุดพักแถว';
-            } else {
-                document.getElementById('pre-rem-live').textContent = `ตัดยอดแล้ว (${preTar.toLocaleString()}) `;
-                preBadge.textContent = 'ครบแล้ว';
-                preBadge.style.background = '#059669';
-                preBadge.style.color = '#ffffff';
+                        let badgeText = 'รอเริ่ม';
+                        let badgeStyle = 'background: rgba(148,163,184,0.18); color: #64748B;';
+                        let titleColor = '#475569';
+                        let numColor = '#475569';
+                        let barBg = 'linear-gradient(90deg, #94A3B8, #64748B)';
 
-                if (postRem > 0) {
-                    postBadge.textContent = 'กำลังรับ';
-                    postBadge.style.background = 'rgba(239,68,68,0.2)';
-                    postBadge.style.color = '#DC2626';
-                    document.getElementById('post-rem-live').textContent = `เหลือ ${postRem.toLocaleString()}`;
-                    if (postMini) {
-                        postMini.textContent = `${postCur.toLocaleString()}/${postTar.toLocaleString()}`;
-                    }
-                    chkPill.className = 'break-checkpoint-pill';
-                    document.getElementById('checkpoint-label').textContent = 'ผ่านจุดพักแล้ว';
+                        if (isDone) {
+                            badgeText = 'ครบแล้ว';
+                            badgeStyle = 'background: #059669; color: #FFFFFF;';
+                            titleColor = '#059669';
+                            numColor = '#059669';
+                            barBg = 'linear-gradient(90deg, #34D399, #059669)';
+                        } else if (isCur) {
+                            badgeText = data.is_paused ? 'พักอยู่' : 'กำลังรับ';
+                            badgeStyle = data.is_paused
+                                ? 'background: rgba(239,68,68,0.18); color: #DC2626;'
+                                : 'background: rgba(16,185,129,0.2); color: #059669;';
+                            titleColor = '#6E2271';
+                            numColor = '#059669';
+                            barBg = 'linear-gradient(90deg, #A855F7, #6E2271)';
+                        }
+
+                        const borderRight = (idx < unis.length - 1) ? 'border-right: 1.5px solid #E2E8F0; padding-right: 12px;' : '';
+                        const safeName = String(u.name || `รอบที่ ${idx + 1}`).replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+                        return `
+                            <div class="break-col" style="${borderRight}">
+                                <div class="break-col-header" style="gap: 8px;">
+                                    <div class="break-tag" style="color: ${titleColor}; font-size: calc(clamp(13px, 1.15vw, 18px) * var(--stage-font-scale, 1)); min-width: 0; overflow: hidden; text-overflow: ellipsis;">
+                                        <span style="overflow: hidden; text-overflow: ellipsis;">${idx + 1}. ${safeName} (${u.range_str || ''})</span>
+                                    </div>
+                                    <span style="font-size: calc(clamp(12px, 1vw, 15px) * var(--stage-font-scale, 1)); padding: 2px 9px; border-radius: 8px; font-weight: 800; white-space: nowrap; flex-shrink: 0; ${badgeStyle}">${badgeText}</span>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; align-items: baseline; font-size: calc(clamp(12px, 1.05vw, 16px) * var(--stage-font-scale, 1)); font-weight: 800; color: #334155; white-space: nowrap; overflow: hidden;">
+                                    <span>รับแล้ว <b style="color: ${numColor}; font-size: calc(clamp(15px, 1.35vw, 22px) * var(--stage-font-scale, 1)); font-weight: 900;">${cnt.toLocaleString()}</b> / ${tar.toLocaleString()} (${pct.toFixed(1)}%)</span>
+                                    <span style="color: ${isDone ? '#059669' : '#DC2626'};">เหลือ ${rem.toLocaleString()}</span>
+                                </div>
+                                <div class="break-track-bar" style="height: 8px;">
+                                    <div class="break-fill-bar" style="width: ${pct}%; background: ${barBg};"></div>
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
                 }
             }
 
