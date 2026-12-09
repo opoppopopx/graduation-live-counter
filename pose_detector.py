@@ -478,9 +478,9 @@ class GraduationPoseDetector:
         # Hand zone label with direction indicator
         dir_suffix = ""
         if dir_from_presenter:
-            dir_suffix = " [🚫 ทิศประธาน]"
+            dir_suffix = " [ทิศประธาน]"
         elif dir_from_graduate:
-            dir_suffix = " [✅ ทิศบัณฑิต]"
+            dir_suffix = " [ทิศบัณฑิต]"
 
         h_color = state_colors.get(self.state, (0, 160, 255))
         h_label = state_labels.get(self.state, "2. มือ: รอ...") + dir_suffix
@@ -511,7 +511,7 @@ class GraduationPoseDetector:
 
         if getattr(self, "camera_shake_detected", False):
             cv2.rectangle(frame, (6, 44), (280, 68), (0, 0, 180), -1)
-            cv2.putText(frame, "🛡️ ANTI-SHAKE: JITTER FILTERED", (10, 61),
+            cv2.putText(frame, "ANTI-SHAKE: JITTER FILTERED", (10, 61),
                         cv2.FONT_HERSHEY_SIMPLEX, 0.38, (255, 255, 255), 1)
 
         # Exclusion zone

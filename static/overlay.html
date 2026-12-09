@@ -8,8 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=Sarabun:wght@300;400;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        * {
+    <style>* {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
@@ -408,7 +407,6 @@
     <div class="broadcast-card" id="card">
         <!-- Floating Drag Handle Indicator -->
         <div id="drag-indicator" class="drag-indicator">
-            <span class="drag-icon">✋</span>
             <span id="drag-text">คลิกลากเพื่อเปลี่ยนตำแหน่ง (Drag & Drop)</span>
         </div>
 
@@ -420,9 +418,8 @@
                 <span id="session-badge" style="font-size: 11px; padding: 2px 8px; border-radius: 4px; background: rgba(56, 189, 248, 0.2); color: #38BDF8; border: 1px solid rgba(56, 189, 248, 0.4); margin-left: 6px; display: none; flex-shrink: 0;"></span>
             </div>
             <div style="display: flex; align-items: center; gap: 8px;">
-                <div class="elapsed-box">⏱️ <span id="elapsed">00:00:00</span></div>
-                <div class="badge-live" id="live-badge">
-                    <span class="live-dot"></span> LIVE
+                <div class="elapsed-box"><span id="elapsed">00:00:00</span></div>
+                <div class="badge-live" id="live-badge">LIVE
                 </div>
             </div>
         </div>
@@ -468,10 +465,8 @@
         </div>
     </div>
 
-    <script>
-
-// =======================================================
-// 🍪 UNIVERSAL COOKIE & LOCALSTORAGE PERSISTENCE SYSTEM
+    <script>// =======================================================
+// UNIVERSAL COOKIE & LOCALSTORAGE PERSISTENCE SYSTEM
 // ป้องกันข้อมูลสูญหาย 100% แม้ไฟดับ คอมดับ หรือปิดโปรแกรม
 // =======================================================
 (function initClientPersistence() {
@@ -651,7 +646,7 @@
                 liveBadge.innerHTML = 'PAUSED';
             } else {
                 liveBadge.style.backgroundColor = '#E53E3E';
-                liveBadge.innerHTML = '<span class="live-dot"></span> LIVE';
+                liveBadge.innerHTML = 'LIVE';
             }
 
             // Sync OBS Overlay Position & Scale in real-time
@@ -715,7 +710,7 @@
         }
 
         // =========================================================================
-        // ✋ INTERACTIVE DRAG & DROP FOR OBS OVERLAY
+        // INTERACTIVE DRAG & DROP FOR OBS OVERLAY
         // คลิกลากเพื่อย้ายตำแหน่งป้าย OBS ได้อิสระ พร้อมบันทึกและซิงก์เรียลไทม์
         // =========================================================================
         let isDragging = false;
@@ -783,7 +778,7 @@
                 initialCardTop = rect.top;
 
                 overlayCard.classList.add('is-dragging');
-                if (dragIndicatorText) dragIndicatorText.textContent = '📍 ลากไปยังตำแหน่งที่ต้องการ...';
+                if (dragIndicatorText) dragIndicatorText.textContent = 'ลากไปยังตำแหน่งที่ต้องการ...';
             });
 
             overlayCard.addEventListener('pointermove', (e) => {
@@ -822,9 +817,9 @@
                 const snap = detectNearPreset(curLeft, curTop, cardW, cardH);
                 if (dragIndicatorText) {
                     if (snap) {
-                        dragIndicatorText.textContent = `🎯 ดูดเข้ามุม: ${snap.label}`;
+                        dragIndicatorText.textContent = `ดูดเข้ามุม: ${snap.label}`;
                     } else {
-                        dragIndicatorText.textContent = `📍 X: ${pctX}% | Y: ${pctY}%`;
+                        dragIndicatorText.textContent = `X: ${pctX}% | Y: ${pctY}%`;
                     }
                 }
             });
@@ -861,7 +856,7 @@
                 }
 
                 if (dragIndicatorText) {
-                    dragIndicatorText.textContent = snap ? `✅ บันทึกตำแหน่ง: ${snap.label}` : `✅ บันทึกตำแหน่ง (${posX}%, ${posY}%)`;
+                    dragIndicatorText.textContent = snap ? `บันทึกตำแหน่ง: ${snap.label}` : `บันทึกตำแหน่ง (${posX}%, ${posY}%)`;
                     setTimeout(() => {
                         if (!isDragging) dragIndicatorText.textContent = 'คลิกลากเพื่อเปลี่ยนตำแหน่ง (Drag & Drop)';
                     }, 2500);

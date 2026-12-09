@@ -32,7 +32,7 @@ os.makedirs(VIDEOS_DIR, exist_ok=True)
 app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 
 # ==============================================================================
-# 🔐 AUTHENTICATION & ACCESS CONTROL (PERSISTED USER & SESSION STORE)
+# AUTHENTICATION & ACCESS CONTROL (PERSISTED USER & SESSION STORE)
 # ==============================================================================
 class LoginRequest(BaseModel):
     username: str
@@ -684,7 +684,7 @@ async def export_ceremony_csv():
     )
 
 # ==============================================================================
-# 🔐 AUTHENTICATION ENDPOINTS
+# AUTHENTICATION ENDPOINTS
 # ==============================================================================
 @app.post("/api/auth/login")
 def api_login(req: LoginRequest, response: Response):
@@ -738,7 +738,7 @@ def api_auth_check(request: Request):
     return {"authenticated": False}
 
 # ==============================================================================
-# 👥 USER & OPERATOR ACCOUNTS MANAGEMENT ENDPOINTS
+# USER & OPERATOR ACCOUNTS MANAGEMENT ENDPOINTS
 # ==============================================================================
 @app.get("/api/auth/users")
 def get_users_list(request: Request):
@@ -951,7 +951,7 @@ def delete_user(username: str, request: Request):
     return {"success": True, "message": f"ลบบัญชี '{username}' สำเร็จแล้ว"}
 
 # ==============================================================================
-# 🔊 NATURAL THAI HUMAN VOICE TTS SERVICE (PRE-CACHED & ON-DEMAND)
+# NATURAL THAI HUMAN VOICE TTS SERVICE (PRE-CACHED & ON-DEMAND)
 # ==============================================================================
 import urllib.request
 import urllib.parse

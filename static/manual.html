@@ -8,8 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600;700;800;900&family=Outfit:wght@400;600;700;800;900&family=Sarabun:wght@300;400;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        * {
+    <style>* {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
@@ -638,12 +637,10 @@
         <div class="header-brand">
             <img src="/static/logo.png?v=4" alt="ตรามหาวิทยาลัย" class="header-logo" onclick="window.location.reload();">
             <div class="header-title">
-                <h1>
-                    ม.ราชภัฏบุรีรัมย์
-                    <span class="header-badge">🖐️ โหมดนับด้วยมือ (MANUAL COUNTER)</span>
+                <h1>ม.ราชภัฏบุรีรัมย์
+                    <span class="header-badge">โหมดนับด้วยมือ (MANUAL COUNTER)</span>
                 </h1>
-                <p style="font-size: 14px; font-weight: 700; opacity: 0.9; margin-top: 3px;">
-                    หน้าต่างควบคุมพิเศษสำหรับเจ้าหน้าที่ผู้คุมนับบัณฑิตด้วยตนเอง (Spacebar)
+                <p style="font-size: 14px; font-weight: 700; opacity: 0.9; margin-top: 3px;">หน้าต่างควบคุมพิเศษสำหรับเจ้าหน้าที่ผู้คุมนับบัณฑิตด้วยตนเอง (Spacebar)
                 </p>
             </div>
         </div>
@@ -651,18 +648,18 @@
         <div class="header-actions">
             <!-- Universal Font Scale Button -->
             <button type="button" id="btn-font-scale-trigger" class="btn-top" onclick="cycleAppScale()" style="background: #FFFFFF; color: #5B185D; border: 2px solid rgba(255,255,255,0.4);" title="คลิกเพื่อสลับขนาด">
-                <span>🔤 ขนาด:</span>
+                <span>ขนาด:</span>
                 <span id="app-scale-display" style="background: #FAF5FF; color: #6E2271; padding: 2px 8px; border-radius: 6px; font-size: 14px; border: 1px solid #D8B4FE;">100% (ปกติ)</span>
             </button>
 
             <!-- Switch to Auto Mode Button (Big & Prominent) -->
             <button type="button" class="btn-top btn-switch-auto" onclick="switchToAutoMode()" title="สลับกลับไปใช้ระบบตรวจจับอัตโนมัติ AI">
-                <span>🤖 สลับกลับไประบบอัตโนมัติ (AI)</span>
+                <span>สลับกลับไประบบอัตโนมัติ (AI)</span>
             </button>
 
             <!-- Back to Admin Dashboard -->
             <a href="/admin" class="btn-top btn-admin-link" onclick="switchToAutoMode(); return false;" title="กลับหน้าแอดมินหลัก">
-                <span>⚙️ หน้าควบคุมหลัก (Admin) ↗</span>
+                <span>หน้าควบคุมหลัก (Admin) ↗</span>
             </a>
 
             <!-- Fullscreen Button -->
@@ -675,11 +672,9 @@
     <!-- 2. Mode Alert Bar -->
     <div class="mode-alert-bar">
         <div class="mode-alert-left">
-            <span class="pulse-indicator"></span>
             <span>ระบบนับอัตโนมัติ (AI) หยุดทำงานทันทีแล้ว — กำลังทำงานในโหมดนับด้วยมือ 100% (Spacebar ปลอดภัย ไม่มีการนับเบิ้ลจาก AI)</span>
         </div>
-        <div style="font-size: 15px; font-weight: 800; color: #4B5563;">
-            เชื่อมต่อกับจอเวที Live และ OBS Studio แบบเรียลไทม์ 🟢
+        <div style="font-size: 15px; font-weight: 800; color: #4B5563;">เชื่อมต่อกับจอเวที Live และ OBS Studio แบบเรียลไทม์ 
         </div>
     </div>
 
@@ -690,10 +685,9 @@
             <div>
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
                     <h2 style="font-size: 20px; font-weight: 900; color: #5B185D; display: flex; align-items: center; gap: 8px;">
-                        <span>📷 สัญญาณภาพสด & กรอบตรวจจับ (AI Camera & Crop Boxes)</span>
+                        <span>สัญญาณภาพสด & กรอบตรวจจับ (AI Camera & Crop Boxes)</span>
                     </h2>
-                    <span style="font-size: 14px; font-weight: 800; color: #059669; background: #DEF7EC; padding: 4px 12px; border-radius: 12px;">
-                        ● ถ่ายทอดสด
+                    <span style="font-size: 14px; font-weight: 800; color: #059669; background: #DEF7EC; padding: 4px 12px; border-radius: 12px;">● ถ่ายทอดสด
                     </span>
                 </div>
 
@@ -708,8 +702,7 @@
                         <div class="roi-handle ne" data-handle="ne"></div>
                         <div class="roi-handle sw" data-handle="sw"></div>
                         <div class="roi-handle se" data-handle="se"></div>
-                        <div style="position: absolute; bottom: 4px; left: 6px; font-size: 11px; font-weight: 700; color: #fff; background: rgba(168, 85, 247, 0.85); padding: 2px 7px; border-radius: 4px; pointer-events: none;">
-                            👤 กรอบที่ 1: ตัวคน/บัณฑิต
+                        <div style="position: absolute; bottom: 4px; left: 6px; font-size: 11px; font-weight: 700; color: #fff; background: rgba(168, 85, 247, 0.85); padding: 2px 7px; border-radius: 4px; pointer-events: none;">กรอบที่ 1: ตัวคน/บัณฑิต
                         </div>
                     </div>
 
@@ -719,8 +712,7 @@
                         <div class="roi-handle ne" data-handle="ne"></div>
                         <div class="roi-handle sw" data-handle="sw"></div>
                         <div class="roi-handle se" data-handle="se"></div>
-                        <div style="position: absolute; bottom: 4px; left: 6px; font-size: 11px; font-weight: 700; color: #fff; background: rgba(245, 158, 11, 0.90); padding: 2px 7px; border-radius: 4px; pointer-events: none;">
-                            ✋ กรอบที่ 2: มือรับปริญญา
+                        <div style="position: absolute; bottom: 4px; left: 6px; font-size: 11px; font-weight: 700; color: #fff; background: rgba(245, 158, 11, 0.90); padding: 2px 7px; border-radius: 4px; pointer-events: none;">กรอบที่ 2: มือรับปริญญา
                         </div>
                     </div>
 
@@ -730,14 +722,13 @@
                         <div class="roi-handle ne" data-handle="ne"></div>
                         <div class="roi-handle sw" data-handle="sw"></div>
                         <div class="roi-handle se" data-handle="se"></div>
-                        <div style="position: absolute; bottom: 4px; left: 6px; font-size: 11px; font-weight: 700; color: #fff; background: rgba(239, 68, 68, 0.92); padding: 2px 7px; border-radius: 4px; pointer-events: none;">
-                            🚫 กรอบที่ 3: ท่านประธาน (พื้นที่ยกเว้น ไม่นับ)
+                        <div style="position: absolute; bottom: 4px; left: 6px; font-size: 11px; font-weight: 700; color: #fff; background: rgba(239, 68, 68, 0.92); padding: 2px 7px; border-radius: 4px; pointer-events: none;">กรอบที่ 3: ท่านประธาน (พื้นที่ยกเว้น ไม่นับ)
                         </div>
                     </div>
 
                     <!-- ROI Lock Toggle Button -->
                     <button id="roi-lock-btn" class="roi-lock-btn" onclick="toggleRoiLock()" title="คลิกเพื่อล็อคหรือปลดล็อคการเลื่อนทั้ง 3 กรอบ">
-                        <span id="lock-icon">🔓</span> <span id="lock-text">ปลดล็อคอยู่ (คลิกเพื่อล็อคทั้ง 3 กรอบ 🔒)</span>
+                        <span id="lock-icon"></span> <span id="lock-text">ปลดล็อคอยู่ (คลิกเพื่อล็อคทั้ง 3 กรอบ )</span>
                     </button>
                 </div>
 
@@ -745,32 +736,30 @@
                 <div class="video-control-bar" id="video-control-bar">
                     <div class="timeline-row">
                         <button class="btn-vid-control" id="btn-vid-playpause" onclick="toggleVideoPlayPause()" title="คลิกเพื่อหยุดหรือเล่นคลิปวิดีโอต่อ">
-                            <span id="vid-play-icon" style="font-size: 18px;">⏸️</span>
+                            <span id="vid-play-icon" style="font-size: 18px;"></span>
                             <span id="vid-play-text">หยุดคลิป</span>
                         </button>
-                        <button class="btn-vid-control" onclick="jumpVideoSeconds(-5)" title="ย้อนกลับ 5 วินาที">⏪ -5s</button>
-                        <button class="btn-vid-control" onclick="jumpVideoSeconds(5)" title="ข้ามไปข้างหน้า 5 วินาที">⏩ +5s</button>
+                        <button class="btn-vid-control" onclick="jumpVideoSeconds(-5)" title="ย้อนกลับ 5 วินาที">-5s</button>
+                        <button class="btn-vid-control" onclick="jumpVideoSeconds(5)" title="ข้ามไปข้างหน้า 5 วินาที">+5s</button>
                         <input type="range" class="timeline-slider" id="vid-timeline" min="0" max="100" value="0" step="0.1" oninput="onTimelineInput(this.value)" onchange="onTimelineChange(this.value)" title="ลากเพื่อเลื่อนเวลาคลิป">
                         <div class="time-display" id="vid-time-display">00:00 / 00:00</div>
                     </div>
                     <div class="playback-buttons-row">
                         <div style="font-size: 14px; font-weight: 800; display: flex; align-items: center; gap: 6px; color: #5B185D;">
-                            <span>⚡ เร่งความเร็วคลิป:</span>
+                            <span>เร่งความเร็วคลิป:</span>
                             <button type="button" class="speed-btn" data-speed="0.5" onclick="setPlaybackSpeed(0.5)">0.5x</button>
                             <button type="button" class="speed-btn active" data-speed="1.0" onclick="setPlaybackSpeed(1.0)">1.0x (ปกติ)</button>
                             <button type="button" class="speed-btn" data-speed="1.5" onclick="setPlaybackSpeed(1.5)">1.5x</button>
                             <button type="button" class="speed-btn" data-speed="2.0" onclick="setPlaybackSpeed(2.0)">2.0x</button>
                             <button type="button" class="speed-btn" data-speed="4.0" onclick="setPlaybackSpeed(4.0)">4.0x (เร็ว)</button>
                         </div>
-                        <div style="font-size: 13px; font-weight: 700; color: #64748B;">
-                            * สามารถลากย้ายและปรับขนาดกรอบครอบตำแหน่งทั้ง 3 กรอบได้อิสระ
+                        <div style="font-size: 13px; font-weight: 700; color: #64748B;">* สามารถลากย้ายและปรับขนาดกรอบครอบตำแหน่งทั้ง 3 กรอบได้อิสระ
                         </div>
                     </div>
                 </div>
             </div>
 
             <div style="margin-top: 10px; padding: 10px 16px; border-radius: 12px; background: #FAF5FF; border: 1.5px dashed #C084FC; color: #5B185D; font-size: 15px; font-weight: 800; display: flex; align-items: center; gap: 8px;">
-                <span style="font-size: 20px;">💡</span>
                 <span>สังเกตจังหวะที่บัณฑิตรับพระราชทานปริญญาบัตร แล้วเคาะแป้น <strong>Spacebar 1 ครั้ง</strong> เพื่อบันทึกยอด</span>
             </div>
         </section>
@@ -780,17 +769,14 @@
             <!-- Counter Box -->
             <div class="counter-hero">
                 <div class="session-info-strip">
-                    <span class="uni-badge-live" id="uni-name-display">🏫 มหาวิทยาลัยราชภัฏบุรีรัมย์</span>
-                    <span style="font-size: 16px; font-weight: 900; color: #78350F; background: #FEF3C7; padding: 4px 14px; border-radius: 12px;" id="session-name-display">
-                        ☀️ รอบเช้า
+                    <span class="uni-badge-live" id="uni-name-display">มหาวิทยาลัยราชภัฏบุรีรัมย์</span>
+                    <span style="font-size: 16px; font-weight: 900; color: #78350F; background: #FEF3C7; padding: 4px 14px; border-radius: 12px;" id="session-name-display">รอบเช้า
                     </span>
-                    <span style="font-size: 17px; font-weight: 900; color: #DC2626;" id="clock-display">
-                        --:--:--
+                    <span style="font-size: 17px; font-weight: 900; color: #DC2626;" id="clock-display">--:--:--
                     </span>
                 </div>
 
-                <div style="font-size: 17px; font-weight: 800; color: #6B4E70;">
-                    🎓 จำนวนบัณฑิตที่รับแล้ว (ปัจจุบัน)
+                <div style="font-size: 17px; font-weight: 800; color: #6B4E70;">จำนวนบัณฑิตที่รับแล้ว (ปัจจุบัน)
                 </div>
 
                 <div class="hero-count-number" id="hero-count">0</div>
@@ -799,13 +785,12 @@
                     <div class="progress-bar-fill" id="progress-fill"></div>
                 </div>
 
-                <div class="hero-count-sub" id="hero-sub-text">
-                    เป้าหมาย: <strong id="target-count-text">0</strong> คน (คงเหลือ <strong id="remaining-count-text">0</strong> คน)
+                <div class="hero-count-sub" id="hero-sub-text">เป้าหมาย: <strong id="target-count-text">0</strong> คน (คงเหลือ <strong id="remaining-count-text">0</strong> คน)
                 </div>
 
                 <div style="display: flex; justify-content: center; gap: 20px; margin-top: 10px; font-size: 15px; font-weight: 800; color: #4B5563;">
-                    <span>⚡ สปีด: <strong style="color: #2563EB;" id="speed-display">0.0</strong> คน/นาที</span>
-                    <span>⏱️ คาดการณ์เสร็จ: <strong style="color: #059669;" id="eta-display">--:-- น.</strong></span>
+                    <span>สปีด: <strong style="color: #2563EB;" id="speed-display">0.0</strong> คน/นาที</span>
+                    <span>คาดการณ์เสร็จ: <strong style="color: #059669;" id="eta-display">--:-- น.</strong></span>
                 </div>
             </div>
 
@@ -814,16 +799,15 @@
                 <!-- +1 Jumbo Button -->
                 <button type="button" class="btn-jumbo-add" id="btn-add-one" onclick="triggerAddOne()" title="กด Spacebar บนคีย์บอร์ด หรือคลิกปุ่มนี้เพื่อนับเพิ่ม">
                     <div class="add-main-text">
-                        <span>➕ นับเพิ่ม (+1)</span>
+                        <span>นับเพิ่ม (+1)</span>
                     </div>
-                    <div class="add-sub-text">
-                        [ เคาะ Spacebar บนคีย์บอร์ด ]
+                    <div class="add-sub-text">[ เคาะ Spacebar บนคีย์บอร์ด ]
                     </div>
                 </button>
 
                 <!-- -1 Jumbo Button -->
                 <button type="button" class="btn-jumbo-sub" id="btn-sub-one" onclick="triggerSubOne()" title="กดแป้นลบ (-) บนคีย์บอร์ด หรือคลิกปุ่มนี้เพื่อลดยอด">
-                    <span>➖ ลดยอด (-1)</span>
+                    <span>ลดยอด (-1)</span>
                     <span class="sub-hint-tag">[ กดปุ่มลบ - ]</span>
                 </button>
             </div>
@@ -832,15 +816,12 @@
 
     <!-- Floating Toast Feedback -->
     <div id="toast">
-        <span style="font-size: 24px;">✅</span>
         <span id="toast-message">นับเพิ่มสำเร็จ</span>
     </div>
 
     <!-- Scripts -->
-    <script>
-
-// =======================================================
-// 🍪 UNIVERSAL COOKIE & LOCALSTORAGE PERSISTENCE SYSTEM
+    <script>// =======================================================
+// UNIVERSAL COOKIE & LOCALSTORAGE PERSISTENCE SYSTEM
 // ป้องกันข้อมูลสูญหาย 100% แม้ไฟดับ คอมดับ หรือปิดโปรแกรม
 // =======================================================
 (function initClientPersistence() {
@@ -1002,10 +983,10 @@
 
                 if (delta > 0) {
                     playBeep(780, 0.07);
-                    showToast(`➕ นับเพิ่ม (+1) ➔ ยอดรวม: ${currentCount.toLocaleString()} คน`);
+                    showToast(`นับเพิ่ม (+1) ➔ ยอดรวม: ${currentCount.toLocaleString()} คน`);
                 } else {
                     playBeep(440, 0.1);
-                    showToast(`➖ ลดยอด (-1) ➔ ยอดรวม: ${currentCount.toLocaleString()} คน`, true);
+                    showToast(`ลดยอด (-1) ➔ ยอดรวม: ${currentCount.toLocaleString()} คน`, true);
                 }
 
                 await fetch(`/api/adjust?delta=${delta}`, { method: 'POST' });
@@ -1145,14 +1126,14 @@
             if (etaEl) etaEl.textContent = data.estimated_finish_time || '--:-- น.';
 
             const uniEl = document.getElementById('uni-name-display');
-            if (uniEl && data.active_university) uniEl.textContent = '🏫 ' + data.active_university;
+            if (uniEl && data.active_university) uniEl.textContent = '' + data.active_university;
 
             const sessEl = document.getElementById('session-name-display');
-            if (sessEl && data.session_name) sessEl.textContent = (data.active_session === 'afternoon' ? '🌙 ' : '☀️ ') + data.session_name;
+            if (sessEl && data.session_name) sessEl.textContent = (data.active_session === 'afternoon' ? '' : '') + data.session_name;
         }
 
         // ==========================================
-        // 🎯 INTERACTIVE ROI DRAG & RESIZE LOGIC
+        // INTERACTIVE ROI DRAG & RESIZE LOGIC
         // ==========================================
         const videoBoxEl = document.getElementById('video-box');
         const personBoxEl = document.getElementById('roi-person');
@@ -1305,25 +1286,25 @@
                 personBoxEl.classList.add('locked');
                 handBoxEl.classList.add('locked');
                 excludeBoxEl.classList.add('locked');
-                icon.textContent = '🔒';
+                icon.textContent = '';
                 txt.textContent = 'ล็อคตำแหน่งแล้ว (คลิกเพื่อปลดล็อค)';
                 btn.style.borderColor = '#10B981';
                 btn.style.color = '#34D399';
-                showToast("🔒 ล็อคตำแหน่งทั้ง 3 กรอบแล้ว ป้องกันการเผลอลาก");
+                showToast("ล็อคตำแหน่งทั้ง 3 กรอบแล้ว ป้องกันการเผลอลาก");
             } else {
                 personBoxEl.classList.remove('locked');
                 handBoxEl.classList.remove('locked');
                 excludeBoxEl.classList.remove('locked');
-                icon.textContent = '🔓';
-                txt.textContent = 'ปลดล็อคอยู่ (คลิกเพื่อล็อคทั้ง 3 กรอบ 🔒)';
+                icon.textContent = '';
+                txt.textContent = 'ปลดล็อคอยู่ (คลิกเพื่อล็อคทั้ง 3 กรอบ )';
                 btn.style.borderColor = 'rgba(245, 158, 11, 0.7)';
                 btn.style.color = '#F8FAFC';
-                showToast("🔓 ปลดล็อคกรอบแล้ว สามารถลากปรับขนาดได้");
+                showToast("ปลดล็อคกรอบแล้ว สามารถลากปรับขนาดได้");
             }
         }
 
         // ==========================================
-        // 🎬 VIDEO PLAYBACK CONTROLS & TIMELINE
+        // VIDEO PLAYBACK CONTROLS & TIMELINE
         // ==========================================
         let isTimelineUserDragging = false;
         let currentVideoDuration = 0;
@@ -1365,12 +1346,12 @@
                 const playText = document.getElementById('vid-play-text');
                 if (playBtn && playIcon && playText) {
                     if (data.is_paused) {
-                        playIcon.textContent = '▶️';
+                        playIcon.textContent = '▶';
                         playText.textContent = 'เล่นต่อ';
                         playBtn.style.background = '#FEF3C7';
                         playBtn.style.color = '#B45309';
                     } else {
-                        playIcon.textContent = '⏸️';
+                        playIcon.textContent = '';
                         playText.textContent = 'หยุดคลิป';
                         playBtn.style.background = '#F3E8F5';
                         playBtn.style.color = '#4A154B';
@@ -1448,8 +1429,7 @@
     </script>
 
     <!-- Universal Font Scaler Script -->
-    <script>
-    const FONT_SCALE_KEY = 'graduation_app_scale';
+    <script>const FONT_SCALE_KEY = 'graduation_app_scale';
     const SCALE_PRESETS = [1.0, 1.15, 1.30, 1.50];
     const SCALE_LABELS = {
         1.0: '100% (ปกติ)',

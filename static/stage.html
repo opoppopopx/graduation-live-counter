@@ -11,8 +11,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700;800;900&family=Outfit:wght@500;700;800;900&family=Sarabun:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        * {
+    <style>* {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
@@ -580,7 +579,7 @@
     <!-- Pulsing Pause Border Overlay -->
     <div class="stage-pause-overlay" id="stage-pause-overlay"></div>
 
-    <div id="offline-alert">⚠️ ขาดการเชื่อมต่อกับเซิร์ฟเวอร์ (กำลังเชื่อมต่อใหม่...)</div>
+    <div id="offline-alert">ขาดการเชื่อมต่อกับเซิร์ฟเวอร์ (กำลังเชื่อมต่อใหม่...)</div>
 
     <!-- 1. Top Header Banner -->
     <div class="top-banner">
@@ -589,21 +588,19 @@
             <h1 class="ceremony-main-title" id="ceremony-title">ม.ราชภัฏบุรีรัมย์</h1>
         </div>
         <div id="uni-queue-badge" style="display: none; justify-content: center; align-items: center; gap: 10px; margin-top: 3px; margin-bottom: 4px; flex-wrap: wrap;">
-            <span style="background: linear-gradient(135deg, #0284C7, #0369A1); color: #fff; font-size: calc(20px * var(--stage-font-scale, 1)); font-weight: 800; padding: 4px 16px; border-radius: 20px; box-shadow: 0 2px 8px rgba(2, 132, 199, 0.4);" id="uni-queue-text">
-                🏫 สถาบันที่ 1/4: ม.ราชภัฏบุรีรัมย์ (1 - 1,000)
+            <span style="background: linear-gradient(135deg, #0284C7, #0369A1); color: #fff; font-size: calc(20px * var(--stage-font-scale, 1)); font-weight: 800; padding: 4px 16px; border-radius: 20px; box-shadow: 0 2px 8px rgba(2, 132, 199, 0.4);" id="uni-queue-text">สถาบันที่ 1/4: ม.ราชภัฏบุรีรัมย์ (1 - 1,000)
             </span>
-            <span style="background: rgba(245, 158, 11, 0.15); border: 1.5px solid rgba(245, 158, 11, 0.4); color: #D97706; font-size: calc(18px * var(--stage-font-scale, 1)); font-weight: 800; padding: 4px 14px; border-radius: 20px;" id="uni-queue-subcount">
-                รับแล้วในสถาบันนี้: 0 / 1,000 คน (0%)
+            <span style="background: rgba(245, 158, 11, 0.15); border: 1.5px solid rgba(245, 158, 11, 0.4); color: #D97706; font-size: calc(18px * var(--stage-font-scale, 1)); font-weight: 800; padding: 4px 14px; border-radius: 20px;" id="uni-queue-subcount">รับแล้วในสถาบันนี้: 0 / 1,000 คน (0%)
             </span>
         </div>
         <div class="ceremony-sub-row">
             <div class="sub-item green" id="sub-pre-break-wrap">
-                <span>✅ ก่อนพัก:</span> <span id="pre-break-range">1-1,500</span>
+                <span>ก่อนพัก:</span> <span id="pre-break-range">1-1,500</span>
                 <span id="pre-break-mini-badge" style="background: rgba(16,185,129,0.18); color:#059669; padding: 2px 7px; border-radius: 6px; font-size: 19px; font-weight: 800; padding: 2px 9px;">0/1,500</span>
             </div>
             <div class="divider" id="divider-pre-break">|</div>
             <div class="sub-item red" id="sub-post-break-wrap">
-                <span>⏰ หลังพัก:</span> <span id="post-break-range">1,501-2,500</span>
+                <span>หลังพัก:</span> <span id="post-break-range">1,501-2,500</span>
                 <span id="post-break-mini-badge" style="background: rgba(239,68,68,0.14); color:#DC2626; padding: 2px 7px; border-radius: 6px; font-size: 19px; font-weight: 800; padding: 2px 9px;">รอเริ่ม</span>
             </div>
             <div class="divider" id="divider-post-break">|</div>
@@ -621,7 +618,6 @@
     <div class="stage-pause-banner-wrap" id="stage-pause-banner">
         <div class="stage-pause-card">
             <div class="stage-pause-title">
-                <span>⏸️</span>
                 <span>หยุดพักการนับชั่วคราว</span>
             </div>
             <div class="stage-pause-sub">ระบบกำลังพักอยู่ (PAUSED) • รอดำเนินการนับต่อ</div>
@@ -634,11 +630,10 @@
         <div class="break-col pre" id="col-pre-break">
             <div class="break-col-header">
                 <div class="break-tag tag-green">
-                    <span>✅ ช่วงก่อนพัก (<span id="track-pre-range">1-1,500</span>)</span>
+                    <span>ช่วงก่อนพัก (<span id="track-pre-range">1-1,500</span>)</span>
                     <span id="badge-pre-phase" style="font-size: 18px; padding: 3px 10px; border-radius: 8px; background: rgba(16,185,129,0.2); color: #059669; font-weight: 800;">กำลังรับ</span>
                 </div>
-                <div class="break-stat-text">
-                    รับแล้ว <b id="pre-count-live" style="color:#059669; font-size:28px; font-weight:900;">0</b> / <span id="pre-target-live">1,500</span> คน 
+                <div class="break-stat-text">รับแล้ว <b id="pre-count-live" style="color:#059669; font-size:28px; font-weight:900;">0</b> / <span id="pre-target-live">1,500</span> คน 
                     (<span id="pre-pct-live" style="font-weight:800;">0.0%</span>) • <span id="pre-rem-live" style="color:#DC2626; font-weight:800;">เหลืออีก 1,500</span>
                     <span id="pre-eta-live" style="color:#0284C7; font-weight:800; margin-left:4px;"></span>
                 </div>
@@ -650,7 +645,7 @@
 
         <!-- Center Checkpoint Badge -->
         <div class="break-checkpoint-pill" id="checkpoint-pill">
-            <span id="checkpoint-icon" style="font-size: 18px;">⏸️</span>
+            <span id="checkpoint-icon" style="font-size: 18px;"></span>
             <span id="checkpoint-label">จุดพักแถว</span>
         </div>
 
@@ -658,11 +653,10 @@
         <div class="break-col post" id="col-post-break">
             <div class="break-col-header">
                 <div class="break-tag tag-red">
-                    <span>⏰ ช่วงหลังพัก (<span id="track-post-range">1,501-2,500</span>)</span>
+                    <span>ช่วงหลังพัก (<span id="track-post-range">1,501-2,500</span>)</span>
                     <span id="badge-post-phase" style="font-size: 18px; padding: 3px 10px; border-radius: 8px; background: rgba(148,163,184,0.2); color: #64748B; font-weight: 800;">รอเริ่ม</span>
                 </div>
-                <div class="break-stat-text">
-                    รับแล้ว <b id="post-count-live" style="color:#DC2626; font-size:28px; font-weight:900;">0</b> / <span id="post-target-live">1,000</span> คน 
+                <div class="break-stat-text">รับแล้ว <b id="post-count-live" style="color:#DC2626; font-size:28px; font-weight:900;">0</b> / <span id="post-target-live">1,000</span> คน 
                     (<span id="post-pct-live" style="font-weight:800;">0.0%</span>) • <span id="post-rem-live" style="color:#64748B; font-weight:800;">เหลือ 1,000</span>
                 </div>
             </div>
@@ -676,27 +670,24 @@
     <div class="hero-grid">
         <!-- Left: รับแล้ว -->
         <div class="hero-card left">
-            <div class="hero-header">
-                <span>✅</span> รับแล้ว( <span id="percent-done">0%</span> )
+            <div class="hero-header">รับแล้ว( <span id="percent-done">0%</span> )
             </div>
             <div class="hero-num-box">
                 <div class="hero-num" id="conferred-count">0</div>
             </div>
-            <div class="hero-footer-bar">
-                <span>⏱️</span> เวลาที่ใช้ <span id="elapsed-time">0:00:00</span>
+            <div class="hero-footer-bar">เวลาที่ใช้ <span id="elapsed-time">0:00:00</span>
             </div>
         </div>
 
         <!-- Right: คงเหลือ -->
         <div class="hero-card right">
-            <div class="hero-header">
-                <span>⏳</span> คงเหลือ( <span id="percent-left">100.0%</span> )
+            <div class="hero-header">คงเหลือ( <span id="percent-left">100.0%</span> )
             </div>
             <div class="hero-num-box">
                 <div class="hero-num" id="remaining-count">2,500</div>
             </div>
             <div class="hero-footer-bar">
-                <span>⌛</span> <span id="target-finish-text">กำหนดการตามแผน: 11:50 น.</span>
+                <span id="target-finish-text">กำหนดการตามแผน: 11:50 น.</span>
             </div>
         </div>
     </div>
@@ -704,21 +695,18 @@
     <!-- 3. Bottom 3 Small KPI Cards -->
     <div class="bottom-grid">
         <div class="bottom-card">
-            <div class="bottom-card-title">
-                <span>🕒</span> ปัจจุบันเวลา
+            <div class="bottom-card-title">ปัจจุบันเวลา
             </div>
             <div class="bottom-card-val val-clock" id="current-clock">--:--:--</div>
         </div>
         <div class="bottom-card">
-            <div class="bottom-card-title">
-                <span>🎯</span> คาดการณ์เวลาเสร็จสิ้น (คำนวณตามจริง)
+            <div class="bottom-card-title">คาดการณ์เวลาเสร็จสิ้น (คำนวณตามจริง)
             </div>
             <div class="bottom-card-val val-eta" id="eta-time">--:--:--</div>
             <div class="bottom-card-sub" style="color: #0284C7;" id="eta-sub">อีก -- นาที</div>
         </div>
         <div class="bottom-card">
-            <div class="bottom-card-title">
-                <span>📈</span> ความเร็วบัณฑิตต่อนาที
+            <div class="bottom-card-title">ความเร็วบัณฑิตต่อนาที
             </div>
             <div class="bottom-card-val val-rate" id="cadence-rate">17.1 คน/นาที</div>
             <div class="bottom-card-sub" style="color: #64748B;" id="cadence-sub">3.5 วินาที/คน</div>
@@ -727,35 +715,30 @@
 
     <!-- 4. Bottom Status Bar -->
     <div class="status-bar-row">
-        <a href="/admin" class="btn-back-admin" title="กลับสู่หน้า Control Center">
-            <span>⚙️</span> แผงควบคุม (Admin)
+        <a href="/admin" class="btn-back-admin" title="กลับสู่หน้า Control Center">แผงควบคุม (Admin)
         </a>
 
         <div style="display: inline-flex; align-items: center; gap: 8px;">
             <div class="status-pill pill-pause" id="pill-pause" style="background: #10B981; color: #FFFFFF;">
-                <span id="pause-icon">🟢</span>
+                <span id="pause-icon"></span>
                 <span id="pause-text">กำลังดำเนินพิธี</span>
             </div>
             <div class="status-pill pill-mode" id="pill-mode">
-                <span>🖥️</span>
                 <span id="mode-text">mode อัตโนมัติ (AI)</span>
             </div>
         </div>
 
                 <div style="position: absolute; right: 0; display: flex; align-items: center; gap: 8px;">
             <button class="btn-toggle-font" id="btn-stage-font-trigger" onclick="cycleAppScale()" title="คลิกเพื่อสลับขนาดตัวหนังสือและตัวเลข (ปกติ ➔ ใหญ่ ➔ ใหญ่มาก ➔ ใหญ่ที่สุด)" style="background: rgba(255,255,255,0.92); color: #6E2271; border: 1.5px solid rgba(142, 56, 144, 0.35); padding: 5px 14px; border-radius: 10px; font-size: clamp(14px, 1.35vw, 17px); font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 2px 8px rgba(142, 56, 144, 0.12);">
-                <span>🔤 ขนาด:</span>
+                <span>ขนาด:</span>
                 <span id="stage-scale-badge" style="background: #FAF5FF; color: #6E2271; border: 1px solid #D8B4FE; padding: 2px 8px; border-radius: 6px; font-weight: 900;">100%</span>
             </button>
-            <button class="btn-fullscreen" onclick="toggleFullScreen()" title="กด F11 หรือคลิกเพื่อเต็มจอ" style="position: static;">
-                ⛶ เต็มจอ
+            <button class="btn-fullscreen" onclick="toggleFullScreen()" title="กด F11 หรือคลิกเพื่อเต็มจอ" style="position: static;">⛶ เต็มจอ
             </button>
         </div>
 
-    <script>
-
-// =======================================================
-// 🍪 UNIVERSAL COOKIE & LOCALSTORAGE PERSISTENCE SYSTEM
+    <script>// =======================================================
+// UNIVERSAL COOKIE & LOCALSTORAGE PERSISTENCE SYSTEM
 // ป้องกันข้อมูลสูญหาย 100% แม้ไฟดับ คอมดับ หรือปิดโปรแกรม
 // =======================================================
 (function initClientPersistence() {
@@ -835,7 +818,7 @@
 
         function setTextSize(isXl) {
             const btn = document.getElementById('btn-toggle-font');
-            if (btn) btn.innerHTML = '🔍 ขนาด: ใหญ่พิเศษ (XL) ✓';
+            if (btn) btn.innerHTML = 'ขนาด: ใหญ่พิเศษ (XL) ✓';
         }
 
         function toggleTextSize() {
@@ -952,7 +935,7 @@
                 if (data.active_university && data.universities_queue && data.universities_queue.length > 1) {
                     uniBadge.style.display = 'flex';
                     const au = data.active_university;
-                    document.getElementById('uni-queue-text').textContent = `🏫 สถาบันที่ ${au.index}/${au.total_units}: ${au.name} (${au.range_str})`;
+                    document.getElementById('uni-queue-text').textContent = `สถาบันที่ ${au.index}/${au.total_units}: ${au.name} (${au.range_str})`;
                     document.getElementById('uni-queue-subcount').textContent = `รับแล้วในสถาบันนี้: ${Number(au.sub_count).toLocaleString()} / ${Number(au.target).toLocaleString()} คน (${au.sub_percent}%)`;
                 } else {
                     uniBadge.style.display = 'none';
@@ -1010,7 +993,7 @@
             if (!isBreakDone) {
                 if (preRem > 0) {
                     document.getElementById('pre-rem-live').textContent = `เหลืออีก ${preRem.toLocaleString()}`;
-                    preBadge.textContent = '🟢 กำลังรับ';
+                    preBadge.textContent = 'กำลังรับ';
                     preBadge.style.background = 'rgba(16,185,129,0.2)';
                     preBadge.style.color = '#059669';
 
@@ -1024,7 +1007,7 @@
                     }
                 } else {
                     document.getElementById('pre-rem-live').textContent = `ขยาย (${preCur.toLocaleString()})`;
-                    preBadge.textContent = '⚡ ขยาย';
+                    preBadge.textContent = 'ขยาย';
                     preBadge.style.background = 'rgba(245, 158, 11, 0.2)';
                     preBadge.style.color = '#D97706';
                 }
@@ -1039,13 +1022,13 @@
                 chkPill.className = 'break-checkpoint-pill';
                 document.getElementById('checkpoint-label').textContent = 'จุดพักแถว';
             } else {
-                document.getElementById('pre-rem-live').textContent = `ตัดยอดแล้ว (${preTar.toLocaleString()}) ✅`;
-                preBadge.textContent = '✅ ครบแล้ว';
+                document.getElementById('pre-rem-live').textContent = `ตัดยอดแล้ว (${preTar.toLocaleString()}) `;
+                preBadge.textContent = 'ครบแล้ว';
                 preBadge.style.background = '#059669';
                 preBadge.style.color = '#ffffff';
 
                 if (postRem > 0) {
-                    postBadge.textContent = '🟢 กำลังรับ';
+                    postBadge.textContent = 'กำลังรับ';
                     postBadge.style.background = 'rgba(239,68,68,0.2)';
                     postBadge.style.color = '#DC2626';
                     document.getElementById('post-rem-live').textContent = `เหลือ ${postRem.toLocaleString()}`;
@@ -1085,7 +1068,7 @@
                 const paceText = `${data.avg_duration_sec || 3.5}s/คน`;
                 document.getElementById('eta-sub').textContent = remText ? `${remText} (เฉลี่ยจริง ${paceText})` : '';
             } else {
-                document.getElementById('eta-time').textContent = 'เสร็จสิ้นครบแล้ว 🎉';
+                document.getElementById('eta-time').textContent = 'เสร็จสิ้นครบแล้ว ';
                 document.getElementById('eta-sub').textContent = 'บัณฑิตเข้ารับครบตามเป้าหมาย 100%';
             }
 
@@ -1115,13 +1098,13 @@
                 pausePill.className = 'status-pill pill-pause active';
                 pausePill.style.background = '';
                 pausePill.style.color = '';
-                pauseIcon.textContent = '⏸️';
+                pauseIcon.textContent = '';
                 pauseText.textContent = 'หยุดพักพิธีชั่วคราว';
                 if (pauseOverlay) pauseOverlay.style.display = 'block';
                 if (pauseBanner) pauseBanner.style.display = 'flex';
             } else {
                 pausePill.className = 'status-pill pill-pause';
-                pauseIcon.textContent = '🟢';
+                pauseIcon.textContent = '';
                 pauseText.textContent = 'กำลังดำเนินพิธี';
                 pausePill.style.background = '#10B981';
                 pausePill.style.color = '#FFFFFF';

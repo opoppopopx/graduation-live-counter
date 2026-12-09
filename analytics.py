@@ -945,7 +945,7 @@ class GraduationAnalytics:
         if is_over_target or remaining == 0:
             est_seconds_left = 0
             eta_formatted = datetime.now().strftime("%H:%M:%S")
-            remaining_text = f"เกินเป้าหมาย +{over_target_count:,} คน (100%++ 🎉)" if is_over_target else "ครบตามเป้าหมายแล้ว 🎉"
+            remaining_text = f"เกินเป้าหมาย +{over_target_count:,} คน (100%++ )" if is_over_target else "ครบตามเป้าหมายแล้ว "
         else:
             est_seconds_left = int(remaining * steady_pace)
             finish_dt = datetime.now() + timedelta(seconds=est_seconds_left)
@@ -966,19 +966,19 @@ class GraduationAnalytics:
         # Cadence status level
         if steady_pace < 2.6:
             pacing_status = "FAST"
-            pacing_label = "⚡ เร็วมาก (กระชั้นชิด)"
+            pacing_label = "เร็วมาก (กระชั้นชิด)"
             pacing_color = "#38BDF8"  # Blue
         elif steady_pace <= 4.2:
             pacing_status = "OPTIMAL"
-            pacing_label = "✅ จังหวะมาตรฐาน (เหมาะสม)"
+            pacing_label = "จังหวะมาตรฐาน (เหมาะสม)"
             pacing_color = "#10B981"  # Green
         elif steady_pace <= 5.5:
             pacing_status = "RELAXED"
-            pacing_label = "⚠️ ค่อนข้างช้า"
+            pacing_label = "ค่อนข้างช้า"
             pacing_color = "#F59E0B"  # Amber
         else:
             pacing_status = "SLOW"
-            pacing_label = "⛔ ช้ากว่าเกณฑ์"
+            pacing_label = "ช้ากว่าเกณฑ์"
             pacing_color = "#EF4444"  # Red
 
         # Schedule Adherence Comparison (ถ้าผู้ใช้ตั้งเวลาเสร็จตามแผน)
@@ -1070,13 +1070,13 @@ class GraduationAnalytics:
 
             if self.current_count <= pre_end:
                 stage_status = "AT_BREAK"
-                stage_label = "⏸️ จุดพักแถว / กำลังรอเริ่มช่วงหลังพัก"
+                stage_label = "จุดพักแถว / กำลังรอเริ่มช่วงหลังพัก"
             elif self.current_count < self.total_target:
                 stage_status = "POST_BREAK"
                 stage_label = f"ช่วงหลังพัก ({post_current:,}/{post_target:,} คน)"
             else:
                 stage_status = "COMPLETED"
-                stage_label = "พิธีเสร็จสิ้นครบถ้วนสมบูรณ์ 🎉"
+                stage_label = "พิธีเสร็จสิ้นครบถ้วนสมบูรณ์ "
 
         # 4. เวลาคาดการณ์ที่จะถึงจุดพักแถว (Break ETA)
         break_est_time = None
@@ -1319,11 +1319,11 @@ class GraduationAnalytics:
         writer.writerow(["ลำดับที่", "วัน-เวลา (Timestamp)", "เวลาที่รับ (HH:MM:SS)", "เวลาที่ใช้ (วินาที)", "ระดับความเร็ว", "ความเร็วเฉลี่ยสะสม (วิ/คน)", "อัตราสะสม (คน/นาที)", "ประเภท", "หมายเหตุ"])
         
         type_labels = {
-            "fast": "เร็วมาก (⚡)",
-            "normal": "มาตรฐาน (✅)",
-            "slow": "ช้า (⚠️)",
-            "intermission": "หยุดพัก/เปลี่ยนแถว (⏸️)",
-            "manual": "ปรับแมนนวล (⚙️)"
+            "fast": "เร็วมาก ()",
+            "normal": "มาตรฐาน ()",
+            "slow": "ช้า ()",
+            "intermission": "หยุดพัก/เปลี่ยนแถว ()",
+            "manual": "ปรับแมนนวล ()"
         }
 
         for ev in self.session_events:
