@@ -203,18 +203,79 @@
         }
 
         .tabs-dropdown-menu {
-            position: absolute;
-            top: calc(100% + 8px);
+            position: fixed;
+            top: 50%;
             left: 0;
-            width: 360px;
-            max-width: calc(100vw - 40px);
+            transform: translateY(-50%) translateX(-100%);
+            width: 370px;
+            max-width: 88vw;
+            max-height: 90vh;
             background: #FFFFFF;
             border: 2px solid #8E3890;
-            border-radius: 16px;
-            padding: 10px;
-            box-shadow: 0 16px 36px rgba(142, 56, 144, 0.24);
-            animation: tabsSlideDown 0.18s ease-out;
+            border-left: none;
+            border-radius: 0 18px 18px 0;
+            padding: 12px;
+            box-shadow: 8px 4px 32px rgba(142, 56, 144, 0.24);
+            transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
             z-index: 99999;
+        }
+
+        .tabs-dropdown-menu:hover,
+        .tabs-dropdown-menu.open {
+            transform: translateY(-50%) translateX(0);
+        }
+
+        .left-tabs-handle {
+            position: absolute;
+            right: -42px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 42px;
+            padding: 16px 6px;
+            background: linear-gradient(180deg, #8E3890, #6E2271);
+            color: #FFFFFF;
+            border: 2px solid rgba(255, 255, 255, 0.25);
+            border-left: none;
+            border-radius: 0 14px 14px 0;
+            box-shadow: 4px 2px 14px rgba(74, 21, 75, 0.25);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            user-select: none;
+            transition: background 0.2s;
+        }
+
+        .tabs-dropdown-menu:hover .left-tabs-handle,
+        .tabs-dropdown-menu.open .left-tabs-handle {
+            background: linear-gradient(180deg, #9C3EA0, #7D2881);
+        }
+
+        .left-tabs-handle-text {
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+        }
+
+        .left-tabs-handle-arrow {
+            font-size: 13px;
+            font-weight: 900;
+            transition: transform 0.28s ease;
+        }
+
+        .tabs-dropdown-menu:hover .left-tabs-handle-arrow,
+        .tabs-dropdown-menu.open .left-tabs-handle-arrow {
+            transform: rotate(180deg);
+        }
+
+        .tabs-grid-list {
+            max-height: calc(90vh - 70px);
+            overflow-y: auto;
         }
 
         @keyframes tabsSlideDown {
@@ -593,8 +654,13 @@
                 <div class="nav-trigger-arrow" id="nav-trigger-arrow">▼</div>
             </div>
 
-            <!-- Floating Compact Dropdown at Corner -->
-            <div class="tabs-dropdown-menu" id="tabs-dropdown-menu" style="display: none;">
+            <!-- Left-Side Hover Slide-Out Menu Drawer -->
+            <div class="tabs-dropdown-menu" id="tabs-dropdown-menu">
+                <div class="left-tabs-handle" onclick="toggleTabsDropdown()" title="ชี้เมาส์หรือคลิกเพื่อเลื่อนดูเมนูตั้งค่า">
+                    <span class="left-tabs-handle-arrow">▶</span>
+                    <span style="font-size: 16px;">📑</span>
+                    <span class="left-tabs-handle-text">เมนูตั้งค่า</span>
+                </div>
                 <div class="tabs-dropdown-header-bar">
                     <span>📑 สลับเมนูตั้งค่า (คลิกเลือกแถบ)</span>
                     <button type="button" class="btn-close-dropdown" onclick="toggleTabsDropdown(false)">✕ ปิด</button>
@@ -1514,15 +1580,15 @@
             const headerArrow = document.getElementById('header-dropdown-arrow');
             if (!menu) return;
 
-            const isHidden = menu.style.display === 'none';
-            const shouldShow = (forceState !== undefined) ? forceState : isHidden;
+            const isOpen = menu.classList.contains('open');
+            const shouldShow = (forceState !== undefined) ? forceState : !isOpen;
 
             if (shouldShow) {
-                menu.style.display = 'block';
+                menu.classList.add('open');
                 if (arrow) arrow.textContent = '▲';
                 if (headerArrow) headerArrow.textContent = '▲';
             } else {
-                menu.style.display = 'none';
+                menu.classList.remove('open');
                 if (arrow) arrow.textContent = '▼';
                 if (headerArrow) headerArrow.textContent = '▼';
             }
