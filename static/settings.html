@@ -3349,12 +3349,28 @@ async function handleLogout() {
             prefs[key] = value;
             try { localStorage.setItem('grad_display_prefs', JSON.stringify(prefs)); } catch (e) {}
             applyDisplayPrefs(prefs);
+            if (key === 'theme') {
+                const useDark = (value === 'dark') || (value === 'auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+                const backendTheme = useDark ? 'default' : 'purple-yellow';
+                try { localStorage.setItem('app_theme', backendTheme); } catch (e) {}
+                fetch('/api/theme', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ theme: backendTheme })
+                }).catch(() => {});
+            }
             showToast('บันทึกการตั้งค่าการแสดงผลแล้ว');
         }
 
         function resetDisplayPrefs() {
             const prefs = { ...DEFAULT_DISPLAY_PREFS };
             try { localStorage.setItem('grad_display_prefs', JSON.stringify(prefs)); } catch (e) {}
+            try { localStorage.setItem('app_theme', 'purple-yellow'); } catch (e) {}
+            fetch('/api/theme', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ theme: 'purple-yellow' })
+            }).catch(() => {});
             applyDisplayPrefs(prefs);
             showToast('คืนค่าการแสดงผลเริ่มต้นเรียบร้อยแล้ว');
         }
