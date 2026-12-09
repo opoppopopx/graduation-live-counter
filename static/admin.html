@@ -2553,15 +2553,6 @@
         async function togglePause() {
             const res = await fetch('/api/pause', { method: 'POST' });
             const data = await res.json();
-            if (!data.is_paused) {
-                try {
-                    await fetch('/api/mode', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ mode: 'auto' })
-                    });
-                } catch(e) {}
-            }
             const btn = document.getElementById('btn-pause');
             if (btn) {
                 if (data.is_paused) {

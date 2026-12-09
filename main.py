@@ -602,10 +602,24 @@ async def reset_counter():
 class ModeConfig(BaseModel):
     mode: str = "auto"  # "auto" | "manual"
 
+def _reset_detector_for_resume():
+    """ล้างสถานะค้างใน AI detector ตอนกดเริ่มนับต่อ เพื่อกันการนับซ้ำ/ลั่นจากความเคลื่อนไหวช่วงพัก"""
+    pose_detector.state = "IDLE"
+    pose_detector._hand_confirm_frames = 0
+    pose_detector._hand_absent_frames = 0
+    pose_detector._arm_up_frames = 0
+    pose_detector._arm_down_frames = 0
+    pose_detector._prev_gray_hand = None
+    pose_detector._prev_gray_person = None
+    pose_detector._prev_gray_exclude = None
+    pose_detector._prev_global_gray = None
+
 @app.post("/api/mode")
 async def set_counting_mode(config: ModeConfig):
     mode = config.mode if config.mode in ("auto", "manual") else "auto"
     analytics.set_counting_mode(mode)
+    if mode == "auto":
+        _reset_detector_for_resume()
     await broadcast_stats()
     return {"status": "ok", "mode": analytics.counting_mode, "is_paused": analytics.is_paused}
 
@@ -618,6 +632,7 @@ async def toggle_pause():
     paused = analytics.toggle_pause()
     if not paused:
         analytics.set_counting_mode("auto")
+        _reset_detector_for_resume()
     await broadcast_stats()
     return {"status": "ok", "is_paused": analytics.is_paused, "mode": analytics.counting_mode}
 
