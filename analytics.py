@@ -76,6 +76,8 @@ class GraduationAnalytics:
         # Pause & intermission tracking
         self.total_pause_time_sec = 0.0
         self.intermission_count = 0
+        self.pause_started_at: Optional[float] = None
+        self.accumulated_manual_pause_sec: float = 0.0
         self.break_taken: bool = False             # บ่งชี้ว่าประธานสั่งพักแถวแล้วหรือยัง (ล็อกจุดพัก)
         self.auto_deduct_excess: bool = True       # หักลดยอดช่วงหลัง/รอบหลังให้อัตโนมัติเมื่อรับเกินเป้า
 
@@ -116,6 +118,12 @@ class GraduationAnalytics:
                 self.break_taken = bool(state["break_taken"])
             if "is_paused" in state:
                 self.is_paused = bool(state["is_paused"])
+            if "pause_started_at" in state:
+                self.pause_started_at = state["pause_started_at"]
+            elif self.is_paused:
+                self.pause_started_at = time.time()
+            if "accumulated_manual_pause_sec" in state:
+                self.accumulated_manual_pause_sec = float(state["accumulated_manual_pause_sec"])
             if "counting_mode" in state:
                 self.counting_mode = state["counting_mode"]
             if "total_pause_time_sec" in state:
@@ -182,6 +190,8 @@ class GraduationAnalytics:
                 "last_confer_timestamp": self.last_confer_timestamp,
                 "break_taken": self.break_taken,
                 "is_paused": self.is_paused,
+                "pause_started_at": getattr(self, "pause_started_at", None),
+                "accumulated_manual_pause_sec": getattr(self, "accumulated_manual_pause_sec", 0.0),
                 "counting_mode": self.counting_mode,
                 "total_pause_time_sec": self.total_pause_time_sec,
                 "intermission_count": self.intermission_count,
@@ -415,7 +425,9 @@ class GraduationAnalytics:
             "session_events": list(self.session_events),
             "recent_events": list(self.recent_events),
             "total_pause_time_sec": self.total_pause_time_sec,
-            "intermission_count": self.intermission_count
+            "intermission_count": self.intermission_count,
+            "pause_started_at": getattr(self, "pause_started_at", None),
+            "accumulated_manual_pause_sec": getattr(self, "accumulated_manual_pause_sec", 0.0)
         }
         self.last_switched_from = prev_key
 
@@ -446,6 +458,8 @@ class GraduationAnalytics:
             self.recent_events = list(saved.get("recent_events", []))
             self.total_pause_time_sec = saved.get("total_pause_time_sec", 0.0)
             self.intermission_count = saved.get("intermission_count", 0)
+            self.pause_started_at = saved.get("pause_started_at", None)
+            self.accumulated_manual_pause_sec = saved.get("accumulated_manual_pause_sec", 0.0)
         else:
             self.current_count = 0
             self.break_taken = False
@@ -524,7 +538,7 @@ class GraduationAnalytics:
 
         for b in boundaries:
             if prev_count < b <= self.current_count:
-                self.is_paused = True
+                self._enter_pause()
                 break
 
     def record_graduate(self) -> Dict:
@@ -849,26 +863,52 @@ class GraduationAnalytics:
         self.recent_events.clear()
         self.session_events.clear()
         self.is_paused = False
+        self.pause_started_at = None
+        self.accumulated_manual_pause_sec = 0.0
         self.counting_mode = 'auto'  # 'auto' | 'manual'
         self.manual_pace_sec = None
         self.total_pause_time_sec = 0.0
         self.intermission_count = 0
         self._save_runtime_state()
 
+    def _enter_pause(self):
+        """เข้าสู่สถานะหยุดพัก พร้อมแช่แข็งตัวจับเวลา elapsed_time"""
+        if not self.is_paused:
+            self.is_paused = True
+        if getattr(self, "pause_started_at", None) is None:
+            self.pause_started_at = time.time()
+
+    def _exit_pause(self):
+        """ออกจากสถานะหยุดพัก และสะสมเวลาที่หยุดพักไว้ไม่ให้นับรวมในเวลาที่ใช้จริง"""
+        if getattr(self, "pause_started_at", None) is not None:
+            self.accumulated_manual_pause_sec = getattr(self, "accumulated_manual_pause_sec", 0.0) + max(0.0, time.time() - self.pause_started_at)
+            self.pause_started_at = None
+        self.is_paused = False
+
+    def _get_active_elapsed_sec(self, now: Optional[float] = None) -> int:
+        """คำนวณเวลาที่ใช้จริง (วินาที) โดยหักช่วงเวลาที่กดหยุดพักออก"""
+        cur_now = now if now is not None else time.time()
+        paused_sec = getattr(self, "accumulated_manual_pause_sec", 0.0)
+        if self.is_paused and getattr(self, "pause_started_at", None) is not None:
+            paused_sec += max(0.0, cur_now - self.pause_started_at)
+        return max(0, int((cur_now - self.start_timestamp) - paused_sec))
+
     def set_counting_mode(self, mode: str) -> Dict:
         """สลับโหมดการนับ: 'auto' (ระบบอัตโนมัติ AI) หรือ 'manual' (ระบบนับด้วยมือ)"""
         if mode in ("auto", "manual"):
             self.counting_mode = mode
             if mode == "manual":
-                self.is_paused = True  # หยุดระบบนับอัตโนมัติทันที
+                self._enter_pause()  # หยุดระบบนับอัตโนมัติทันที
             else:
-                self.is_paused = False # กลับมาเปิดระบบอัตโนมัติ
+                self._exit_pause()   # กลับมาเปิดระบบอัตโนมัติ
         self._save_runtime_state()
         return self.get_summary()
 
     def toggle_pause(self) -> bool:
-        self.is_paused = not self.is_paused
         if not self.is_paused:
+            self._enter_pause()
+        else:
+            self._exit_pause()
             self.counting_mode = "auto"
         self._save_runtime_state()
         return self.is_paused
@@ -1017,7 +1057,7 @@ class GraduationAnalytics:
                 pass
 
         # Elapsed time
-        elapsed_sec = int(now - self.start_timestamp)
+        elapsed_sec = self._get_active_elapsed_sec(now)
         elapsed_formatted = str(timedelta(seconds=elapsed_sec))
 
         # Real-time Break Batches (คำนวณยอดช่วงก่อนพัก และ หลังพัก แบบเรียลไทม์)
@@ -1232,7 +1272,7 @@ class GraduationAnalytics:
         สถิติเวลาทั้งหมด, เวลาที่รับจริง, เวลาหยุดพัก, ความเร็วเฉลี่ย, สัดส่วนความเร็ว, ประวัติทุกคน
         """
         now = time.time()
-        elapsed_sec = max(1, int(now - self.start_timestamp))
+        elapsed_sec = max(1, self._get_active_elapsed_sec(now))
         elapsed_str = str(timedelta(seconds=elapsed_sec))
 
         steady_pace, _, _ = self._calculate_robust_cadence()
