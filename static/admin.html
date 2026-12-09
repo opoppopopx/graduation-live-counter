@@ -1607,17 +1607,6 @@
         </div>
     </header>
 
-    <!-- Disaster Recovery Banner (Shows only if server restarted at 0 but browser has cookies from today) -->
-    <div id="disaster-recovery-banner" style="display: none; background: #FEF3C7; border: 2px solid #F59E0B; border-radius: 12px; padding: 12px 18px; margin: 0 18px 18px; justify-content: space-between; align-items: center; gap: 12px; box-shadow: 0 4px 14px rgba(245, 158, 11, 0.25);">
-        <div style="display: flex; align-items: center; gap: 10px; color: #92400E; font-weight: 800; font-size: 14px;">
-            <span>ตรวจพบคุกกี้สำรองในเครื่องนี้: ยอดนับ <b id="disaster-cached-count" style="color: #B45309; font-size: 18px;">0</b> คน (ก่อนเครื่องดับ/ไฟดับ) ต้องการกู้คืนยอดนี้หรือไม่?</span>
-        </div>
-        <div style="display: flex; gap: 8px;">
-            <button onclick="restoreDisasterBackup()" style="background: #10B981; color: white; border: none; font-weight: 900; font-size: 14px; padding: 8px 16px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; gap: 6px;">กู้คืนยอดนี้ทันที</button>
-            <button onclick="dismissDisasterBanner()" style="background: rgba(0,0,0,0.1); color: #78350F; border: none; font-weight: 700; font-size: 13px; padding: 8px 12px; border-radius: 8px; cursor: pointer;">✕ ละเว้น</button>
-        </div>
-    </div>
-
     <div class="dashboard-grid">
         <!-- Left: Live Video Monitor & AI Calibration -->
         <div class="card">
@@ -2429,22 +2418,36 @@
         }
 
         function updateRoiPreview() {
-            const xmin = document.getElementById('s_xmin').value;
-            const xmax = document.getElementById('s_xmax').value;
-            const ymin = document.getElementById('s_ymin').value;
-            const ymax = document.getElementById('s_ymax').value;
+            const sXmin = document.getElementById('s_xmin');
+            const sXmax = document.getElementById('s_xmax');
+            const sYmin = document.getElementById('s_ymin');
+            const sYmax = document.getElementById('s_ymax');
+            if (!sXmin || !sXmax || !sYmin || !sYmax) return;
+            const xmin = sXmin.value;
+            const xmax = sXmax.value;
+            const ymin = sYmin.value;
+            const ymax = sYmax.value;
 
-            document.getElementById('v_xmin').textContent = `${xmin}%`;
-            document.getElementById('v_xmax').textContent = `${xmax}%`;
-            document.getElementById('v_ymin').textContent = `${ymin}%`;
-            document.getElementById('v_ymax').textContent = `${ymax}%`;
+            const vXmin = document.getElementById('v_xmin');
+            const vXmax = document.getElementById('v_xmax');
+            const vYmin = document.getElementById('v_ymin');
+            const vYmax = document.getElementById('v_ymax');
+            if (vXmin) vXmin.textContent = `${xmin}%`;
+            if (vXmax) vXmax.textContent = `${xmax}%`;
+            if (vYmin) vYmin.textContent = `${ymin}%`;
+            if (vYmax) vYmax.textContent = `${ymax}%`;
         }
 
         async function saveRoi() {
-            const xmin = parseFloat(document.getElementById('s_xmin').value) / 100.0;
-            const xmax = parseFloat(document.getElementById('s_xmax').value) / 100.0;
-            const ymin = parseFloat(document.getElementById('s_ymin').value) / 100.0;
-            const ymax = parseFloat(document.getElementById('s_ymax').value) / 100.0;
+            const sXmin = document.getElementById('s_xmin');
+            const sXmax = document.getElementById('s_xmax');
+            const sYmin = document.getElementById('s_ymin');
+            const sYmax = document.getElementById('s_ymax');
+            if (!sXmin || !sXmax || !sYmin || !sYmax) return;
+            const xmin = parseFloat(sXmin.value) / 100.0;
+            const xmax = parseFloat(sXmax.value) / 100.0;
+            const ymin = parseFloat(sYmin.value) / 100.0;
+            const ymax = parseFloat(sYmax.value) / 100.0;
 
             const res = await fetch('/api/roi', {
                 method: 'POST',
@@ -2728,7 +2731,9 @@
         }
 
         async function applyCustomPace() {
-            const val = parseFloat(document.getElementById('pace-input').value);
+            const paceEl = document.getElementById('pace-input');
+            if (!paceEl) return;
+            const val = parseFloat(paceEl.value);
             if (!isNaN(val) && val >= 0.5 && val <= 60) {
                 await fetch('/api/set_pace', {
                     method: 'POST',
@@ -3041,7 +3046,8 @@
 
         // Schedule Adherence Controls
         async function applyPlannedFinish() {
-            const timeVal = document.getElementById('planned-finish-input').value;
+            const planInp = document.getElementById('planned-finish-input');
+            const timeVal = planInp ? planInp.value : '';
             if (!timeVal) {
                 showToast("กรุณาระบุเวลาเป้าหมาย เช่น 11:50 หรือ 12:30");
                 return;
@@ -3065,11 +3071,18 @@
         }
 
         async function clearPlannedFinish() {
-            document.getElementById('planned-finish-input').value = '';
-            document.getElementById('schedule-drift-badge').textContent = 'ยังไม่ระบุแผน';
-            document.getElementById('schedule-drift-badge').style.color = '#94A3B8';
-            document.getElementById('schedule-hint-text').textContent = 'ระบุเวลาที่พิธีต้องเสร็จสิ้น เช่น 12:00 หรือ 16:30 เพื่อดูว่าช้าหรือเร็วกว่าแผนกี่นาที';
-            document.getElementById('schedule-hint-text').style.color = 'var(--text-muted)';
+            const planInp = document.getElementById('planned-finish-input');
+            if (planInp) planInp.value = '';
+            const driftBadge = document.getElementById('schedule-drift-badge');
+            if (driftBadge) {
+                driftBadge.textContent = 'ยังไม่ระบุแผน';
+                driftBadge.style.color = '#94A3B8';
+            }
+            const hintEl = document.getElementById('schedule-hint-text');
+            if (hintEl) {
+                hintEl.textContent = 'ระบุเวลาที่พิธีต้องเสร็จสิ้น เช่น 12:00 หรือ 16:30 เพื่อดูว่าช้าหรือเร็วกว่าแผนกี่นาที';
+                hintEl.style.color = 'var(--text-muted)';
+            }
 
             if (activeSessionKey === 'morning') {
                 const mFin = document.getElementById('m-finish');
@@ -3368,8 +3381,11 @@
         }
 
         function calculateSplitPreview() {
-            const total = parseInt(document.getElementById('split-day-total').value) || 0;
-            const morning = parseInt(document.getElementById('split-morning-val').value) || 0;
+            const totalEl = document.getElementById('split-day-total');
+            const morningEl = document.getElementById('split-morning-val');
+            if (!totalEl || !morningEl) return;
+            const total = parseInt(totalEl.value) || 0;
+            const morning = parseInt(morningEl.value) || 0;
             const afternoon = Math.max(0, total - morning);
             const el = document.getElementById('split-afternoon-val');
             if (el) {
@@ -3383,8 +3399,11 @@
 
         function onMorningTargetChange() {
             autoCalcBatchPostBreak('m');
-            const mVal = parseInt(document.getElementById('m-target').value) || 0;
-            const aVal = parseInt(document.getElementById('a-target').value) || 0;
+            const mEl = document.getElementById('m-target');
+            const aEl = document.getElementById('a-target');
+            if (!mEl || !aEl) return;
+            const mVal = parseInt(mEl.value) || 0;
+            const aVal = parseInt(aEl.value) || 0;
 
             const lblM = document.getElementById('lbl-m-target');
             if (lblM) lblM.textContent = mVal.toLocaleString();
@@ -3412,8 +3431,11 @@
 
         function onAfternoonTargetChange() {
             autoCalcBatchPostBreak('a');
-            const mVal = parseInt(document.getElementById('m-target').value) || 0;
-            const aVal = parseInt(document.getElementById('a-target').value) || 0;
+            const mEl = document.getElementById('m-target');
+            const aEl = document.getElementById('a-target');
+            if (!mEl || !aEl) return;
+            const mVal = parseInt(mEl.value) || 0;
+            const aVal = parseInt(aEl.value) || 0;
 
             const lblA = document.getElementById('lbl-a-target');
             if (lblA) lblA.textContent = aVal.toLocaleString();
@@ -3438,8 +3460,11 @@
         }
 
         async function applyDaySplit() {
-            const dayTotal = parseInt(document.getElementById('split-day-total').value) || 0;
-            const morningTarget = parseInt(document.getElementById('split-morning-val').value) || 0;
+            const totalEl = document.getElementById('split-day-total');
+            const morningEl = document.getElementById('split-morning-val');
+            if (!totalEl || !morningEl) return;
+            const dayTotal = parseInt(totalEl.value) || 0;
+            const morningTarget = parseInt(morningEl.value) || 0;
             if (dayTotal <= 0 || morningTarget <= 0 || morningTarget > dayTotal) {
                 alert("กรุณากรอกยอดรวมทั้งวัน และยอดรอบเช้าให้ถูกต้อง (ยอดเช้าต้องน้อยกว่ายอดรวม)");
                 return;
@@ -3458,12 +3483,12 @@
                     if (res.ok) {
                         const data = await res.json();
                         showToast(`แบ่งยอดสำเร็จ: เช้า ${data.morning_target} คน / บ่าย ${data.afternoon_target} คน เรียบร้อย!`);
-                        document.getElementById('m-target').value = data.morning_target;
-                        document.getElementById('m-pre-break').value = data.morning_pre;
-                        document.getElementById('m-post-break').value = data.morning_post;
-                        document.getElementById('a-target').value = data.afternoon_target;
-                        document.getElementById('a-pre-break').value = data.afternoon_pre;
-                        document.getElementById('a-post-break').value = data.afternoon_post;
+                        const mTarEl = document.getElementById('m-target'); if (mTarEl) mTarEl.value = data.morning_target;
+                        const mPreEl = document.getElementById('m-pre-break'); if (mPreEl) mPreEl.value = data.morning_pre;
+                        const mPostEl = document.getElementById('m-post-break'); if (mPostEl) mPostEl.value = data.morning_post;
+                        const aTarEl = document.getElementById('a-target'); if (aTarEl) aTarEl.value = data.afternoon_target;
+                        const aPreEl = document.getElementById('a-pre-break'); if (aPreEl) aPreEl.value = data.afternoon_pre;
+                        const aPostEl = document.getElementById('a-post-break'); if (aPostEl) aPostEl.value = data.afternoon_post;
 
                         const lblM = document.getElementById('lbl-m-target');
                         if (lblM) lblM.textContent = Number(data.morning_target).toLocaleString();
@@ -3516,16 +3541,24 @@
         function autoSaveSessionField(prefix) {
             clearTimeout(autoSaveFieldTimers[prefix]);
             autoSaveFieldTimers[prefix] = setTimeout(async () => {
+                const titleEl = document.getElementById(`${prefix}-title`);
+                const startEl = document.getElementById(`${prefix}-start`);
+                const finishEl = document.getElementById(`${prefix}-finish`);
+                const targetEl = document.getElementById(`${prefix}-target`);
+                const preEl = document.getElementById(`${prefix}-pre-break`);
+                const postEl = document.getElementById(`${prefix}-post-break`);
+                if (!titleEl || !startEl || !finishEl || !targetEl || !preEl || !postEl) return;
+
                 if (prefix === 'm') {
                     onMorningTargetChange();
-                    const finVal = document.getElementById('m-finish').value;
+                    const finVal = finishEl.value;
                     if (activeSessionKey === 'morning' && finVal) {
                         const planInp = document.getElementById('planned-finish-input');
                         if (planInp && document.activeElement !== planInp) planInp.value = finVal;
                     }
                 } else {
                     onAfternoonTargetChange();
-                    const finVal = document.getElementById('a-finish').value;
+                    const finVal = finishEl.value;
                     if (activeSessionKey === 'afternoon' && finVal) {
                         const planInp = document.getElementById('planned-finish-input');
                         if (planInp && document.activeElement !== planInp) planInp.value = finVal;
@@ -3534,13 +3567,13 @@
 
                 const sData = {
                     session_key: prefix === 'm' ? 'morning' : 'afternoon',
-                    title: document.getElementById(`${prefix}-title`).value,
+                    title: titleEl.value,
                     session_label: prefix === 'm' ? 'รอบเช้า' : 'รอบบ่าย',
-                    start_time: document.getElementById(`${prefix}-start`).value,
-                    finish_time: document.getElementById(`${prefix}-finish`).value,
-                    total_target: parseInt(document.getElementById(`${prefix}-target`).value) || 1000,
-                    pre_break_range: document.getElementById(`${prefix}-pre-break`).value,
-                    post_break_range: document.getElementById(`${prefix}-post-break`).value,
+                    start_time: startEl.value,
+                    finish_time: finishEl.value,
+                    total_target: parseInt(targetEl.value) || 1000,
+                    pre_break_range: preEl.value,
+                    post_break_range: postEl.value,
                     universities: prefix === 'm' ? morningUniversities : afternoonUniversities
                 };
 
@@ -3557,15 +3590,30 @@
         }
 
         async function saveAllSessions() {
+            const mTitle = document.getElementById('m-title');
+            const mStart = document.getElementById('m-start');
+            const mFinish = document.getElementById('m-finish');
+            const mTarget = document.getElementById('m-target');
+            const mPre = document.getElementById('m-pre-break');
+            const mPost = document.getElementById('m-post-break');
+            const aTitle = document.getElementById('a-title');
+            const aStart = document.getElementById('a-start');
+            const aFinish = document.getElementById('a-finish');
+            const aTarget = document.getElementById('a-target');
+            const aPre = document.getElementById('a-pre-break');
+            const aPost = document.getElementById('a-post-break');
+            if (!mTitle || !mStart || !mFinish || !mTarget || !mPre || !mPost ||
+                !aTitle || !aStart || !aFinish || !aTarget || !aPre || !aPost) return;
+
             const mData = {
                 session_key: 'morning',
-                title: document.getElementById('m-title').value,
+                title: mTitle.value,
                 session_label: 'รอบเช้า',
-                start_time: document.getElementById('m-start').value,
-                finish_time: document.getElementById('m-finish').value,
-                total_target: parseInt(document.getElementById('m-target').value) || 1383,
-                pre_break_range: document.getElementById('m-pre-break').value,
-                post_break_range: document.getElementById('m-post-break').value,
+                start_time: mStart.value,
+                finish_time: mFinish.value,
+                total_target: parseInt(mTarget.value) || 1383,
+                pre_break_range: mPre.value,
+                post_break_range: mPost.value,
                 universities: morningUniversities
             };
             await fetch('/api/sessions/update', {
@@ -3576,13 +3624,13 @@
 
             const aData = {
                 session_key: 'afternoon',
-                title: document.getElementById('a-title').value,
+                title: aTitle.value,
                 session_label: 'รอบบ่าย',
-                start_time: document.getElementById('a-start').value,
-                finish_time: document.getElementById('a-finish').value,
-                total_target: parseInt(document.getElementById('a-target').value) || 1520,
-                pre_break_range: document.getElementById('a-pre-break').value,
-                post_break_range: document.getElementById('a-post-break').value,
+                start_time: aStart.value,
+                finish_time: aFinish.value,
+                total_target: parseInt(aTarget.value) || 1520,
+                pre_break_range: aPre.value,
+                post_break_range: aPost.value,
                 universities: afternoonUniversities
             };
             await fetch('/api/sessions/update', {
@@ -4587,15 +4635,19 @@
         }
 
         async function onTuningChange() {
-            const sensitivity = parseFloat(document.getElementById('s_sensitivity').value);
-            const cooldown = parseFloat(document.getElementById('s_cooldown').value);
+            const sensEl = document.getElementById('s_sensitivity');
+            const cdEl = document.getElementById('s_cooldown');
+            const sensitivity = sensEl ? parseFloat(sensEl.value) : 2.0;
+            const cooldown = cdEl ? parseFloat(cdEl.value) : 1.0;
 
             let sensLabel = `${sensitivity.toFixed(1)}x`;
             if (sensitivity >= 3.0) sensLabel += " (สูงสุด)";
             else if (sensitivity >= 2.0) sensLabel += " (ไวสูง)";
             else sensLabel += " (ปกติ)";
-            document.getElementById('v_sensitivity').textContent = sensLabel;
-            document.getElementById('v_cooldown').textContent = `${cooldown.toFixed(2)} วินาที`;
+            const vSens = document.getElementById('v_sensitivity');
+            if (vSens) vSens.textContent = sensLabel;
+            const vCd = document.getElementById('v_cooldown');
+            if (vCd) vCd.textContent = `${cooldown.toFixed(2)} วินาที`;
 
             try {
                 await fetch('/api/tuning', {

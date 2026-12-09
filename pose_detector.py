@@ -78,22 +78,25 @@ class GraduationPoseDetector:
     # ── ROI setters ──────────────────────────────────────────────────────
 
     def set_roi_person(self, x_min, y_min, x_max, y_max):
-        self.roi_person["x_min"] = max(0.0, min(1.0, float(x_min)))
-        self.roi_person["y_min"] = max(0.0, min(1.0, float(y_min)))
-        self.roi_person["x_max"] = max(self.roi_person["x_min"] + 0.05, min(1.0, float(x_max)))
-        self.roi_person["y_max"] = max(self.roi_person["y_min"] + 0.05, min(1.0, float(y_max)))
+        xn = max(0.0, min(0.95, float(x_min)))
+        yn = max(0.0, min(0.95, float(y_min)))
+        xx = min(1.0, max(xn + 0.05, float(x_max)))
+        yx = min(1.0, max(yn + 0.05, float(y_max)))
+        self.roi_person = {"x_min": xn, "y_min": yn, "x_max": xx, "y_max": yx}
 
     def set_roi_hand(self, x_min, y_min, x_max, y_max):
-        self.roi_hand["x_min"] = max(0.0, min(1.0, float(x_min)))
-        self.roi_hand["y_min"] = max(0.0, min(1.0, float(y_min)))
-        self.roi_hand["x_max"] = max(self.roi_hand["x_min"] + 0.05, min(1.0, float(x_max)))
-        self.roi_hand["y_max"] = max(self.roi_hand["y_min"] + 0.05, min(1.0, float(y_max)))
+        xn = max(0.0, min(0.95, float(x_min)))
+        yn = max(0.0, min(0.95, float(y_min)))
+        xx = min(1.0, max(xn + 0.05, float(x_max)))
+        yx = min(1.0, max(yn + 0.05, float(y_max)))
+        self.roi_hand = {"x_min": xn, "y_min": yn, "x_max": xx, "y_max": yx}
 
     def set_roi_exclude(self, x_min, y_min, x_max, y_max):
-        self.roi_exclude["x_min"] = max(0.0, min(1.0, float(x_min)))
-        self.roi_exclude["y_min"] = max(0.0, min(1.0, float(y_min)))
-        self.roi_exclude["x_max"] = max(self.roi_exclude["x_min"] + 0.05, min(1.0, float(x_max)))
-        self.roi_exclude["y_max"] = max(self.roi_exclude["y_min"] + 0.05, min(1.0, float(y_max)))
+        xn = max(0.0, min(0.95, float(x_min)))
+        yn = max(0.0, min(0.95, float(y_min)))
+        xx = min(1.0, max(xn + 0.05, float(x_max)))
+        yx = min(1.0, max(yn + 0.05, float(y_max)))
+        self.roi_exclude = {"x_min": xn, "y_min": yn, "x_max": xx, "y_max": yx}
 
     def set_tuning(self, sensitivity: float = None, cooldown: float = None, mode: str = None):
         if sensitivity is not None:
@@ -121,23 +124,27 @@ class GraduationPoseDetector:
         Returns (mog_ratio, diff_ratio, best_contour, x1, y1, x2, y2, centroid_y_ratio)
         mask_roi: if given, pixels in that region are EXCLUDED (set to 0) in fg mask.
         """
+        roi = dict(roi)
+        mask_roi = dict(mask_roi) if mask_roi else None
         h, w = frame.shape[:2]
-        x1 = max(0, int(roi["x_min"] * w));  y1 = max(0, int(roi["y_min"] * h))
-        x2 = max(0, int(roi["x_max"] * w));  y2 = max(0, int(roi["y_max"] * h))
+        x1 = min(w, max(0, int(roi["x_min"] * w)));  y1 = min(h, max(0, int(roi["y_min"] * h)))
+        x2 = min(w, max(0, int(roi["x_max"] * w)));  y2 = min(h, max(0, int(roi["y_max"] * h)))
+        if x2 <= x1 or y2 <= y1:
+            return 0.0, 0.0, None, x1, y1, x2, y2, None
         crop = frame[y1:y2, x1:x2]
         if crop.size == 0:
             return 0.0, 0.0, None, x1, y1, x2, y2, None
 
         mask = None
         if mask_roi and getattr(self, "exclude_enabled", True):
-            ex1 = max(0, int(mask_roi["x_min"] * w))
-            ey1 = max(0, int(mask_roi["y_min"] * h))
-            ex2 = max(0, int(mask_roi["x_max"] * w))
-            ey2 = max(0, int(mask_roi["y_max"] * h))
+            ex1 = min(w, max(0, int(mask_roi["x_min"] * w)))
+            ey1 = min(h, max(0, int(mask_roi["y_min"] * h)))
+            ex2 = min(w, max(0, int(mask_roi["x_max"] * w)))
+            ey2 = min(h, max(0, int(mask_roi["y_max"] * h)))
             ix1 = max(x1, ex1); iy1 = max(y1, ey1)
             ix2 = min(x2, ex2); iy2 = min(y2, ey2)
             if ix1 < ix2 and iy1 < iy2:
-                mask = np.ones((y2 - y1, x2 - x1), dtype=np.uint8) * 255
+                mask = np.ones((crop.shape[0], crop.shape[1]), dtype=np.uint8) * 255
                 mask[iy1 - y1 : iy2 - y1, ix1 - x1 : ix2 - x1] = 0
 
         gray = cv2.cvtColor(crop, cv2.COLOR_BGR2GRAY)
