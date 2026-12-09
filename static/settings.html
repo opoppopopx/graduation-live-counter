@@ -364,6 +364,313 @@
             font-weight: 600;
         }
 
+        /* ========================================== */
+        /* DISPLAY & SYSTEM SETTINGS SUB-LAYOUT       */
+        /* ========================================== */
+        body.sidebar-pinned-open {
+            padding-left: 324px !important;
+        }
+        body.sidebar-push-on-hover.sidebar-hovering {
+            padding-left: 324px !important;
+        }
+        body.sidebar-no-anim,
+        body.sidebar-no-anim .tabs-dropdown-menu,
+        body.sidebar-no-anim .tabs-dropdown-menu * {
+            transition: none !important;
+        }
+        body {
+            transition: padding-left 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Dark Theme Support for Settings */
+        body.sys-theme-dark {
+            background-color: #110B16 !important;
+            color: #F1F5F9 !important;
+        }
+        body.sys-theme-dark .top-header,
+        body.sys-theme-dark .settings-card,
+        body.sys-theme-dark .display-subnav-card,
+        body.sys-theme-dark .display-main-card {
+            background: #1D1426 !important;
+            border-color: rgba(168, 85, 247, 0.28) !important;
+            color: #F1F5F9 !important;
+        }
+        body.sys-theme-dark .card-title,
+        body.sys-theme-dark h1,
+        body.sys-theme-dark h2,
+        body.sys-theme-dark h3,
+        body.sys-theme-dark .disp-row-title {
+            color: #F3E8FF !important;
+        }
+        body.sys-theme-dark p,
+        body.sys-theme-dark .disp-row-desc,
+        body.sys-theme-dark label {
+            color: #CBD5E1 !important;
+        }
+        body.sys-theme-dark .input-field,
+        body.sys-theme-dark .disp-seg-group,
+        body.sys-theme-dark .disp-subnav-btn {
+            background: #2A1D38 !important;
+            color: #F8FAFC !important;
+            border-color: rgba(168, 85, 247, 0.3) !important;
+        }
+        body.sys-theme-dark .disp-seg-btn {
+            color: #CBD5E1 !important;
+        }
+        body.sys-theme-dark .disp-seg-btn.active {
+            background: #4C1D95 !important;
+            color: #FFFFFF !important;
+        }
+        body.sys-theme-dark .disp-reset-btn {
+            background: #2A1D38 !important;
+            color: #E2E8F0 !important;
+            border-color: rgba(168, 85, 247, 0.35) !important;
+        }
+
+        .display-layout-grid {
+            display: grid;
+            grid-template-columns: 240px 1fr;
+            gap: 20px;
+            align-items: start;
+        }
+        @media (max-width: 820px) {
+            .display-layout-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .display-subnav-card {
+            background: #FFFFFF;
+            border: 1.5px solid rgba(142, 56, 144, 0.16);
+            border-radius: 16px;
+            padding: 12px;
+            box-shadow: 0 4px 16px rgba(142, 56, 144, 0.06);
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .disp-subnav-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 11px 14px;
+            border-radius: 10px;
+            border: 1.5px solid transparent;
+            background: transparent;
+            color: #4B5563;
+            font-size: 14.5px;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.15s ease;
+            font-family: 'Sarabun', 'Outfit', sans-serif;
+        }
+        .disp-subnav-btn:hover {
+            background: #FAF4FA;
+            color: #5B185D;
+        }
+        .disp-subnav-btn.active {
+            background: #F5EBFB;
+            color: #6E2271;
+            border-color: rgba(142, 56, 144, 0.22);
+            font-weight: 800;
+        }
+        .disp-subnav-btn.danger {
+            color: #DC2626;
+        }
+        .disp-subnav-btn.danger:hover,
+        .disp-subnav-btn.danger.active {
+            background: #FEF2F2;
+            border-color: #FECACA;
+            color: #B91C1C;
+        }
+
+        .display-main-card {
+            background: #FFFFFF;
+            border: 1.5px solid rgba(142, 56, 144, 0.16);
+            border-radius: 16px;
+            padding: 26px 30px;
+            box-shadow: 0 4px 16px rgba(142, 56, 144, 0.06);
+        }
+
+        .disp-section-head {
+            padding-bottom: 16px;
+            border-bottom: 1px solid rgba(142, 56, 144, 0.12);
+            margin-bottom: 20px;
+        }
+        .disp-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            padding: 18px 0;
+            border-bottom: 1px solid rgba(142, 56, 144, 0.10);
+            flex-wrap: wrap;
+        }
+        .disp-row:last-of-type {
+            border-bottom: none;
+        }
+        .disp-row-info {
+            flex: 1;
+            min-width: 220px;
+        }
+        .disp-row-title {
+            font-size: 15.5px;
+            font-weight: 800;
+            color: #1E293B;
+        }
+        .disp-row-desc {
+            font-size: 13px;
+            color: #64748B;
+            margin-top: 3px;
+            font-weight: 600;
+        }
+
+        .disp-thumb-group {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .disp-thumb-card {
+            position: relative;
+            width: 108px;
+            padding: 8px;
+            border-radius: 12px;
+            border: 2px solid #E2E8F0;
+            background: #FFFFFF;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.15s ease;
+        }
+        .disp-thumb-card:hover {
+            border-color: #A855F7;
+        }
+        .disp-thumb-card.active {
+            border-color: #5B185D;
+            box-shadow: 0 4px 12px rgba(91, 24, 93, 0.15);
+        }
+        .disp-thumb-check {
+            position: absolute;
+            top: -7px;
+            right: -7px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #5B185D;
+            color: #FFFFFF;
+            font-size: 11px;
+            font-weight: 900;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+        .disp-thumb-card.active .disp-thumb-check {
+            display: flex;
+        }
+        .disp-thumb-preview {
+            height: 50px;
+            border-radius: 7px;
+            overflow: hidden;
+            border: 1px solid rgba(0,0,0,0.1);
+            display: flex;
+            margin-bottom: 6px;
+        }
+        .disp-thumb-label {
+            font-size: 12.5px;
+            font-weight: 800;
+            color: #334155;
+            line-height: 1.25;
+        }
+
+        .disp-seg-group {
+            display: inline-flex;
+            background: #F1F5F9;
+            padding: 4px;
+            border-radius: 10px;
+            border: 1px solid #E2E8F0;
+            gap: 4px;
+        }
+        .disp-seg-btn {
+            padding: 7px 14px;
+            border-radius: 7px;
+            border: none;
+            background: transparent;
+            font-size: 13px;
+            font-weight: 700;
+            color: #64748B;
+            cursor: pointer;
+            transition: all 0.15s;
+            font-family: 'Sarabun', 'Outfit', sans-serif;
+        }
+        .disp-seg-btn.active {
+            background: #FFFFFF;
+            color: #5B185D;
+            font-weight: 800;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+        }
+
+        /* Toggle Switch */
+        .disp-switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 28px;
+        }
+        .disp-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        .disp-slider {
+            position: absolute;
+            cursor: pointer;
+            inset: 0;
+            background-color: #CBD5E1;
+            transition: 0.25s;
+            border-radius: 999px;
+        }
+        .disp-slider:before {
+            position: absolute;
+            content: "";
+            height: 22px;
+            width: 22px;
+            left: 3px;
+            bottom: 3px;
+            background-color: #FFFFFF;
+            transition: 0.25s;
+            border-radius: 50%;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        .disp-switch input:checked + .disp-slider {
+            background-color: #5B185D;
+        }
+        .disp-switch input:checked + .disp-slider:before {
+            transform: translateX(22px);
+        }
+
+        .disp-reset-btn {
+            background: #FFFFFF;
+            border: 1.5px solid #CBD5E1;
+            color: #334155;
+            padding: 8px 16px;
+            border-radius: 10px;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.15s;
+            font-family: 'Sarabun', 'Outfit', sans-serif;
+        }
+        .disp-reset-btn:hover {
+            background: #F8FAFC;
+            border-color: #8E3890;
+            color: #5B185D;
+        }
+
         /* Legacy Tab button compat */
         .tab-btn {
             cursor: pointer;
@@ -664,6 +971,16 @@
                         </div>
                         <div class="tab-card-text">
                             <div class="tab-card-title">จัดการบัญชีผู้ดูแล</div>
+                        </div>
+                        <div class="tab-card-badge"></div>
+                    </div>
+
+                    <div class="tab-card-row tab-btn" id="tab-nav-display" onclick="selectSettingsTab('display')">
+                        <div class="tab-card-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                        </div>
+                        <div class="tab-card-text">
+                            <div class="tab-card-title">การแสดงผล &amp; ระบบ</div>
                         </div>
                         <div class="tab-card-badge"></div>
                     </div>
@@ -1294,6 +1611,241 @@
     </div>
 
     <!-- ========================================== -->
+    <!-- TAB 7: DISPLAY & SYSTEM SETTINGS -->
+    <!-- ========================================== -->
+    <div id="tab-content-display" class="tab-content" style="display: none;">
+        <div class="display-layout-grid">
+            <!-- Left Sub-Navigation -->
+            <div class="display-subnav-card">
+                <button type="button" class="disp-subnav-btn active" id="disp-nav-appearance" onclick="switchDisplaySubTab('appearance')">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                    <span>การแสดงผล</span>
+                </button>
+                <button type="button" class="disp-subnav-btn" id="disp-nav-backup" onclick="switchDisplaySubTab('backup')">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>
+                    <span>ข้อมูล &amp; การสำรอง</span>
+                </button>
+                <button type="button" class="disp-subnav-btn" id="disp-nav-org" onclick="switchDisplaySubTab('org')">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                    <span>ข้อมูลหน่วยงาน &amp; ลิงก์</span>
+                </button>
+                <button type="button" class="disp-subnav-btn" id="disp-nav-security" onclick="switchDisplaySubTab('security')">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                    <span>ความปลอดภัย</span>
+                </button>
+                <button type="button" class="disp-subnav-btn" id="disp-nav-about" onclick="switchDisplaySubTab('about')">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                    <span>เกี่ยวกับระบบ</span>
+                </button>
+                <button type="button" class="disp-subnav-btn danger" id="disp-nav-danger" onclick="switchDisplaySubTab('danger')">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                    <span>โซนอันตราย</span>
+                </button>
+            </div>
+
+            <!-- Right Content Panel -->
+            <div class="display-main-card">
+                <!-- 1. Appearance Sub-tab -->
+                <div id="disp-panel-appearance" class="disp-subpanel">
+                    <div class="disp-section-head">
+                        <div style="font-size: 19px; font-weight: 800; color: #1E293B; display: flex; align-items: center; gap: 10px;" class="disp-row-title">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                            <span>การแสดงผล</span>
+                        </div>
+                        <div class="disp-row-desc" style="margin-top: 4px;">ปรับแต่งธีมสี โหมดแถบเมนูด้านซ้าย และความลื่นไหลของการแสดงผลตามความต้องการของคุณ</div>
+                    </div>
+
+                    <!-- Theme Selection -->
+                    <div class="disp-row">
+                        <div class="disp-row-info">
+                            <div class="disp-row-title">ธีมของระบบ</div>
+                            <div class="disp-row-desc">เลือกชุดสีที่สบายตาสำหรับการใช้งานบนอุปกรณ์ของคุณ</div>
+                        </div>
+                        <div class="disp-thumb-group">
+                            <div class="disp-thumb-card active" id="theme-card-light" onclick="setDisplayPref('theme', 'light')">
+                                <div class="disp-thumb-check">✓</div>
+                                <div class="disp-thumb-preview" style="background: #F8FAFC;">
+                                    <div style="width: 24%; background: #4C1D95;"></div>
+                                    <div style="flex: 1; padding: 6px;">
+                                        <div style="height: 6px; width: 70%; background: #CBD5E1; border-radius: 3px; margin-bottom: 4px;"></div>
+                                        <div style="height: 5px; width: 50%; background: #E2E8F0; border-radius: 3px;"></div>
+                                    </div>
+                                </div>
+                                <div class="disp-thumb-label">สว่าง</div>
+                            </div>
+                            <div class="disp-thumb-card" id="theme-card-dark" onclick="setDisplayPref('theme', 'dark')">
+                                <div class="disp-thumb-check">✓</div>
+                                <div class="disp-thumb-preview" style="background: #0F172A;">
+                                    <div style="width: 24%; background: #3B0764;"></div>
+                                    <div style="flex: 1; padding: 6px;">
+                                        <div style="height: 6px; width: 70%; background: #334155; border-radius: 3px; margin-bottom: 4px;"></div>
+                                        <div style="height: 5px; width: 50%; background: #1E293B; border-radius: 3px;"></div>
+                                    </div>
+                                </div>
+                                <div class="disp-thumb-label">มืด</div>
+                            </div>
+                            <div class="disp-thumb-card" id="theme-card-auto" onclick="setDisplayPref('theme', 'auto')">
+                                <div class="disp-thumb-check">✓</div>
+                                <div class="disp-thumb-preview" style="background: linear-gradient(135deg, #F8FAFC 50%, #0F172A 50%);">
+                                    <div style="width: 24%; background: #4C1D95;"></div>
+                                </div>
+                                <div class="disp-thumb-label">ตามอุปกรณ์</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Left Sidebar Mode -->
+                    <div class="disp-row">
+                        <div class="disp-row-info">
+                            <div class="disp-row-title">โหมดเมนูซ้าย</div>
+                            <div class="disp-row-desc">กำหนดให้แถบเมนูด้านซ้ายย่อเป็นไอคอนเพื่อประหยัดพื้นที่ หรือกางเต็มตลอดเวลา</div>
+                        </div>
+                        <div class="disp-thumb-group">
+                            <div class="disp-thumb-card active" id="sidebar-card-collapsed" onclick="setDisplayPref('sidebarMode', 'collapsed')" style="width: 126px;">
+                                <div class="disp-thumb-check">✓</div>
+                                <div class="disp-thumb-preview" style="background: #F8FAFC;">
+                                    <div style="width: 14%; background: #5B185D; display: flex; flex-direction: column; gap: 3px; padding: 5px 3px;">
+                                        <div style="height: 4px; background: #FACC15; border-radius: 2px;"></div>
+                                        <div style="height: 4px; background: rgba(255,255,255,0.4); border-radius: 2px;"></div>
+                                        <div style="height: 4px; background: rgba(255,255,255,0.4); border-radius: 2px;"></div>
+                                    </div>
+                                    <div style="flex: 1; padding: 6px;">
+                                        <div style="height: 6px; width: 80%; background: #E2E8F0; border-radius: 3px; margin-bottom: 4px;"></div>
+                                        <div style="height: 6px; width: 60%; background: #E2E8F0; border-radius: 3px;"></div>
+                                    </div>
+                                </div>
+                                <div class="disp-thumb-label">แถบย่อ (ชี้เพื่อขยาย)</div>
+                            </div>
+                            <div class="disp-thumb-card" id="sidebar-card-expanded" onclick="setDisplayPref('sidebarMode', 'expanded')" style="width: 126px;">
+                                <div class="disp-thumb-check">✓</div>
+                                <div class="disp-thumb-preview" style="background: #F8FAFC;">
+                                    <div style="width: 34%; background: #5B185D; display: flex; flex-direction: column; gap: 3px; padding: 5px 4px;">
+                                        <div style="height: 4px; background: #FACC15; border-radius: 2px;"></div>
+                                        <div style="height: 4px; background: rgba(255,255,255,0.4); border-radius: 2px;"></div>
+                                        <div style="height: 4px; background: rgba(255,255,255,0.4); border-radius: 2px;"></div>
+                                    </div>
+                                    <div style="flex: 1; padding: 6px;">
+                                        <div style="height: 6px; width: 80%; background: #E2E8F0; border-radius: 3px; margin-bottom: 4px;"></div>
+                                        <div style="height: 6px; width: 60%; background: #E2E8F0; border-radius: 3px;"></div>
+                                    </div>
+                                </div>
+                                <div class="disp-thumb-label">แสดงเต็มตลอด</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Expand Behavior -->
+                    <div class="disp-row">
+                        <div class="disp-row-info">
+                            <div class="disp-row-title">เมื่อเมนูขยาย</div>
+                            <div class="disp-row-desc">เลือกให้แถบเมนูดันเนื้อหาหลักให้ขยับตาม หรือขยายทับบนเนื้อหา</div>
+                        </div>
+                        <div class="disp-seg-group">
+                            <button type="button" class="disp-seg-btn" id="expand-btn-push" onclick="setDisplayPref('expandMode', 'push')">ดันเนื้อหาให้ขยับตาม</button>
+                            <button type="button" class="disp-seg-btn active" id="expand-btn-overlay" onclick="setDisplayPref('expandMode', 'overlay')">ขยายทับเนื้อหา (ค่าเริ่มต้น)</button>
+                        </div>
+                    </div>
+
+                    <!-- Menu Animation -->
+                    <div class="disp-row">
+                        <div class="disp-row-info">
+                            <div class="disp-row-title">อนิเมชันเมนู</div>
+                            <div class="disp-row-desc">เปิดหรือปิดการเคลื่อนไหวแบบนุ่มนวลของแถบเมนูนำทาง (ลดอาการกระตุกบนเครื่องสเปกประหยัด)</div>
+                        </div>
+                        <label class="disp-switch">
+                            <input type="checkbox" id="toggle-menu-animation" checked onchange="setDisplayPref('menuAnim', this.checked)">
+                            <span class="disp-slider"></span>
+                        </label>
+                    </div>
+
+                    <div style="display: flex; justify-content: flex-end; margin-top: 22px;">
+                        <button type="button" class="disp-reset-btn" onclick="resetDisplayPrefs()">
+                            <span>↺</span> คืนค่าการแสดงผลเริ่มต้น
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 2. Data & Backup Sub-tab -->
+                <div id="disp-panel-backup" class="disp-subpanel" style="display: none;">
+                    <div class="disp-section-head">
+                        <div class="disp-row-title" style="font-size: 19px;">ข้อมูล &amp; การสำรอง (Data &amp; Backup)</div>
+                        <div class="disp-row-desc">ส่งออกไฟล์ข้อมูลรอบพิธี รายชื่อสถาบัน และรายงานสรุปผลการนับทั้งหมด</div>
+                    </div>
+                    <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                        <button type="button" class="btn-action" style="background: linear-gradient(135deg, #10B981, #059669);" onclick="window.location.href='/api/report/export_csv'">
+                            ดาวน์โหลดรายงาน Excel / CSV
+                        </button>
+                        <button type="button" class="btn-action" style="background: linear-gradient(135deg, #0284C7, #0369A1);" onclick="downloadConfigBackupJson()">
+                            สำรองไฟล์ตั้งค่ารอบพิธี (.JSON)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 3. Organization & Links Sub-tab -->
+                <div id="disp-panel-org" class="disp-subpanel" style="display: none;">
+                    <div class="disp-section-head">
+                        <div class="disp-row-title" style="font-size: 19px;">ข้อมูลหน่วยงาน &amp; ลิงก์หน้าจอระบบ</div>
+                        <div class="disp-row-desc">ข้อมูลหน่วยงานและทางลัดเข้าสู่หน้าจอต่างๆ ของระบบ</div>
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 12px; font-size: 14.5px;">
+                        <div><strong>หน่วยงาน:</strong> มหาวิทยาลัยราชภัฏบุรีรัมย์ (Buriram Rajabhat University)</div>
+                        <div><strong>หน้าคุมงานสด (Admin):</strong> <a href="/admin" style="color: #8E3890; font-weight: 700;">/admin</a></div>
+                        <div><strong>หน้าจอเวที (Stage Display):</strong> <a href="/stage" target="_blank" style="color: #8E3890; font-weight: 700;">/stage</a></div>
+                        <div><strong>หน้าป้าย OBS Overlay:</strong> <a href="/overlay" target="_blank" style="color: #8E3890; font-weight: 700;">/overlay</a></div>
+                        <div><strong>หน้านับมือหน้างาน (Manual):</strong> <a href="/manual" target="_blank" style="color: #8E3890; font-weight: 700;">/manual</a></div>
+                    </div>
+                </div>
+
+                <!-- 4. Security Sub-tab -->
+                <div id="disp-panel-security" class="disp-subpanel" style="display: none;">
+                    <div class="disp-section-head">
+                        <div class="disp-row-title" style="font-size: 19px;">ความปลอดภัย &amp; สิทธิ์ผู้ดูแล</div>
+                        <div class="disp-row-desc">จัดการบัญชีผู้ใช้งาน รหัสผ่าน และการออกจากระบบ</div>
+                    </div>
+                    <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                        <button type="button" class="btn-action" style="background: linear-gradient(135deg, #8E3890, #6E2271);" onclick="switchSettingsTab('accounts')">
+                            ไปหน้าจัดการบัญชีผู้ดูแล
+                        </button>
+                        <button type="button" class="btn-action" style="background: #DC2626;" onclick="handleLogout()">
+                            ออกจากระบบเดี๋ยวนี้
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 5. About Sub-tab -->
+                <div id="disp-panel-about" class="disp-subpanel" style="display: none;">
+                    <div class="disp-section-head">
+                        <div class="disp-row-title" style="font-size: 19px;">เกี่ยวกับระบบ</div>
+                        <div class="disp-row-desc">AI Graduation Live Counter — Buriram Rajabhat University</div>
+                    </div>
+                    <div style="font-size: 14.5px; line-height: 1.7;">
+                        <div><strong>ชื่อระบบ:</strong> ระบบนับยอดบัณฑิตเข้ารับพระราชทานปริญญาบัตรแบบเรียลไทม์ (AI Live Counter)</div>
+                        <div><strong>สถาบัน:</strong> มหาวิทยาลัยราชภัฏบุรีรัมย์</div>
+                        <div><strong>เทคโนโลยี:</strong> FastAPI • OpenCV AI Pose/Hand Detection • Real-Time WebSocket</div>
+                    </div>
+                </div>
+
+                <!-- 6. Danger Zone Sub-tab -->
+                <div id="disp-panel-danger" class="disp-subpanel" style="display: none;">
+                    <div class="disp-section-head">
+                        <div class="disp-row-title" style="font-size: 19px; color: #DC2626;">โซนอันตราย (Danger Zone)</div>
+                        <div class="disp-row-desc">การดำเนินการที่มีผลต่อยอดนับในรอบปัจจุบัน โปรดตรวจสอบก่อนกด</div>
+                    </div>
+                    <div style="background: #FEF2F2; border: 1.5px solid #FECACA; border-radius: 12px; padding: 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+                        <div>
+                            <div style="font-size: 15px; font-weight: 800; color: #991B1B;">รีเซ็ตยอดนับรอบปัจจุบันเป็น 0 คน</div>
+                            <div style="font-size: 13px; color: #B91C1C;">ล้างยอดรับปัจจุบันและประวัติเวลาในรอบที่เปิดอยู่ (ไม่สามารถย้อนกลับได้)</div>
+                        </div>
+                        <button type="button" class="btn-action" style="background: #DC2626;" onclick="dangerResetCountNow()">
+                            รีเซ็ตยอดเป็น 0
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
     <!-- MODAL: ADD NEW USER -->
     <!-- ========================================== -->
     <div id="modal-add-user" style="position: fixed; inset: 0; background: rgba(30, 10, 35, 0.6); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; z-index: 99999; padding: 20px;">
@@ -1526,6 +2078,11 @@
                 icon: '👥',
                 title: '6. จัดการบัญชีผู้ดูแล & เจ้าหน้าที่ (Admin & Operator Accounts)',
                 short: '6. จัดการบัญชี'
+            },
+            'display': {
+                icon: '🖥️',
+                title: '7. การแสดงผล & ตั้งค่าระบบ (Display & System)',
+                short: '7. การแสดงผล'
             }
         };
 
@@ -2824,6 +3381,125 @@ async function handleLogout() {
     }
 }
 
+
+        // ==========================================
+        // DISPLAY & SYSTEM SETTINGS CONTROLLER
+        // ==========================================
+        const DEFAULT_DISPLAY_PREFS = {
+            theme: 'light',
+            sidebarMode: 'collapsed',
+            expandMode: 'overlay',
+            menuAnim: true
+        };
+
+        function loadDisplayPrefs() {
+            try {
+                const raw = localStorage.getItem('grad_display_prefs');
+                if (raw) return { ...DEFAULT_DISPLAY_PREFS, ...JSON.parse(raw) };
+            } catch (e) {}
+            return { ...DEFAULT_DISPLAY_PREFS };
+        }
+
+        function applyDisplayPrefs(prefs) {
+            const p = prefs || loadDisplayPrefs();
+            const sidebar = document.getElementById('tabs-dropdown-menu');
+
+            // 1. Theme
+            let useDark = false;
+            if (p.theme === 'dark') {
+                useDark = true;
+            } else if (p.theme === 'auto') {
+                useDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            }
+            document.body.classList.toggle('sys-theme-dark', useDark);
+            ['light', 'dark', 'auto'].forEach(t => {
+                const card = document.getElementById(`theme-card-${t}`);
+                if (card) card.classList.toggle('active', p.theme === t);
+            });
+
+            // 2. Sidebar Mode (collapsed vs expanded)
+            const isExpanded = (p.sidebarMode === 'expanded');
+            document.body.classList.toggle('sidebar-pinned-open', isExpanded);
+            if (sidebar) sidebar.classList.toggle('open', isExpanded);
+            const cCol = document.getElementById('sidebar-card-collapsed');
+            const cExp = document.getElementById('sidebar-card-expanded');
+            if (cCol) cCol.classList.toggle('active', !isExpanded);
+            if (cExp) cExp.classList.toggle('active', isExpanded);
+
+            // 3. Expand Mode (push vs overlay)
+            document.body.classList.toggle('sidebar-push-on-hover', p.expandMode === 'push');
+            const bPush = document.getElementById('expand-btn-push');
+            const bOver = document.getElementById('expand-btn-overlay');
+            if (bPush) bPush.classList.toggle('active', p.expandMode === 'push');
+            if (bOver) bOver.classList.toggle('active', p.expandMode !== 'push');
+
+            // 4. Animation
+            document.body.classList.toggle('sidebar-no-anim', !p.menuAnim);
+            const animToggle = document.getElementById('toggle-menu-animation');
+            if (animToggle) animToggle.checked = !!p.menuAnim;
+        }
+
+        function setDisplayPref(key, value) {
+            const prefs = loadDisplayPrefs();
+            prefs[key] = value;
+            try { localStorage.setItem('grad_display_prefs', JSON.stringify(prefs)); } catch (e) {}
+            applyDisplayPrefs(prefs);
+            showToast('บันทึกการตั้งค่าการแสดงผลแล้ว');
+        }
+
+        function resetDisplayPrefs() {
+            const prefs = { ...DEFAULT_DISPLAY_PREFS };
+            try { localStorage.setItem('grad_display_prefs', JSON.stringify(prefs)); } catch (e) {}
+            applyDisplayPrefs(prefs);
+            showToast('คืนค่าการแสดงผลเริ่มต้นเรียบร้อยแล้ว');
+        }
+
+        function switchDisplaySubTab(subId) {
+            document.querySelectorAll('.disp-subnav-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.disp-subpanel').forEach(p => p.style.display = 'none');
+            const btn = document.getElementById(`disp-nav-${subId}`);
+            const panel = document.getElementById(`disp-panel-${subId}`);
+            if (btn) btn.classList.add('active');
+            if (panel) panel.style.display = 'block';
+        }
+
+        async function downloadConfigBackupJson() {
+            try {
+                const res = await fetch('/api/sessions');
+                const data = await res.json();
+                const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `graduation_config_backup_${new Date().toISOString().slice(0,10)}.json`;
+                a.click();
+                URL.revokeObjectURL(url);
+                showToast('ดาวน์โหลดไฟล์สำรองเรียบร้อยแล้ว');
+            } catch (e) {
+                showToast('ไม่สามารถสำรองข้อมูลได้: ' + e.message);
+            }
+        }
+
+        async function dangerResetCountNow() {
+            if (!confirm('ยืนยันรีเซ็ตยอดนับรอบปัจจุบันเป็น 0 คน หรือไม่? (ไม่สามารถย้อนกลับได้)')) return;
+            try {
+                const res = await fetch('/api/reset', { method: 'POST' });
+                if (res.ok) {
+                    showToast('รีเซ็ตยอดนับเป็น 0 คนเรียบร้อยแล้ว');
+                }
+            } catch (e) {
+                showToast('เกิดข้อผิดพลาด: ' + e.message);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            applyDisplayPrefs();
+            const sidebar = document.getElementById('tabs-dropdown-menu');
+            if (sidebar) {
+                sidebar.addEventListener('mouseenter', () => document.body.classList.add('sidebar-hovering'));
+                sidebar.addEventListener('mouseleave', () => document.body.classList.remove('sidebar-hovering'));
+            }
+        });
     </script>
 
     <!-- Floating Font Scale Quick Widget (Fixed bottom-right) -->
