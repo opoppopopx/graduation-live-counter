@@ -503,14 +503,40 @@ class GraduationAnalytics:
 
             self._save_sessions_config()
 
+    def _check_auto_pause_on_boundary(self, prev_count: int):
+        """หยุดพักการนับอัตโนมัติทันทีเมื่อยอดรับครบเป้าหมายของสถาบันแต่ละรอบ หรือครบเป้าหมายรวม"""
+        if self.current_count <= prev_count:
+            return
+        boundaries = set()
+        active_sess = self.sessions.get(self.active_session_key, {})
+        uni_list = active_sess.get("universities", [])
+        if uni_list and len(uni_list) > 0:
+            cum = 0
+            for u in uni_list:
+                try:
+                    u_target = max(1, int(u.get("target", 0)))
+                except (ValueError, TypeError):
+                    u_target = 100
+                cum += u_target
+                boundaries.add(cum)
+        if self.total_target > 0:
+            boundaries.add(self.total_target)
+
+        for b in boundaries:
+            if prev_count < b <= self.current_count:
+                self.is_paused = True
+                break
+
     def record_graduate(self) -> Dict:
         """บันทึกเมื่อบัณฑิตรับปริญญาสำเร็จ 1 คน"""
         if self.is_paused:
             return self.get_summary()
 
         now = time.time()
+        prev_count = self.current_count
         self.current_count += 1
         self._auto_handle_excess()
+        self._check_auto_pause_on_boundary(prev_count)
         dur = 0.0
         event_type = "normal"  # "fast", "normal", "slow", "intermission"
 
@@ -584,8 +610,10 @@ class GraduationAnalytics:
 
     def manual_adjust(self, delta: int) -> Dict:
         """ปรับเพิ่ม/ลบจำนวนคนด้วยมือ"""
+        prev_count = self.current_count
         self.current_count = max(0, self.current_count + delta)
         self._auto_handle_excess()
+        self._check_auto_pause_on_boundary(prev_count)
         self.last_confer_timestamp = None
         steady_pace, _, _ = self._calculate_robust_cadence()
         self.session_events.append({
