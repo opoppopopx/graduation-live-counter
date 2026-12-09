@@ -1062,7 +1062,10 @@
 
             // ETA
             const etaTime = data.estimated_finish_time || '--:--:--';
-            if (remaining > 0) {
+            if (data.is_paused && remaining > 0) {
+                document.getElementById('eta-time').textContent = '00:00:00 น.';
+                document.getElementById('eta-sub').textContent = 'อีก 0 ชม. 0 นาที (เฉลี่ยจริง 0s/คน)';
+            } else if (remaining > 0) {
                 document.getElementById('eta-time').textContent = `${etaTime} น.`;
                 const remText = data.estimated_remaining_time || '';
                 const paceText = `${data.avg_duration_sec || 3.5}s/คน`;
@@ -1084,9 +1087,14 @@
             }
 
             // Cadence rate
-            const rate = data.rate_per_min || 17.1;
-            document.getElementById('cadence-rate').textContent = `${rate} คน/นาที`;
-            document.getElementById('cadence-sub').textContent = `${data.avg_duration_sec || 3.5} วินาที/คน`;
+            if (data.is_paused) {
+                document.getElementById('cadence-rate').textContent = '0 คน/นาที';
+                document.getElementById('cadence-sub').textContent = '0 วินาที/คน';
+            } else {
+                const rate = data.rate_per_min || 17.1;
+                document.getElementById('cadence-rate').textContent = `${rate} คน/นาที`;
+                document.getElementById('cadence-sub').textContent = `${data.avg_duration_sec || 3.5} วินาที/คน`;
+            }
 
             // Status Pills
             const pausePill = document.getElementById('pill-pause');
