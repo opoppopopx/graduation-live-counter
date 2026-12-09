@@ -2080,7 +2080,7 @@
 
         // Set OBS URL input
         const currentHost = window.location.host;
-        const obsUrlEl = document.getElementById('obs-url'); if (obsUrlEl) obsUrlEl.textContent = `http://${currentHost}/overlay`;
+        const obsUrlEl = document.getElementById('obs-url'); if (obsUrlEl) obsUrlEl.textContent = `${window.location.protocol}//${currentHost}/overlay`;
 
         let currentSourceType = 'simulation';
 
@@ -2091,9 +2091,30 @@
             setTimeout(() => { toast.style.display = 'none'; }, 2500);
         }
 
+        function copyTextSafe(text) {
+            if (navigator.clipboard && window.isSecureContext) {
+                return navigator.clipboard.writeText(text);
+            }
+            return new Promise((resolve, reject) => {
+                try {
+                    const ta = document.createElement('textarea');
+                    ta.value = text;
+                    ta.style.position = 'fixed';
+                    ta.style.opacity = '0';
+                    document.body.appendChild(ta);
+                    ta.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(ta);
+                    resolve();
+                } catch (err) {
+                    reject(err);
+                }
+            });
+        }
+
         function copyObsUrl() {
-            const url = `http://${window.location.host}/overlay`;
-            navigator.clipboard.writeText(url).then(() => {
+            const url = `${window.location.protocol}//${window.location.host}/overlay`;
+            copyTextSafe(url).then(() => {
                 showToast("คัดลอก URL สำหรับใส่ใน OBS เรียบร้อยแล้ว!");
             });
         }
@@ -2882,7 +2903,7 @@
             if (isLocked) {
                 url += `?pos=${currentObsSettings.position}&scale=${Math.round(currentObsSettings.scale * 100)}&x=${currentObsSettings.pad_x}&y=${currentObsSettings.pad_y}`;
             }
-            navigator.clipboard.writeText(url).then(() => {
+            copyTextSafe(url).then(() => {
                 showToast(isLocked ? "คัดลอกลิงก์ OBS (แบบล็อคตำแหน่งนี้) เรียบร้อย!" : "คัดลอกลิงก์ OBS (แบบซิงก์สดอัตโนมัติ) เรียบร้อย!");
             });
         }

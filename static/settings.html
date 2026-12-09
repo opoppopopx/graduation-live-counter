@@ -2898,9 +2898,30 @@
             } catch (e) {}
         }
 
+        function copyTextSafe(text) {
+            if (navigator.clipboard && window.isSecureContext) {
+                return navigator.clipboard.writeText(text);
+            }
+            return new Promise((resolve, reject) => {
+                try {
+                    const ta = document.createElement('textarea');
+                    ta.value = text;
+                    ta.style.position = 'fixed';
+                    ta.style.opacity = '0';
+                    document.body.appendChild(ta);
+                    ta.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(ta);
+                    resolve();
+                } catch (err) {
+                    reject(err);
+                }
+            });
+        }
+
         function copyObsGeneratedLink() {
-            const url = `http://${window.location.host}/overlay`;
-            navigator.clipboard.writeText(url).then(() => {
+            const url = `${window.location.protocol}//${window.location.host}/overlay`;
+            copyTextSafe(url).then(() => {
                 showToast("คัดลอกลิงก์ OBS สำหรับ Browser Source เรียบร้อย!");
             });
         }
@@ -3103,7 +3124,7 @@
         // Dynamically init OBS URL
         const obsGenUrl = document.getElementById('obs-generated-url');
         if (obsGenUrl) {
-            obsGenUrl.value = `http://${window.location.host}/overlay`;
+            obsGenUrl.value = `${window.location.protocol}//${window.location.host}/overlay`;
         }
 
         // Support URL Hash tab navigation (e.g. #tab-obs or #obs)
