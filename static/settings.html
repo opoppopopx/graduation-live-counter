@@ -208,10 +208,10 @@
             left: 0;
             height: 100vh;
             width: 68px;
-            background: #FFFFFF;
-            border-right: 2px solid rgba(142, 56, 144, 0.25);
+            background: linear-gradient(180deg, #7B247D 0%, #5B185D 55%, #420F45 100%);
+            border-right: 2px solid rgba(250, 204, 21, 0.45);
             padding: 18px 10px;
-            box-shadow: 4px 0 20px rgba(142, 56, 144, 0.10);
+            box-shadow: 4px 0 22px rgba(74, 18, 77, 0.25);
             transition: width 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
             overflow: hidden;
             z-index: 99999;
@@ -223,7 +223,7 @@
         .tabs-dropdown-menu.open {
             width: 350px;
             max-width: 90vw;
-            box-shadow: 12px 0 36px rgba(142, 56, 144, 0.22);
+            box-shadow: 12px 0 38px rgba(74, 18, 77, 0.38);
         }
 
         .tabs-dropdown-menu .tabs-dropdown-header-bar {
@@ -233,6 +233,25 @@
             margin-bottom: 10px;
             justify-content: flex-start;
             gap: 10px;
+            color: #FFFFFF;
+            border-bottom: 1.5px dashed rgba(255, 255, 255, 0.25);
+        }
+
+        .tabs-dropdown-menu .sidebar-title-text {
+            color: #FFFFFF !important;
+            font-size: 15px;
+            font-weight: 800;
+        }
+
+        .tabs-dropdown-menu .btn-close-dropdown {
+            background: rgba(255, 255, 255, 0.16);
+            color: #FFFFFF;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .tabs-dropdown-menu .btn-close-dropdown:hover {
+            background: rgba(255, 255, 255, 0.28);
+            color: #FFFFFF;
         }
 
         .tabs-dropdown-menu .sidebar-title-text,
@@ -258,6 +277,48 @@
         .tabs-dropdown-menu .tab-card-row {
             padding: 6px 4px;
             gap: 12px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1.5px solid rgba(255, 255, 255, 0.18);
+        }
+
+        .tabs-dropdown-menu .tab-card-row:hover {
+            background: rgba(255, 255, 255, 0.24);
+            border-color: rgba(253, 224, 71, 0.7);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+        }
+
+        .tabs-dropdown-menu .tab-card-title {
+            color: #FFFFFF !important;
+        }
+
+        .tabs-dropdown-menu .tab-card-desc {
+            color: #F3E8FF !important;
+        }
+
+        .tabs-dropdown-menu .tab-card-badge {
+            background: rgba(255, 255, 255, 0.18);
+            color: #FFFFFF;
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .tabs-dropdown-menu .tab-card-row.active {
+            background: #FFFFFF;
+            border: 2px solid #FDE047;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.24);
+        }
+
+        .tabs-dropdown-menu .tab-card-row.active .tab-card-title {
+            color: #5B185D !important;
+        }
+
+        .tabs-dropdown-menu .tab-card-row.active .tab-card-desc {
+            color: #6B4E70 !important;
+        }
+
+        .tabs-dropdown-menu .tab-card-row.active .tab-card-badge.active {
+            background: #DEF7EC;
+            color: #03543F;
+            border-color: #10B981;
         }
 
         .tabs-dropdown-menu .tab-card-icon {
