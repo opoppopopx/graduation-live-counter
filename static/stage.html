@@ -889,7 +889,6 @@
             }
 
             // Real-time Per-University Round Progress Update
-            const breakEnabled = (data.break_system_enabled !== false);
             const uniStrip = document.getElementById('uni-progress-strip');
             if (uniStrip) {
                 const unis = (Array.isArray(data.universities_queue) && data.universities_queue.length > 0)
@@ -906,9 +905,7 @@
                         is_current: true
                     }];
 
-                if (!breakEnabled) {
-                    uniStrip.style.display = 'none';
-                } else {
+                {
                     uniStrip.style.display = 'grid';
                     uniStrip.style.gridTemplateColumns = `repeat(${unis.length}, minmax(0, 1fr))`;
                     uniStrip.innerHTML = unis.map((u, idx) => {
