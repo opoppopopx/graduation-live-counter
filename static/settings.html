@@ -2108,7 +2108,10 @@
 
         function selectSettingsTab(tabId) {
             switchSettingsTab(tabId);
-            toggleTabsDropdown(false);
+            const prefs = (typeof loadDisplayPrefs === 'function') ? loadDisplayPrefs() : { sidebarMode: 'collapsed' };
+            if (prefs.sidebarMode !== 'expanded') {
+                toggleTabsDropdown(false);
+            }
         }
 
         function updateTabNavHeader(tabId) {
