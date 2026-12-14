@@ -1737,6 +1737,22 @@
                         </div>
                     </div>
 
+                    <!-- Browser USB Camera UI Row (shown when 'webcam' tab active) -->
+                    <div id="browser-usb-row" style="display:none; margin-top: 10px; margin-bottom: 12px; background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.35); border-radius: 12px; padding: 14px 16px;">
+                        <div style="font-size: 14px; font-weight: 800; color: #059669; margin-bottom: 8px;">ส่งภาพกล้อง USB จากคอมเครื่องนี้ขึ้นเซิร์ฟเวอร์กลาง (ผ่านเบราว์เซอร์)</div>
+                        <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px;">
+                            <select id="browser-usb-select" class="input-field" style="flex: 1; min-width: 220px; height: 42px; font-size: 14px; font-weight: 700; padding: 6px 12px; border-radius: 8px;">
+                                <option value="">-- กด "ค้นหากล้อง USB" หรือเลือกกล้องอัตโนมัติ --</option>
+                            </select>
+                            <button type="button" class="btn-action" style="height: 42px; padding: 0 14px; font-size: 13px; font-weight: 700; border-radius: 8px; background: #F1F5F9; color: #334155; border: 1px solid #CBD5E1;" onclick="refreshBrowserCameras(true)">ค้นหากล้อง USB</button>
+                            <button type="button" id="btn-start-usb" class="btn-action" style="height: 42px; padding: 0 18px; font-size: 14px; font-weight: 800; border-radius: 8px; background: linear-gradient(135deg, #10B981, #059669); color: white;" onclick="startBrowserUsbCapture()">เปิดกล้อง USB ส่งขึ้นเซิร์ฟเวอร์</button>
+                            <button type="button" id="btn-stop-usb" class="btn-action" style="display:none; height: 42px; padding: 0 18px; font-size: 14px; font-weight: 800; border-radius: 8px; background: #EF4444; color: white;" onclick="stopBrowserUsbCapture()">หยุดส่งกล้อง USB</button>
+                        </div>
+                        <div id="usb-capture-status" style="font-size: 12px; color: var(--text-muted); line-height: 1.5;">
+                            ใช้ได้ทันทีเมื่อเปิดเว็บผ่าน <b>https://</b> หรือ <b>localhost</b> (หากเว็บเป็น http:// บนโดเมน ม. ให้รันไฟล์ <code>camera_feeder.py</code> บนเครื่องที่เสียบกล้องแทนครับ)
+                        </div>
+                    </div>
+
                     <div class="input-row" id="standard-source-row" style="display: flex; gap: 12px; margin-bottom: 14px;">
                         <input type="text" id="source-input" class="input-field" placeholder="เลือกแหล่งภาพด้านบน..." disabled style="height: 52px; font-size: 16px; font-weight: 800; flex: 1; border-radius: 12px; padding: 10px 18px;">
                         <button class="btn-action" id="btn-apply-source" onclick="applySource()" style="height: 52px; font-size: 17px; font-weight: 900; padding: 10px 28px; border-radius: 12px; background: linear-gradient(135deg, #0284C7, #0369A1); box-shadow: 0 4px 14px rgba(2, 132, 199, 0.35); white-space: nowrap;">เชื่อมต่อสัญญาณภาพ</button>
@@ -2122,78 +2138,9 @@
         let screenMediaStream = null;
         let screenWs = null;
         let screenInterval = null;
+        let activeBrowserStreamMode = null;
 
-        async function startBrowserScreenCapture() {
-            try {
-                screenMediaStream = await navigator.mediaDevices.getDisplayMedia({
-                    video: { cursor: "never" },
-                    audio: false
-                });
-
-                let v = document.getElementById('screen-source-video');
-                if (!v) {
-                    v = document.createElement('video');
-                    v.id = 'screen-source-video';
-                    v.autoplay = true;
-                    v.muted = true;
-                    v.playsInline = true;
-                    v.style.display = 'none';
-                    document.body.appendChild(v);
-                }
-                v.srcObject = screenMediaStream;
-                await v.play();
-
-                let c = document.getElementById('screen-source-canvas');
-                if (!c) {
-                    c = document.createElement('canvas');
-                    c.id = 'screen-source-canvas';
-                    c.style.display = 'none';
-                    document.body.appendChild(c);
-                }
-                const ctx = c.getContext('2d');
-
-                const wsProtocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-                const wsUrl = `${wsProtocol}//${window.location.host}/ws/browser_stream`;
-                screenWs = new WebSocket(wsUrl);
-                screenWs.binaryType = 'arraybuffer';
-
-                screenWs.onopen = () => {
-                    showToast("เริ่มจับภาพหน้าจอเรียบร้อย! AI กำลังตรวจจับแบบเรียลไทม์");
-                    document.getElementById('screen-capture-status').textContent = "กำลังส่งภาพสดเข้า AI ประมวลผลแบบเรียลไทม์ (60 FPS)";
-                    document.getElementById('screen-capture-status').style.color = "#10B981";
-                    document.getElementById('btn-start-screen').style.display = 'none';
-                    document.getElementById('btn-stop-screen').style.display = 'inline-block';
-                    document.getElementById('source-badge').textContent = "Source: SCREEN CAPTURE (LIVE)";
-
-                    screenInterval = setInterval(() => {
-                        if (screenWs && screenWs.readyState === WebSocket.OPEN && screenWs.bufferedAmount < 65536 && v.videoWidth > 0) {
-                            const maxW = 960;
-                            const scale = Math.min(1.0, maxW / v.videoWidth);
-                            c.width = Math.round(v.videoWidth * scale);
-                            c.height = Math.round(v.videoHeight * scale);
-                            ctx.drawImage(v, 0, 0, c.width, c.height);
-                            c.toBlob((blob) => {
-                                if (blob && screenWs && screenWs.readyState === WebSocket.OPEN) {
-                                    blob.arrayBuffer().then(buf => screenWs.send(buf));
-                                }
-                            }, 'image/jpeg', 0.7);
-                        }
-                    }, 40);
-                };
-
-                screenWs.onclose = () => {
-                    stopBrowserScreenCapture();
-                };
-
-                screenMediaStream.getVideoTracks()[0].onended = () => {
-                    stopBrowserScreenCapture();
-                };
-            } catch (err) {
-                showToast("ไม่ได้เลือกหน้าจอ หรือยกเลิกการแชร์: " + err.message);
-            }
-        }
-
-        function stopBrowserScreenCapture() {
+        function stopActiveBrowserStream() {
             if (screenInterval) {
                 clearInterval(screenInterval);
                 screenInterval = null;
@@ -2203,8 +2150,9 @@
                 screenMediaStream = null;
             }
             if (screenWs) {
-                screenWs.close();
+                const wsToClose = screenWs;
                 screenWs = null;
+                try { wsToClose.close(); } catch (e) {}
             }
             const statusEl = document.getElementById('screen-capture-status');
             if (statusEl) {
@@ -2215,6 +2163,193 @@
             const btnStop = document.getElementById('btn-stop-screen');
             if (btnStart) btnStart.style.display = 'inline-block';
             if (btnStop) btnStop.style.display = 'none';
+
+            const usbStatusEl = document.getElementById('usb-capture-status');
+            if (usbStatusEl) {
+                usbStatusEl.innerHTML = 'ใช้ได้ทันทีเมื่อเปิดเว็บผ่าน <b>https://</b> หรือ <b>localhost</b> (หากเว็บเป็น http:// บนโดเมน ม. ให้รันไฟล์ <code>camera_feeder.py</code> บนเครื่องที่เสียบกล้องแทนครับ)';
+                usbStatusEl.style.color = "var(--text-muted)";
+            }
+            const btnStartUsb = document.getElementById('btn-start-usb');
+            const btnStopUsb = document.getElementById('btn-stop-usb');
+            if (btnStartUsb) btnStartUsb.style.display = 'inline-block';
+            if (btnStopUsb) btnStopUsb.style.display = 'none';
+            activeBrowserStreamMode = null;
+        }
+
+        async function startBrowserStreamSession(mediaStream, mode) {
+            stopActiveBrowserStream();
+            screenMediaStream = mediaStream;
+            activeBrowserStreamMode = mode;
+
+            let v = document.getElementById('screen-source-video');
+            if (!v) {
+                v = document.createElement('video');
+                v.id = 'screen-source-video';
+                v.autoplay = true;
+                v.muted = true;
+                v.playsInline = true;
+                v.style.display = 'none';
+                document.body.appendChild(v);
+            }
+            v.srcObject = screenMediaStream;
+            await v.play();
+
+            let c = document.getElementById('screen-source-canvas');
+            if (!c) {
+                c = document.createElement('canvas');
+                c.id = 'screen-source-canvas';
+                c.style.display = 'none';
+                document.body.appendChild(c);
+            }
+            const ctx = c.getContext('2d');
+
+            const wsProtocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsUrl = `${wsProtocol}//${window.location.host}/ws/browser_stream`;
+            screenWs = new WebSocket(wsUrl);
+            screenWs.binaryType = 'arraybuffer';
+
+            screenWs.onopen = () => {
+                if (mode === 'usb') {
+                    showToast("เชื่อมต่อกล้อง USB จากเครื่องนี้เรียบร้อย! กำลังส่งภาพขึ้นเซิร์ฟเวอร์");
+                    const usbStatusEl = document.getElementById('usb-capture-status');
+                    if (usbStatusEl) {
+                        usbStatusEl.textContent = "กำลังส่งภาพสดจากกล้อง USB เครื่องนี้ขึ้นเซิร์ฟเวอร์กลางแบบเรียลไทม์";
+                        usbStatusEl.style.color = "#059669";
+                    }
+                    const btnStartUsb = document.getElementById('btn-start-usb');
+                    const btnStopUsb = document.getElementById('btn-stop-usb');
+                    if (btnStartUsb) btnStartUsb.style.display = 'none';
+                    if (btnStopUsb) btnStopUsb.style.display = 'inline-block';
+                    const srcBadge = document.getElementById('source-badge');
+                    if (srcBadge) srcBadge.textContent = "Source: BROWSER USB CAMERA (LIVE)";
+                } else {
+                    showToast("เริ่มจับภาพหน้าจอเรียบร้อย! AI กำลังตรวจจับแบบเรียลไทม์");
+                    const statusEl = document.getElementById('screen-capture-status');
+                    if (statusEl) {
+                        statusEl.textContent = "กำลังส่งภาพสดเข้า AI ประมวลผลแบบเรียลไทม์ (60 FPS)";
+                        statusEl.style.color = "#10B981";
+                    }
+                    const btnStart = document.getElementById('btn-start-screen');
+                    const btnStop = document.getElementById('btn-stop-screen');
+                    if (btnStart) btnStart.style.display = 'none';
+                    if (btnStop) btnStop.style.display = 'inline-block';
+                    const srcBadge = document.getElementById('source-badge');
+                    if (srcBadge) srcBadge.textContent = "Source: SCREEN CAPTURE (LIVE)";
+                }
+
+                screenInterval = setInterval(() => {
+                    if (screenWs && screenWs.readyState === WebSocket.OPEN && screenWs.bufferedAmount < 65536 && v.videoWidth > 0) {
+                        const maxW = 960;
+                        const scale = Math.min(1.0, maxW / v.videoWidth);
+                        c.width = Math.round(v.videoWidth * scale);
+                        c.height = Math.round(v.videoHeight * scale);
+                        ctx.drawImage(v, 0, 0, c.width, c.height);
+                        c.toBlob((blob) => {
+                            if (blob && screenWs && screenWs.readyState === WebSocket.OPEN) {
+                                blob.arrayBuffer().then(buf => screenWs.send(buf));
+                            }
+                        }, 'image/jpeg', 0.75);
+                    }
+                }, 40);
+            };
+
+            screenWs.onclose = () => {
+                if (screenWs) stopActiveBrowserStream();
+            };
+
+            const track = screenMediaStream.getVideoTracks()[0];
+            if (track) {
+                track.onended = () => { stopActiveBrowserStream(); };
+            }
+        }
+
+        async function startBrowserScreenCapture() {
+            try {
+                if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia) {
+                    showToast("เบราว์เซอร์ต้องเปิดผ่าน HTTPS หรือ localhost จึงจะแชร์หน้าจอได้");
+                    return;
+                }
+                const stream = await navigator.mediaDevices.getDisplayMedia({
+                    video: { cursor: "never" },
+                    audio: false
+                });
+                await startBrowserStreamSession(stream, 'screen');
+            } catch (err) {
+                showToast("ไม่ได้เลือกหน้าจอ หรือยกเลิกการแชร์: " + err.message);
+            }
+        }
+
+        function stopBrowserScreenCapture() {
+            stopActiveBrowserStream();
+        }
+
+        async function refreshBrowserCameras(askPermission) {
+            const sel = document.getElementById('browser-usb-select');
+            if (!sel) return;
+            if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) {
+                const usbStatusEl = document.getElementById('usb-capture-status');
+                if (usbStatusEl) {
+                    usbStatusEl.textContent = "ไม่รองรับการเปิดกล้องผ่านเบราว์เซอร์บน HTTP ธรรมดา — กรุณาเปิดผ่าน HTTPS หรือรันไฟล์ camera_feeder.py บนเครื่องที่เสียบกล้องครับ";
+                    usbStatusEl.style.color = "#DC2626";
+                }
+                return;
+            }
+            try {
+                if (askPermission && navigator.mediaDevices.getUserMedia) {
+                    const tmp = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+                    tmp.getTracks().forEach(t => t.stop());
+                }
+                const devices = await navigator.mediaDevices.enumerateDevices();
+                const cams = devices.filter(d => d.kind === 'videoinput');
+                const prevVal = sel.value;
+                sel.innerHTML = '';
+                if (cams.length === 0) {
+                    sel.innerHTML = '<option value="">ไม่พบกล้อง USB หรือยังไม่ได้อนุญาตสิทธิ์กล้อง</option>';
+                    return;
+                }
+                cams.forEach((cam, idx) => {
+                    const opt = document.createElement('option');
+                    opt.value = cam.deviceId;
+                    opt.textContent = cam.label || `กล้องตัวที่ ${idx + 1}`;
+                    sel.appendChild(opt);
+                });
+                if (prevVal && [...sel.options].some(o => o.value === prevVal)) {
+                    sel.value = prevVal;
+                }
+            } catch (err) {
+                showToast("ไม่สามารถค้นหากล้อง USB: " + err.message);
+            }
+        }
+
+        async function startBrowserUsbCapture() {
+            try {
+                if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                    showToast("ต้องเปิดเว็บผ่าน HTTPS หรือ localhost จึงจะเปิดกล้อง USB ผ่านเบราว์เซอร์ได้");
+                    return;
+                }
+                const sel = document.getElementById('browser-usb-select');
+                const deviceId = sel ? sel.value : '';
+                const videoConstraint = {
+                    width: { ideal: 1280 },
+                    height: { ideal: 720 },
+                    frameRate: { ideal: 30 }
+                };
+                if (deviceId) {
+                    videoConstraint.deviceId = { exact: deviceId };
+                }
+                const stream = await navigator.mediaDevices.getUserMedia({
+                    video: videoConstraint,
+                    audio: false
+                });
+                await refreshBrowserCameras(false);
+                await startBrowserStreamSession(stream, 'usb');
+            } catch (err) {
+                showToast("เปิดกล้อง USB ไม่สำเร็จ: " + err.message);
+            }
+        }
+
+        function stopBrowserUsbCapture() {
+            stopActiveBrowserStream();
         }
 
         function selectSourceTab(type) {
@@ -2242,12 +2377,15 @@
             const input = document.getElementById('source-input');
             const fileRow = document.getElementById('file-source-row');
             const screenRow = document.getElementById('screen-source-row');
+            const browserUsbRow = document.getElementById('browser-usb-row');
             const stdRow = document.getElementById('standard-source-row');
             const onlineTip = document.getElementById('online-tip-row');
 
             if (screenRow) screenRow.style.display = (type === 'screen') ? 'block' : 'none';
+            if (browserUsbRow) browserUsbRow.style.display = (type === 'webcam') ? 'block' : 'none';
             if (stdRow) stdRow.style.display = (type === 'screen') ? 'none' : 'flex';
             if (onlineTip) onlineTip.style.display = (type === 'online' || type === 'youtube') ? 'block' : 'none';
+            if (type === 'webcam') refreshBrowserCameras(false);
 
             if (type === 'file') {
                 fileRow.style.display = 'flex';
