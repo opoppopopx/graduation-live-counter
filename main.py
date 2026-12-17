@@ -17,6 +17,7 @@ import numpy as np
 from stream_reader import VideoStreamReader
 from pose_detector import GraduationPoseDetector
 from analytics import GraduationAnalytics
+from auth_db import AuthStore
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("GraduationServer")
@@ -51,76 +52,11 @@ class UpdateUserRequest(BaseModel):
     name: Optional[str] = None
     role: Optional[str] = None
 
-AUTH_SESSIONS_FILE = os.path.join(BASE_DIR, "auth_sessions.json")
-AUTH_USERS_FILE = os.path.join(BASE_DIR, "auth_users.json")
-
-def load_users() -> dict:
-    if os.path.exists(AUTH_USERS_FILE):
-        try:
-            with open(AUTH_USERS_FILE, "r", encoding="utf-8") as f:
-                data = json.load(f)
-                if isinstance(data, dict) and len(data) > 0:
-                    return data
-        except Exception as e:
-            logger.warning(f"Failed to load users: {e}")
-    # Default initial admin account if not configured
-    default_users = {
-        "admin": {
-            "password": "admin1234",
-            "name": "ผู้ดูแลระบบส่วนกลาง (Admin)",
-            "role": "admin",
-            "created_at": time.strftime("%Y-%m-%d %H:%M:%S")
-        }
-    }
-    save_users(default_users)
-    return default_users
-
-def save_users(users: dict):
-    try:
-        with open(AUTH_USERS_FILE, "w", encoding="utf-8") as f:
-            json.dump(users, f, ensure_ascii=False, indent=2)
-    except Exception as e:
-        logger.error(f"Failed to save users: {e}")
-
-def load_active_sessions() -> tuple:
-    sessions = set()
-    user_map = {}
-    if os.path.exists(AUTH_SESSIONS_FILE):
-        try:
-            with open(AUTH_SESSIONS_FILE, "r", encoding="utf-8") as f:
-                data = json.load(f)
-                sessions = set(data.get("sessions", []))
-                user_map = data.get("user_sessions", {})
-        except Exception:
-            pass
-    return sessions, user_map
-
-def save_active_sessions(sessions: set, user_map: dict = None):
-    if user_map is None:
-        user_map = ACTIVE_SESSION_USERS
-    try:
-        with open(AUTH_SESSIONS_FILE, "w", encoding="utf-8") as f:
-            json.dump({
-                "sessions": list(sessions),
-                "user_sessions": user_map
-            }, f, ensure_ascii=False, indent=2)
-    except Exception as e:
-        logger.warning(f"Failed to persist sessions: {e}")
-
-ACTIVE_SESSIONS, ACTIVE_SESSION_USERS = load_active_sessions()
+auth_store = AuthStore()
 
 def authenticate_user_db(username: str, password: str) -> Optional[dict]:
-    """Authenticate user against persisted user store (auth_users.json)."""
-    users = load_users()
-    user = users.get(username)
-    if user and user.get("password") == password:
-        return {
-            "username": username,
-            "name": user.get("name", username),
-            "role": user.get("role", "operator"),
-            "created_at": user.get("created_at", "-")
-        }
-    return None
+    """Authenticate user against PostgreSQL (or JSON fallback)."""
+    return auth_store.authenticate(username, password)
 
 def get_session_token(request: Request) -> Optional[str]:
     """Extract session token from cookie or Authorization header."""
@@ -134,24 +70,12 @@ def get_session_token(request: Request) -> Optional[str]:
 def is_authenticated(request: Request) -> bool:
     """Check if request has a valid session token."""
     token = get_session_token(request)
-    return bool(token and token in ACTIVE_SESSIONS)
+    return auth_store.is_valid_session(token)
 
 def get_current_user(request: Request) -> Optional[dict]:
     """Retrieve full user profile for current authenticated request."""
     token = get_session_token(request)
-    if token and token in ACTIVE_SESSIONS:
-        username = ACTIVE_SESSION_USERS.get(token, "admin")
-        users = load_users()
-        user_info = users.get(username)
-        if user_info:
-            return {
-                "username": username,
-                "name": user_info.get("name", username),
-                "role": user_info.get("role", "admin"),
-                "created_at": user_info.get("created_at", "-")
-            }
-        return {"username": username, "name": username, "role": "admin"}
-    return None
+    return auth_store.get_user_by_token(token)
 
 
 # Core Modules
@@ -710,10 +634,7 @@ def api_login(req: LoginRequest, response: Response):
             status_code=401,
             media_type="application/json"
         )
-    token = f"grad_sess_{uuid.uuid4().hex}"
-    ACTIVE_SESSIONS.add(token)
-    ACTIVE_SESSION_USERS[token] = req.username
-    save_active_sessions(ACTIVE_SESSIONS, ACTIVE_SESSION_USERS)
+    token = auth_store.create_session(user["username"], remember=req.remember)
 
     max_age = (86400 * 30) if req.remember else 86400  # 30 days or 1 day
     response.set_cookie(
@@ -733,24 +654,24 @@ def api_login(req: LoginRequest, response: Response):
 @app.post("/api/auth/logout")
 def api_logout(request: Request, response: Response):
     token = get_session_token(request)
-    if token and token in ACTIVE_SESSIONS:
-        ACTIVE_SESSIONS.remove(token)
-        ACTIVE_SESSION_USERS.pop(token, None)
-        save_active_sessions(ACTIVE_SESSIONS, ACTIVE_SESSION_USERS)
+    if token:
+        auth_store.delete_session(token)
     response.delete_cookie(key="grad_auth_session", path="/")
     return {"success": True, "message": "ออกจากระบบเรียบร้อย"}
 
 @app.get("/api/auth/check")
 def api_auth_check(request: Request):
     user = get_current_user(request)
+    backend_info = auth_store.get_backend_info()
     if user:
         return {
             "authenticated": True,
             "username": user["username"],
             "name": user["name"],
-            "role": user["role"]
+            "role": user["role"],
+            "auth_backend": backend_info["backend"]
         }
-    return {"authenticated": False}
+    return {"authenticated": False, "auth_backend": backend_info["backend"]}
 
 # ==============================================================================
 # USER & OPERATOR ACCOUNTS MANAGEMENT ENDPOINTS
@@ -763,16 +684,7 @@ def get_users_list(request: Request):
             status_code=401,
             media_type="application/json"
         )
-    users = load_users()
-    user_list = []
-    for uname, data in users.items():
-        user_list.append({
-            "username": uname,
-            "name": data.get("name", uname),
-            "role": data.get("role", "operator"),
-            "created_at": data.get("created_at", "-")
-        })
-    return {"success": True, "users": user_list}
+    return {"success": True, "users": auth_store.list_users()}
 
 @app.post("/api/auth/users")
 def create_new_user(req: CreateUserRequest, request: Request):
@@ -807,31 +719,19 @@ def create_new_user(req: CreateUserRequest, request: Request):
     
     role = req.role if req.role in ("admin", "operator") else "operator"
     
-    users = load_users()
-    if username in users:
+    if auth_store.get_user(username):
         return Response(
             content=json.dumps({"success": False, "detail": f"ชื่อผู้ใช้ '{username}' มีอยู่ในระบบแล้ว กรุณาเลือกชื่ออื่น"}),
             status_code=400,
             media_type="application/json"
         )
     
-    users[username] = {
-        "password": req.password,
-        "name": req.name.strip(),
-        "role": role,
-        "created_at": time.strftime("%Y-%m-%d %H:%M:%S")
-    }
-    save_users(users)
+    created = auth_store.create_user(username, req.password, req.name.strip(), role)
     logger.info(f"Created new user account '{username}' with role '{role}'")
     return {
         "success": True,
         "message": f"เพิ่มผู้ใช้งาน '{username}' สำเร็จแล้ว",
-        "user": {
-            "username": username,
-            "name": req.name.strip(),
-            "role": role,
-            "created_at": users[username]["created_at"]
-        }
+        "user": created
     }
 
 @app.put("/api/auth/users/{username}")
@@ -843,58 +743,50 @@ def update_user(username: str, req: UpdateUserRequest, request: Request):
             media_type="application/json"
         )
     
-    users = load_users()
-    if username not in users:
+    user_record = auth_store.get_user(username)
+    if not user_record:
         return Response(
             content=json.dumps({"success": False, "detail": f"ไม่พบผู้ใช้ '{username}' ในระบบ"}),
             status_code=404,
             media_type="application/json"
         )
     
-    user_record = users[username]
+    new_uname = None
     target_username = username
 
     # If renaming username
     if req.new_username and req.new_username.strip() != username:
-        new_uname = req.new_username.strip()
-        if not re.match(r'^[a-zA-Z0-9_\-\.]{3,30}$', new_uname):
+        candidate = req.new_username.strip()
+        if not re.match(r'^[a-zA-Z0-9_\-\.]{3,30}$', candidate):
             return Response(
                 content=json.dumps({"success": False, "detail": "ชื่อผู้ใช้ใหม่ต้องเป็นภาษาอังกฤษ ตัวเลข ขีดล่าง หรือขีดกลาง 3-30 ตัวอักษร"}),
                 status_code=400,
                 media_type="application/json"
             )
-        if new_uname in users:
+        if auth_store.get_user(candidate):
             return Response(
-                content=json.dumps({"success": False, "detail": f"ชื่อผู้ใช้ใหม่ '{new_uname}' มีผู้อื่นใช้งานแล้ว"}),
+                content=json.dumps({"success": False, "detail": f"ชื่อผู้ใช้ใหม่ '{candidate}' มีผู้อื่นใช้งานแล้ว"}),
                 status_code=400,
                 media_type="application/json"
             )
-        
-        # Migrate sessions
-        for tok, u in list(ACTIVE_SESSION_USERS.items()):
-            if u == username:
-                ACTIVE_SESSION_USERS[tok] = new_uname
-        save_active_sessions(ACTIVE_SESSIONS, ACTIVE_SESSION_USERS)
-        
-        del users[username]
-        users[new_uname] = user_record
-        target_username = new_uname
+        new_uname = candidate
+        target_username = candidate
 
     # Role guard: ensure at least one admin remains
+    new_role = None
     if req.role and req.role in ("admin", "operator"):
         if user_record.get("role") == "admin" and req.role == "operator":
-            admin_count = sum(1 for u in users.values() if u.get("role") == "admin")
-            if admin_count <= 1:
+            if auth_store.count_admins() <= 1:
                 return Response(
                     content=json.dumps({"success": False, "detail": "ไม่สามารถเปลี่ยนสิทธิ์ผู้ดูแลระบบคนสุดท้ายให้เป็นเจ้าหน้าที่ทั่วไปได้"}),
                     status_code=400,
                     media_type="application/json"
                 )
-        users[target_username]["role"] = req.role
+        new_role = req.role
 
-    if req.name is not None and req.name.strip():
-        users[target_username]["name"] = req.name.strip()
+    new_name = req.name.strip() if (req.name is not None and req.name.strip()) else None
 
+    new_password = None
     if req.password is not None and req.password.strip():
         if len(req.password.strip()) < 4:
             return Response(
@@ -902,17 +794,23 @@ def update_user(username: str, req: UpdateUserRequest, request: Request):
                 status_code=400,
                 media_type="application/json"
             )
-        users[target_username]["password"] = req.password.strip()
+        new_password = req.password.strip()
 
-    save_users(users)
+    updated = auth_store.update_user(
+        username=username,
+        new_username=new_uname,
+        password=new_password,
+        name=new_name,
+        role=new_role
+    )
     logger.info(f"Updated user account '{username}' -> '{target_username}'")
     return {
         "success": True,
         "message": f"อัปเดตข้อมูลผู้ใช้ '{target_username}' สำเร็จแล้ว",
         "user": {
-            "username": target_username,
-            "name": users[target_username].get("name"),
-            "role": users[target_username].get("role")
+            "username": updated["username"],
+            "name": updated["name"],
+            "role": updated["role"]
         }
     }
 
@@ -925,8 +823,8 @@ def delete_user(username: str, request: Request):
             media_type="application/json"
         )
     
-    users = load_users()
-    if username not in users:
+    user_record = auth_store.get_user(username)
+    if not user_record:
         return Response(
             content=json.dumps({"success": False, "detail": f"ไม่พบผู้ใช้ '{username}' ในระบบ"}),
             status_code=404,
@@ -942,26 +840,15 @@ def delete_user(username: str, request: Request):
         )
     
     # Check if deleting last admin
-    if users[username].get("role") == "admin":
-        admin_count = sum(1 for u in users.values() if u.get("role") == "admin")
-        if admin_count <= 1:
+    if user_record.get("role") == "admin":
+        if auth_store.count_admins() <= 1:
             return Response(
                 content=json.dumps({"success": False, "detail": "ไม่สามารถลบผู้ดูแลระบบคนสุดท้ายได้ เพื่อป้องกันระบบถูกล็อค"}),
                 status_code=400,
                 media_type="application/json"
             )
     
-    del users[username]
-    save_users(users)
-    
-    # Remove any active sessions for this user
-    for tok, u in list(ACTIVE_SESSION_USERS.items()):
-        if u == username:
-            ACTIVE_SESSION_USERS.pop(tok, None)
-            if tok in ACTIVE_SESSIONS:
-                ACTIVE_SESSIONS.remove(tok)
-    save_active_sessions(ACTIVE_SESSIONS, ACTIVE_SESSION_USERS)
-    
+    auth_store.delete_user(username)
     logger.info(f"Deleted user account '{username}'")
     return {"success": True, "message": f"ลบบัญชี '{username}' สำเร็จแล้ว"}
 

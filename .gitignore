@@ -31,3 +31,6 @@ auth_sessions.json
 # Audio cache
 static/audio_cache/*.mp3
 static/audio_tts/*.mp3
+
+# Environment secrets
+.env
