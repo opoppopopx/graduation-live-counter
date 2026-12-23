@@ -1927,6 +1927,302 @@
         body.theme-purple-yellow #card-quick-controls .btn-action:hover {
             background: #3B103C !important;
         }
+
+        /* =====================================================================
+           VIDEO PLAYBACK BAR, SOURCE TABS, DROPZONE & CLIP LIST POLISH
+           High-contrast readability + clean human-crafted institutional look
+           ===================================================================== */
+        body.theme-purple-yellow .video-control-bar {
+            background: #FFFFFF !important;
+            border: 1px solid #E2E8F0 !important;
+            border-radius: 8px !important;
+            box-shadow: none !important;
+            padding: 10px 12px !important;
+        }
+
+        body.theme-purple-yellow .btn-vid-control {
+            background: #FFFFFF !important;
+            color: #1E293B !important;
+            border: 1px solid #CBD5E1 !important;
+            font-size: 13px !important;
+            font-weight: 600 !important;
+            padding: 6px 12px !important;
+            border-radius: 6px !important;
+            box-shadow: none !important;
+        }
+
+        body.theme-purple-yellow .btn-vid-control:hover {
+            background: #F1F5F9 !important;
+            border-color: #94A3B8 !important;
+            color: #0F172A !important;
+        }
+
+        body.theme-purple-yellow .btn-vid-control span {
+            color: inherit !important;
+        }
+
+        body.theme-purple-yellow .time-display {
+            color: #334155 !important;
+            font-size: 13px !important;
+            font-weight: 600 !important;
+            font-variant-numeric: tabular-nums !important;
+        }
+
+        body.theme-purple-yellow .timeline-slider {
+            accent-color: #4A154B !important;
+        }
+
+        body.theme-purple-yellow .timeline-slider::-webkit-slider-thumb {
+            background: #4A154B !important;
+            border: 2px solid #FFFFFF !important;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.25) !important;
+        }
+
+        body.theme-purple-yellow .playback-buttons-row {
+            color: #475569 !important;
+            font-size: 13px !important;
+            font-weight: 600 !important;
+        }
+
+        body.theme-purple-yellow .speed-btn {
+            background: #FFFFFF !important;
+            color: #475569 !important;
+            border: 1px solid #CBD5E1 !important;
+            font-size: 12.5px !important;
+            font-weight: 600 !important;
+            padding: 5px 10px !important;
+            border-radius: 6px !important;
+            box-shadow: none !important;
+        }
+
+        body.theme-purple-yellow .speed-btn:hover {
+            background: #F1F5F9 !important;
+            color: #0F172A !important;
+        }
+
+        body.theme-purple-yellow .speed-btn.active {
+            background: #4A154B !important;
+            color: #FFFFFF !important;
+            border-color: #4A154B !important;
+            font-weight: 600 !important;
+        }
+
+        /* 6 Source Tabs: single balanced row on desktop, 3x2 on narrow screens */
+        .source-tabs {
+            grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+            gap: 6px !important;
+            margin-top: 10px !important;
+            margin-bottom: 10px !important;
+        }
+
+        @media (max-width: 720px) {
+            .source-tabs {
+                grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+            }
+        }
+
+        body.theme-purple-yellow .tab-btn {
+            background: #FFFFFF !important;
+            color: #475569 !important;
+            border: 1px solid #CBD5E1 !important;
+            border-radius: 7px !important;
+            font-size: 13px !important;
+            font-weight: 600 !important;
+            padding: 8px 6px !important;
+            box-shadow: none !important;
+            white-space: nowrap !important;
+        }
+
+        body.theme-purple-yellow .tab-btn:hover {
+            background: #F1F5F9 !important;
+            color: #0F172A !important;
+            border-color: #94A3B8 !important;
+        }
+
+        body.theme-purple-yellow .tab-btn.active {
+            background: #4A154B !important;
+            color: #FFFFFF !important;
+            border-color: #4A154B !important;
+            box-shadow: none !important;
+        }
+
+        /* Source URL Input + Connect Button */
+        body.theme-purple-yellow #standard-source-row {
+            gap: 8px !important;
+            margin-bottom: 10px !important;
+        }
+
+        body.theme-purple-yellow #source-input {
+            height: 42px !important;
+            font-size: 14px !important;
+            font-weight: 500 !important;
+            padding: 6px 12px !important;
+            border-radius: 7px !important;
+        }
+
+        body.theme-purple-yellow #btn-apply-source {
+            height: 42px !important;
+            font-size: 14px !important;
+            font-weight: 600 !important;
+            padding: 0 18px !important;
+            border-radius: 7px !important;
+            background: #4A154B !important;
+            border: 1px solid #4A154B !important;
+            color: #FFFFFF !important;
+            box-shadow: none !important;
+        }
+
+        body.theme-purple-yellow #btn-apply-source:hover {
+            background: #3B103C !important;
+        }
+
+        /* File Upload Dropzone */
+        body.theme-purple-yellow #drag-drop-zone {
+            background: #FFFFFF !important;
+            border: 1.5px dashed #CBD5E1 !important;
+            border-radius: 8px !important;
+            padding: 16px 18px !important;
+            color: #1E293B !important;
+            gap: 4px !important;
+        }
+
+        body.theme-purple-yellow #drag-drop-zone:hover {
+            border-color: #5B185D !important;
+            background: #FAF8FB !important;
+        }
+
+        body.theme-purple-yellow #drag-drop-zone > div {
+            color: #1E293B !important;
+            font-weight: 600 !important;
+        }
+
+        body.theme-purple-yellow #drag-drop-zone > div:last-child {
+            color: #64748B !important;
+            font-weight: 400 !important;
+            font-size: 12.5px !important;
+        }
+
+        /* Video Clip List (Crystal-clear dark text on light rows) */
+        body.theme-purple-yellow #video-list-container {
+            background: #FFFFFF !important;
+            border: 1px solid #E2E8F0 !important;
+            border-radius: 8px !important;
+            padding: 12px !important;
+        }
+
+        body.theme-purple-yellow #video-list-container > div:first-child span {
+            color: #334155 !important;
+            font-size: 13px !important;
+            font-weight: 700 !important;
+        }
+
+        .video-clip-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(15, 23, 42, 0.6);
+            padding: 8px 12px;
+            border-radius: 7px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            gap: 10px;
+            transition: background 0.15s ease;
+        }
+
+        .video-clip-name {
+            font-size: 13px;
+            font-weight: 600;
+            color: #E2E8F0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .video-clip-size {
+            font-size: 12px;
+            color: #94A3B8;
+            font-weight: 500;
+            margin-left: 6px;
+        }
+
+        .video-clip-play-btn {
+            padding: 5px 12px;
+            font-size: 12.5px;
+            font-weight: 600;
+            border-radius: 6px;
+            background: #15803D;
+            color: #FFFFFF;
+            border: 1px solid #166534;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.15s ease;
+        }
+
+        .video-clip-play-btn:hover {
+            background: #166534;
+        }
+
+        body.theme-purple-yellow .video-clip-row {
+            background: #F8FAFC !important;
+            border: 1px solid #E2E8F0 !important;
+        }
+
+        body.theme-purple-yellow .video-clip-row:hover {
+            background: #F1F5F9 !important;
+            border-color: #CBD5E1 !important;
+        }
+
+        body.theme-purple-yellow .video-clip-name {
+            color: #0F172A !important;
+        }
+
+        body.theme-purple-yellow .video-clip-size {
+            color: #64748B !important;
+        }
+
+        body.theme-purple-yellow .video-clip-play-btn {
+            background: #FFFFFF !important;
+            color: #4A154B !important;
+            border: 1px solid #CBD5E1 !important;
+        }
+
+        body.theme-purple-yellow .video-clip-play-btn:hover {
+            background: #4A154B !important;
+            color: #FFFFFF !important;
+            border-color: #4A154B !important;
+        }
+
+        /* Screen / USB / Online Helper Panels */
+        body.theme-purple-yellow #screen-source-row,
+        body.theme-purple-yellow #browser-usb-row,
+        body.theme-purple-yellow #online-tip-row {
+            background: #FFFFFF !important;
+            border: 1px solid #E2E8F0 !important;
+            border-left: 3px solid #4A154B !important;
+            border-radius: 8px !important;
+            color: #334155 !important;
+        }
+
+        body.theme-purple-yellow #screen-source-row > div:first-child,
+        body.theme-purple-yellow #browser-usb-row > div:first-child,
+        body.theme-purple-yellow #online-tip-row > div:first-child {
+            color: #1E293B !important;
+            font-weight: 700 !important;
+        }
+
+        body.theme-purple-yellow #btn-start-screen,
+        body.theme-purple-yellow #btn-start-usb {
+            background: #4A154B !important;
+            border: 1px solid #4A154B !important;
+            color: #FFFFFF !important;
+            box-shadow: none !important;
+            font-weight: 600 !important;
+            border-radius: 7px !important;
+        }
+
+        body.theme-purple-yellow #btn-start-screen:hover,
+        body.theme-purple-yellow #btn-start-usb:hover {
+            background: #3B103C !important;
+        }
     </style>
 </head>
 <body>
@@ -2895,14 +3191,11 @@
                         const safeName = item.filename.replace(/'/g, "\\'");
                         const sizeStr = item.size_mb > 0 ? `(${item.size_mb} MB)` : '';
                         return `
-                            <div style="display: flex; justify-content: space-between; align-items: center; background: rgba(15, 23, 42, 0.6); padding: 8px 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.06); gap: 10px;">
-                                <div style="display: flex; align-items: center; gap: 8px; overflow: hidden;">
-                                    <div style="font-size: 12px; font-weight: 600; color: #E2E8F0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" title="${item.filename}">${item.filename}
-                                        <span style="font-size: 11px; color: #94A3B8; font-weight: normal; margin-left: 6px;">${sizeStr}</span>
-                                    </div>
+                            <div class="video-clip-row">
+                                <div style="display: flex; align-items: center; gap: 8px; overflow: hidden; min-width: 0;">
+                                    <div class="video-clip-name" title="${item.filename}">${item.filename}<span class="video-clip-size">${sizeStr}</span></div>
                                 </div>
-                                <button class="btn-action" style="padding: 5px 12px; font-size: 11px; font-weight: 700; background: linear-gradient(135deg, #10B981, #059669); white-space: nowrap;" onclick="playClipDirectly('${safePath}', '${safeName}')">▶เล่นคลิปนี้
-                                </button>
+                                <button type="button" class="video-clip-play-btn" onclick="playClipDirectly('${safePath}', '${safeName}')">เล่นคลิปนี้</button>
                             </div>`;
                     }).join('');
                     container.style.display = 'block';
