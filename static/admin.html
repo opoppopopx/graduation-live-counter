@@ -5377,11 +5377,11 @@
                 const icon = document.getElementById('vid-play-icon');
                 const text = document.getElementById('vid-play-text');
                 if (data.is_paused) {
-                    icon.textContent = '▶';
-                    text.textContent = 'เล่นคลิป';
+                    if (icon) icon.textContent = '▶';
+                    if (text) text.textContent = 'เล่นคลิป';
                 } else {
                     if (icon) icon.textContent = '';
-                    text.textContent = 'หยุดคลิป';
+                    if (text) text.textContent = 'หยุดคลิป';
                 }
             } catch (e) {}
         }
@@ -5439,11 +5439,11 @@
                     const icon = document.getElementById('vid-play-icon');
                     const text = document.getElementById('vid-play-text');
                     if (st.is_paused) {
-                        icon.textContent = '▶';
-                        text.textContent = 'เล่นคลิป';
+                        if (icon) icon.textContent = '▶';
+                        if (text) text.textContent = 'เล่นคลิป';
                     } else {
                         if (icon) icon.textContent = '';
-                        text.textContent = 'หยุดคลิป';
+                        if (text) text.textContent = 'หยุดคลิป';
                     }
                 }
             } catch (e) {}
