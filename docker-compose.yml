@@ -27,10 +27,11 @@ services:
       - "${APP_PORT:-8088}:8088"
     environment:
       TZ: Asia/Bangkok
-      DATABASE_URL: ${DATABASE_URL:-postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-change_this_strong_password}@db:5432/${POSTGRES_DB:-graduation_db}}
+      DATABASE_URL: ${DOCKER_DATABASE_URL:-postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-change_this_strong_password}@db:5432/${POSTGRES_DB:-graduation_db}}
     volumes:
       - ./sessions_config.json:/app/sessions_config.json
       - ./runtime_state.json:/app/runtime_state.json
+      - ./auth_users.json:/app/auth_users.json:ro
       - ./sample_videos:/app/sample_videos
       - ./static/audio_cache:/app/static/audio_cache
 
