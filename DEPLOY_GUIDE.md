@@ -1,96 +1,85 @@
-# คู่มือติดตั้งระบบนับจำนวนบัณฑิตบนเซิร์ฟเวอร์มหาวิทยาลัย (Deployment Guide)
+# คู่มือติดตั้ง Graduation Live Counter บนเซิร์ฟเวอร์มหาวิทยาลัย (Docker + Existing PostgreSQL + Nginx)
 
-เอกสารสรุปสำหรับฝ่าย IT เพื่อนำระบบ **Graduation Live Counter** ขึ้นเซิร์ฟเวอร์กลางของมหาวิทยาลัย
-
----
-
-## 1. ข้อกำหนดสำคัญของระบบ
-- **โดเมน:** ใช้เป็น **Subdomain หรือ Root Domain** เช่น `https://grad.bru.ac.th` *(ไม่รองรับการวางใต้ sub-path เช่น `/grad/`)*
-- **HTTPS (SSL):** แนะนำให้ใช้ `https://` เพื่อเข้ารหัสการล็อกอินและให้หน้า `/admin` สามารถเปิดกล้อง USB จากคอมพิวเตอร์หน้างานผ่านเบราว์เซอร์ได้โดยตรง
-- **Process Count:** ต้องรันด้วย **`--workers 1` เท่านั้น** (สถานะการนับสดและสตรีมภาพทำงานอยู่ใน Memory ของ Process เดียว รองรับจอแสดงผล `/stage` และ `/overlay` พร้อมกันได้หลายร้อยเครื่องผ่าน WebSocket)
-- **Timezone:** ตั้งค่าเป็น `Asia/Bangkok` (`UTC+7`) เพื่อให้เวลาคาดการณ์เสร็จสิ้น (ETA) และเวลาในรายงานตรงกับประเทศไทย
+คู่มือสำหรับเซิร์ฟเวอร์ที่มี **Docker Host**, **PostgreSQL** (`192.168.14.76:5432/gradcount`) และ **Nginx** ติดตั้งอยู่แล้ว
 
 ---
 
-## 2. วิธีติดตั้งแบบที่ 1: Docker Compose (แนะนำ — เร็วและครบในชุดเดียว)
+## 1. นำเข้าหรือ Build Docker Image (`gradcount:latest`)
 
-1. โคลนโปรเจกต์ลงเซิร์ฟเวอร์:
-   ```bash
-   git clone https://github.com/opoppopopx/graduation-live-counter.git
-   cd graduation-live-counter
-   ```
-2. สร้างไฟล์ `.env` และกำหนดรหัสผ่าน PostgreSQL ที่ปลอดภัย:
-   ```env
-   POSTGRES_DB=graduation_db
-   POSTGRES_USER=postgres
-   POSTGRES_PASSWORD=YourStrongPasswordHere
-   APP_PORT=8088
-   ```
-3. ตรวจสอบให้แน่ใจว่าไฟล์ `sessions_config.json` และ `runtime_state.json` มีอยู่แล้ว (ถ้ายังไม่มีให้สร้างไฟล์เปล่า `{}` ก่อนรัน Docker เพื่อไม่ให้ Docker สร้างเป็นโฟลเดอร์):
-   ```bash
-   test -f runtime_state.json || echo "{}" > runtime_state.json
-   ```
-4. สั่ง Build และรันในพื้นหลัง:
-   ```bash
-   docker compose up -d --build
-   ```
-5. ตรวจสอบ Log ว่าเชื่อมต่อฐานข้อมูลเรียบร้อย:
-   ```bash
-   docker compose logs -f app
-   ```
-   *(ต้องเห็นข้อความ `Connected to PostgreSQL database 'graduation_db' successfully.` และระบบจะสร้างตาราง `users`, `auth_sessions` ให้อัตโนมัติ)*
+### วิธี A: โหลดจากไฟล์ Image ที่ Build ไว้แล้ว (`gradcount-image.tar`)
+```bash
+docker load -i gradcount-image.tar
+```
+
+### วิธี B: Build ใหม่จากโค้ด GitHub
+```bash
+git clone https://github.com/opoppopopx/graduation-live-counter.git
+cd graduation-live-counter
+docker build -t gradcount:latest .
+```
 
 ---
 
-## 3. วิธีติดตั้งแบบที่ 2: รัน Python ตรงๆ บน Linux / Windows Server
+## 2. รัน Container เชื่อมต่อฐานข้อมูล PostgreSQL ที่มีอยู่แล้ว
 
-1. ติดตั้งไลบรารีระบบของ OpenCV (เฉพาะ Ubuntu / Debian):
-   ```bash
-   sudo apt-get update && sudo apt-get install -y libgl1 libglib2.0-0
-   ```
-2. สร้าง Virtual Environment และติดตั้งแพ็กเกจ Python:
-   ```bash
-   python3 -m venv .venv
-   source .venv/bin/activate
-   pip install -r requirements.txt
-   ```
-3. คัดลอก `.env.example` เป็น `.env` แล้วใส่ `DATABASE_URL` ของ PostgreSQL มหาวิทยาลัย:
-   ```env
-   DATABASE_URL=postgresql://USER:PASSWORD@HOST:5432/graduation_db
-   ```
-4. สั่งรันเซิร์ฟเวอร์ (ย้ำ `--workers 1`):
-   ```bash
-   uvicorn main:app --host 0.0.0.0 --port 8088 --workers 1 --proxy-headers --forwarded-allow-ips="*"
-   ```
+### วิธีที่ 1: รันด้วย `docker-compose.prod.yml` (แนะนำ)
+สร้างไฟล์ `.env` ในโฟลเดอร์เดียวกัน:
+```env
+DATABASE_URL=postgresql://gradcount:<DB_PASSWORD>@192.168.14.76:5432/gradcount
+APP_BIND_ADDR=127.0.0.1
+APP_PORT=8088
+```
+แล้วสั่งรัน:
+```bash
+docker compose -f docker-compose.prod.yml up -d
+```
 
----
+### วิธีที่ 2: รันด้วยคำสั่ง `docker run` คำสั่งเดียว
+```bash
+docker run -d \
+  --name gradcount-app \
+  --restart unless-stopped \
+  -p 127.0.0.1:8088:8088 \
+  -e TZ=Asia/Bangkok \
+  -e DATABASE_URL="postgresql://gradcount:<DB_PASSWORD>@192.168.14.76:5432/gradcount" \
+  -v gradcount_videos:/app/sample_videos \
+  -v gradcount_audio:/app/static/audio_cache \
+  gradcount:latest
+```
 
-## 4. ตั้งค่า Reverse Proxy (Nginx)
-ใช้ไฟล์แม่แบบ `nginx.conf.example` โดยมี 3 จุดสำคัญห้ามลืม:
-- `/ws` และ `/ws/browser_stream`: ต้องส่ง Header `Upgrade: websocket` + `Connection: upgrade` และตั้ง `proxy_read_timeout 3600s`
-- `/video_feed`: ต้องตั้ง **`proxy_buffering off;`** เพื่อไม่ให้ภาพสด MJPEG หน่วงหรือค้าง
-- `client_max_body_size 1G;`: เพื่อรองรับการอัปโหลดคลิปวิดีโอตัวอย่าง
-
----
-
-## 5. การเชื่อมต่อกล้อง USB จากคอมพิวเตอร์หน้างานเข้าเซิร์ฟเวอร์กลาง
-- **กรณีเว็บเป็น `https://`:** เสียบกล้อง USB / Capture Card ที่คอมหน้างาน → เปิด Chrome/Edge เข้า `https://โดเมน/admin` → แท็บ **กล้อง/USB** → กด **ค้นหากล้อง USB** → กด **เปิดกล้อง USB ส่งขึ้นเซิร์ฟเวอร์**
-- **กรณีต้องการส่งภาพนอกเบราว์เซอร์ (หรือเว็บเป็น `http://`):** รันไฟล์ `START_CAMERA_FEEDER.bat` (หรือ `python camera_feeder.py --server https://โดเมน --camera 0`) บนคอมหน้างานที่เสียบกล้อง USB
-
----
-
-## 6. ลิงก์หน้าเว็บทั้งหมดหลังขึ้นเซิร์ฟเวอร์
-- `/admin` — หน้าควบคุมหลักสำหรับผู้ดูแลระบบ (ล็อกอิน)
-- `/manual` — หน้าสำหรับเจ้าหน้าที่กดนับมือ (ล็อกอิน)
-- `/settings` — หน้าตั้งค่าระบบ, คิวมหาวิทยาลัย, ป้าย OBS, รายงาน และจัดการบัญชีแอดมิน (ล็อกอิน)
-- `/stage` (หรือ `/live`) — หน้าจอแสดงผลหน้างาน (ไม่ต้องล็อกอิน)
-- `/overlay` — หน้าป้ายโปร่งใสสำหรับใส่เป็น Browser Source ใน OBS Studio (ไม่ต้องล็อกอิน)
-- `/login` — หน้าเข้าสู่ระบบ
+ตรวจสอบ Log ว่าระบบเชื่อม PostgreSQL สำเร็จ:
+```bash
+docker logs -f gradcount-app
+```
+ต้องขึ้นข้อความ:
+`Connected to PostgreSQL database 'gradcount' successfully.`
 
 ---
 
-## 7. เช็กลิสต์ก่อนวันพิธีจริง
-1. ล็อกอินเข้า `/settings` → **เปลี่ยนรหัสผ่านเริ่มต้นของ `admin`** และสร้างบัญชีแยกให้เจ้าหน้าที่คุมงาน
-2. ตรวจสอบรายชื่อมหาวิทยาลัยและยอดเป้าหมายในรอบเช้า–บ่าย
-3. กด **รีเซ็ตรอบ** เพื่อล้างยอดทดสอบเดิมให้เป็น `0`
-4. ซ้อมเปิดทุกหน้าผ่านโดเมนจริงพร้อมกันและทดสอบส่งภาพจากกล้อง USB หน้างาน 1 รอบ
+## 3. ตั้งค่า Nginx Reverse Proxy
+
+คัดลอกไฟล์ `nginx/gradcount.conf` ไปวางที่ Nginx ของเซิร์ฟเวอร์ แล้วแก้ `server_name` และ path ของใบรับรอง SSL:
+```bash
+sudo cp nginx/gradcount.conf /etc/nginx/sites-available/gradcount
+sudo ln -sf /etc/nginx/sites-available/gradcount /etc/nginx/sites-enabled/gradcount
+sudo nginx -t
+sudo systemctl reload nginx
+```
+
+### จุดสำคัญใน Nginx Config (`nginx/gradcount.conf`)
+- **`location /ws`**: เปิด WebSocket (`Upgrade`, `Connection "upgrade"`, `proxy_read_timeout 3600s`) รองรับทั้ง `/ws` และ `/ws/browser_stream`
+- **`location /video_feed`**: ตั้ง **`proxy_buffering off;`** และ `proxy_cache off;` เพื่อไม่ให้ภาพสด MJPEG หน่วง
+- **`client_max_body_size 1G;`**: รองรับการอัปโหลดคลิปวิดีโอตัวอย่าง
+- **Domain**: แนะนำใช้ Subdomain/Root เช่น `https://gradcount.bru.ac.th` (ไม่วางใต้ sub-path เช่น `/grad/`) และเปิด **HTTPS** เพื่อให้หน้า `/admin` เปิดกล้อง USB จากคอมหน้างานผ่านเบราว์เซอร์ได้ทันที
+
+---
+
+## 4. ข้อกำหนดสำคัญ
+- ตัว Image รันด้วย `--workers 1 --proxy-headers --forwarded-allow-ips=*` อยู่แล้ว (ห้ามเพิ่มจำนวน worker เพราะตัวนับสดและสตรีมภาพอยู่ใน Process เดียว)
+- เวลาใน Container ตั้งเป็น `Asia/Bangkok` (`UTC+7`) เพื่อให้เวลา ETA ตรงกับเวลาไทย
+- หน้าเว็บหลัก:
+  - `/admin` — ผู้ดูแลระบบ (ต้องล็อกอิน)
+  - `/manual` — เจ้าหน้าที่กดนับมือ (ต้องล็อกอิน)
+  - `/settings` — ตั้งค่าระบบ / จัดการบัญชี (ต้องล็อกอิน)
+  - `/stage` (หรือ `/live`) — จอแสดงผลหน้างาน (ไม่ต้องล็อกอิน)
+  - `/overlay` — ป้ายโปร่งใส OBS Studio (ไม่ต้องล็อกอิน)

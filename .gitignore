@@ -34,3 +34,7 @@ static/audio_tts/*.mp3
 
 # Environment secrets
 .env
+
+# Exported Docker image archives
+*.tar
+*.tar.gz

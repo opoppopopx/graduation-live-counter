@@ -1,0 +1,25 @@
+# Production Docker Compose for a server that ALREADY has Docker & PostgreSQL running.
+# Usage:
+#   1. Load image (if copied as tar):  docker load -i gradcount-image.tar
+#      OR build from source:           docker build -t gradcount:latest .
+#   2. Create .env with DATABASE_URL pointing to the existing PostgreSQL server.
+#   3. Run:                            docker compose -f docker-compose.prod.yml up -d
+
+services:
+  gradcount:
+    image: gradcount:latest
+    container_name: gradcount-app
+    restart: unless-stopped
+    ports:
+      # Bind to localhost only when Nginx runs on the same host (change to "${APP_PORT:-8088}:8088" if needed externally)
+      - "${APP_BIND_ADDR:-127.0.0.1}:${APP_PORT:-8088}:8088"
+    environment:
+      TZ: Asia/Bangkok
+      DATABASE_URL: ${DATABASE_URL}
+    volumes:
+      - gradcount_videos:/app/sample_videos
+      - gradcount_audio:/app/static/audio_cache
+
+volumes:
+  gradcount_videos:
+  gradcount_audio:
