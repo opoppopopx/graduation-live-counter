@@ -2419,18 +2419,18 @@
                     </div>
 
                     <!-- Browser USB Camera UI Row (shown when 'webcam' tab active) -->
-                    <div id="browser-usb-row" style="display:none; margin-top: 10px; margin-bottom: 12px; background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.35); border-radius: 12px; padding: 14px 16px;">
-                        <div style="font-size: 14px; font-weight: 800; color: #059669; margin-bottom: 8px;">ส่งภาพกล้อง USB จากคอมเครื่องนี้ขึ้นเซิร์ฟเวอร์กลาง (ผ่านเบราว์เซอร์)</div>
-                        <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px;">
-                            <select id="browser-usb-select" class="input-field" style="flex: 1; min-width: 220px; height: 42px; font-size: 14px; font-weight: 700; padding: 6px 12px; border-radius: 8px;">
-                                <option value="">-- กด "ค้นหากล้อง USB" หรือเลือกกล้องอัตโนมัติ --</option>
+                    <div id="browser-usb-row" style="display:none; margin-top: 10px; margin-bottom: 10px; background: #FFFFFF; border: 1px solid #E2E8F0; border-left: 3px solid #4A154B; border-radius: 8px; padding: 12px 14px;">
+                        <div style="font-size: 13.5px; font-weight: 700; color: #1E293B; margin-bottom: 8px;">กล้อง USB / Capture Card</div>
+                        <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+                            <select id="browser-usb-select" class="input-field" style="flex: 1; min-width: 220px; height: 40px; font-size: 14px; font-weight: 600; padding: 6px 12px; border-radius: 7px;">
+                                <option value="">กำลังค้นหากล้อง...</option>
                             </select>
-                            <button type="button" class="btn-action" style="height: 42px; padding: 0 14px; font-size: 13px; font-weight: 700; border-radius: 8px; background: #F1F5F9; color: #334155; border: 1px solid #CBD5E1;" onclick="refreshBrowserCameras(true)">ค้นหากล้อง USB</button>
-                            <button type="button" id="btn-start-usb" class="btn-action" style="height: 42px; padding: 0 18px; font-size: 14px; font-weight: 800; border-radius: 8px; background: linear-gradient(135deg, #10B981, #059669); color: white;" onclick="startBrowserUsbCapture()">เปิดกล้อง USB ส่งขึ้นเซิร์ฟเวอร์</button>
-                            <button type="button" id="btn-stop-usb" class="btn-action" style="display:none; height: 42px; padding: 0 18px; font-size: 14px; font-weight: 800; border-radius: 8px; background: #EF4444; color: white;" onclick="stopBrowserUsbCapture()">หยุดส่งกล้อง USB</button>
+                            <button type="button" class="btn-action" style="height: 40px; padding: 0 12px; font-size: 13px; font-weight: 600; border-radius: 7px; background: #FFFFFF; color: #475569; border: 1px solid #CBD5E1;" onclick="refreshBrowserCameras(true)" title="ค้นหารายชื่อกล้องใหม่">↻ รีเฟรช</button>
+                            <button type="button" id="btn-start-usb" class="btn-action" style="height: 40px; padding: 0 20px; font-size: 14px; font-weight: 600; border-radius: 7px; background: #4A154B; color: #FFFFFF;" onclick="startBrowserUsbCapture()">เปิดกล้อง</button>
+                            <button type="button" id="btn-stop-usb" class="btn-action" style="display:none; height: 40px; padding: 0 20px; font-size: 14px; font-weight: 600; border-radius: 7px; background: #DC2626; color: #FFFFFF;" onclick="stopBrowserUsbCapture()">หยุดกล้อง</button>
                         </div>
-                        <div id="usb-capture-status" style="font-size: 12px; color: var(--text-muted); line-height: 1.5;">
-                            ใช้ได้ทันทีเมื่อเปิดเว็บผ่าน <b>https://</b> หรือ <b>localhost</b> (หากเว็บเป็น http:// บนโดเมน ม. ให้รันไฟล์ <code>camera_feeder.py</code> บนเครื่องที่เสียบกล้องแทนครับ)
+                        <div id="usb-capture-status" style="font-size: 12px; color: #64748B; margin-top: 6px;">
+                            เลือกกล้องที่เสียบอยู่กับคอมเครื่องนี้ แล้วกดปุ่ม "เปิดกล้อง"
                         </div>
                     </div>
 
@@ -2847,8 +2847,8 @@
 
             const usbStatusEl = document.getElementById('usb-capture-status');
             if (usbStatusEl) {
-                usbStatusEl.innerHTML = 'ใช้ได้ทันทีเมื่อเปิดเว็บผ่าน <b>https://</b> หรือ <b>localhost</b> (หากเว็บเป็น http:// บนโดเมน ม. ให้รันไฟล์ <code>camera_feeder.py</code> บนเครื่องที่เสียบกล้องแทนครับ)';
-                usbStatusEl.style.color = "var(--text-muted)";
+                usbStatusEl.textContent = 'เลือกกล้องที่เสียบอยู่กับคอมเครื่องนี้ แล้วกดปุ่ม "เปิดกล้อง"';
+                usbStatusEl.style.color = "#64748B";
             }
             const btnStartUsb = document.getElementById('btn-start-usb');
             const btnStopUsb = document.getElementById('btn-stop-usb');
@@ -3064,7 +3064,7 @@
 
             if (screenRow) screenRow.style.display = (type === 'screen') ? 'block' : 'none';
             if (browserUsbRow) browserUsbRow.style.display = (type === 'webcam') ? 'block' : 'none';
-            if (stdRow) stdRow.style.display = (type === 'screen') ? 'none' : 'flex';
+            if (stdRow) stdRow.style.display = (type === 'screen' || type === 'webcam') ? 'none' : 'flex';
             if (onlineTip) onlineTip.style.display = (type === 'online' || type === 'youtube') ? 'block' : 'none';
             if (type === 'webcam') refreshBrowserCameras(false);
 
