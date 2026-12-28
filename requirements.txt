@@ -1,0 +1,16 @@
+# Core Web Framework & Server
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+pydantic>=2.7.0
+python-multipart>=0.0.9
+websockets>=12.0
+
+# Computer Vision & Numerical Processing
+# On Linux/Docker servers use opencv-python-headless; on Windows PCs with local USB webcams use opencv-python.
+opencv-python-headless>=4.10.0
+numpy>=1.26.0
+
+# PostgreSQL Authentication & Security
+psycopg[binary]>=3.2.0
+python-dotenv>=1.0.1
+bcrypt>=4.1.0

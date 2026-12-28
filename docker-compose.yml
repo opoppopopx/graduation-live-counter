@@ -1,0 +1,38 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: graduation-postgres
+    restart: unless-stopped
+    environment:
+      TZ: Asia/Bangkok
+      POSTGRES_DB: ${POSTGRES_DB:-graduation_db}
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change_this_strong_password}
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-graduation_db}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build: .
+    container_name: graduation-live-counter
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${APP_PORT:-8088}:8088"
+    environment:
+      TZ: Asia/Bangkok
+      DATABASE_URL: ${DATABASE_URL:-postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-change_this_strong_password}@db:5432/${POSTGRES_DB:-graduation_db}}
+    volumes:
+      - ./sessions_config.json:/app/sessions_config.json
+      - ./runtime_state.json:/app/runtime_state.json
+      - ./sample_videos:/app/sample_videos
+      - ./static/audio_cache:/app/static/audio_cache
+
+volumes:
+  pg_data:
